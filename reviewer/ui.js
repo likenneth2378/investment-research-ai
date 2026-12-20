@@ -84,10 +84,85 @@ const kinds={
  time:['时间不一致','Check the time frame'], forecast:['预测写成了事实','Uncertainty lost'],frequency:['频率有变化','Frequency changed'],
  preference:['行为写成了偏好','Behavior vs. preference'],negation:['否定含义有变化','Negation changed'],
  conflict:['材料说法不一','Conflicting sources'],independence:['来源独立性待查','Independence unclear'],
- causal:['关联写成了因果','Causality implied'],other:['建议核对','Check the wording']
+ metric:['统计口径有变化','Measure changed'],causal:['关联写成了因果','Causality implied'],other:['建议核对','Check the wording']
 };
 const kind=k=>t(...(kinds[k]||kinds.other));
-const loc=(s,i)=>s.locations?.[i-1]||t('第 '+i+' 行','Line '+i);
+const loc=(s,i)=>s.pages?t('第 '+s.pages[i-1]+' 页','Page '+s.pages[i-1]):s.locations?.[i-1]||t('第 '+i+' 行','Line '+i);
+// Explicit opt-in for a single draft in this tab. The desktop preloaded
+// editor never consults browser storage, even on restore.
+let pinned=null;
+function forget(){
+  try{
+    createRecovery(window.sessionStorage).clear();
+    pinned=null;
+    return true;
+  }catch{
+    openDialog(t('无法移除恢复副本','Could not remove saved data'));
+    inside.append(el('p',t('浏览器阻止了清除操作。请关闭标签页，并检查浏览器的站点数据。','The browser blocked removal. Close this tab and check site data.')));
+    return false;
+  }
+}
+function checkpoint(enable=false){
+  if(preload||!w||(!enable&&pinned!==w.key))return;
+  try{
+    const {title,draft,sources,done,selected}=w;
+    createRecovery(window.sessionStorage).save({title,draft,sources,lang,done,selected,all:!!w.all});
+  }catch{
+    // The previous draft still owns the storage slot until setItem succeeds.
+    const again=pinned===w.key;
+    if(again)w.saveFailed=true;
+    render();
+    openDialog(t('未保存本次修改','Changes not saved'));
+    inside.append(el('p',t('刷新时最多只能恢复上次成功保存的内容。当前稿件仍在本页，请先导出。','Only the previous successful save, if any, can be restored. Export this draft before refreshing.')),
+      btn(t('重试','Retry'),()=>{modal.close();checkpoint(true)},'reset','ghost'),
+      btn(t('导出','Export'),share,'download','mainBtn'));
+    return;
+  }
+  if(enable||w.saveFailed){
+    pinned=w.key;w.saveFailed=false;render();
+  }
+}
+function restore(){
+  if(preload)return;
+  let storage;
+  try{storage=createRecovery(window.sessionStorage)}catch{return}
+  try{
+    const saved=storage.load();
+    if(!saved)return;
+    lang=saved.lang;
+    const rows=compare(saved);
+    if(!rows[saved.selected]||Object.keys(saved.done).some(i=>{
+      const item=saved.done[i],row=rows[i];
+      if(!row)return true;
+      if(item.type==='keep')return item.text!==row.text;
+      if(item.type==='extract')return !row.evidence.length||row.evidence.map(e=>e.text).join('').replace(/\s/g,'')!==item.text.replace(/\s/g,'');
+      return false;
+    }))throw Error('Draft no longer aligns');
+    pinned='draft'+(++serial);
+    w={...saved,rows,key:pinned,undo:[]};sessions.set(w.key,w);
+    select(w.selected,false,false);
+    notify(t('已恢复本标签页的稿件和选择','Draft and decisions restored'));
+  }catch(e){
+    try{storage.clear()}catch{}
+    notify(e.message==='Recovery expired'?t('上次稿件的恢复期限已过','Saved draft expired'):t('本标签页无法恢复上次稿件','Could not restore this tab’s draft'));
+  }
+}
+function offerRecovery(form,editing){
+  if(preload)return null;
+  const consent=el('input');consent.type='checkbox';
+  consent.checked=editing&&w.key===pinned;
+  const line=el('label','','remember');
+  line.append(consent,el('span',t('刷新后恢复这篇稿件','Restore this draft on reload')));
+  const note=el('p','','hint');
+  function describe(){
+    note.textContent=consent.checked?t('稿件、材料和已保存的修改将以明文暂存在本标签页，替换上一份。12 小时无操作后，下次读取时清除。','Plain text and saved decisions replace this tab’s previous copy. Removed on next read after 12 hours of inactivity.'):
+      t('默认不保存。刷新前请导出。','Off by default. Export before reloading.');
+  }
+  consent.onchange=describe;describe();
+  form.append(line,note);
+  return consent;
+}
+
 function compare(input){
   const rows=inspectDraft(input.draft,input.sources,lang);
   if(!rows.length)throw Error(t('没有可核对的句子。','No sentences to check.'));
@@ -103,8 +178,7 @@ function compare(input){
   }
   return rows;
 }
-function start(input){
-  const rows=compare(input);
+function start(input,rows=compare(input)){
   w={...input,rows,selected:0,done:{},undo:[]};
   sessions.set(w.key,w);
   w.selected=pending()[0]??0;
@@ -130,7 +204,7 @@ function picker(){
   else inside.append(choice(t('移除此稿及材料','Remove this draft and sources'),'x',()=>{
     openDialog(t('移除当前稿件？','Remove this draft?'));
     inside.append(el('p',t('本页中的修改记录与参考材料也会清除。','The sources and edits for this draft will be cleared.')),
-      btn(t('确认移除','Remove'),()=>{sessions.delete(w.key);openExample(0)},'x','ghost'));
+      btn(t('确认移除','Remove'),()=>{if(w.key===pinned&&!forget())return;sessions.delete(w.key);openExample(0)},'x','ghost'));
   }));
 }
 function status(i){
@@ -139,6 +213,7 @@ function status(i){
 }
 function pending(){
   const ids=w.rows.map((_,i)=>i);
+  if(w.all)return ids.filter(i=>!w.done[i]);
   return ['check','missing'].flatMap(type=>ids.filter(i=>status(i)===type));
 }
 function currentText(i){return w.done[i]?.text??w.rows[i].text}
@@ -147,8 +222,8 @@ function revised(){
   w.rows.forEach((r,i)=>{parts.push(w.draft.slice(end,r.start),currentText(i));end=r.end});
   return parts.join('')+w.draft.slice(end);
 }
-function select(i,fromArticle=false){
-  w.selected=i;render();
+function select(i,fromArticle=false,persist=true){
+  w.selected=i;render();if(persist)checkpoint();
   const n=$('sentence'+i);
   if(mobile.matches){
     if(fromArticle||$('prose').offsetHeight>innerHeight/2)$('inspector').scrollIntoView({block:'start'});
@@ -167,7 +242,7 @@ function apply(text,type){
   const i=w.selected;
   w.undo.push([i,w.done[i]]);w.done[i]={text,type};
   const ids=pending();
-  const next=ids.find(n=>n>i)??ids[0]??i;
+  const next=w.all?(ids.find(n=>n>i)??ids[0]??i):(ids[0]??i);
   select(next);
   notify(type==='keep'?t('已保留原句，可撤销','Kept original · Undo available'):t('已修改，可撤销','Applied · Undo available'));
 }
@@ -186,7 +261,7 @@ function render(){
   label($('locale'),t('English','中文'),'globe',()=>{
     lang=t('en','zh');
     if(w.sample!=null)openExample(w.sample);
-    else{w.rows=compare(w);render()}
+    else{w.rows=compare(w);render();checkpoint()}
   });
   label($('new'),t('核对新稿','New draft'),'plus',()=>editor('new'));
   label($('showSources'),t('参考材料 ','Sources ')+w.sources.length,'stack',sources);
@@ -198,6 +273,13 @@ function render(){
   $('heading').textContent=w.title;
   const text=w.sample!=null?t('虚构示例','Fictional example'):t('待审稿件','Draft');
   $('paperMeta').replaceChildren(icon('paper'),el('span',text),el('span',t(w.rows.length+' 句',w.rows.length+(w.rows.length===1?' sentence':' sentences')),'sub'));
+  if(pinned===w.key){
+    const off=btn(w.saveFailed?t('恢复副本未更新','Recovery out of date'):t('已开启刷新恢复','Recovery on'),()=>{
+      if(forget()){render();notify(t('已清除恢复副本，当前稿件仍在本页','Recovery copy cleared. Draft still open.'))}
+    },'shield','recovery');
+    off.title=t('关闭并清除本稿的恢复副本','Turn off and remove this recovery copy');
+    $('paperMeta').append(off);
+  }
   const prose=$('prose');prose.replaceChildren();
   let p=el('p'),end=0;
   prose.append(p);
@@ -241,8 +323,8 @@ function evidenceBox(r,interactive=true){
     const s=w.sources[k],ref=el('div','','ref');
     const first=hits[0].line,last=hits.at(-1).line;
     let location=loc(s,first);
-    if(last>first&&last===first+1&&!s.locations)location=t('第 '+first+'–'+last+' 行','Lines '+first+'–'+last);
-    if(hits.some(e=>e.line!==first)&&(s.locations||last!==first+1)){
+    if(last>first&&last===first+1&&!s.locations&&!s.pages)location=t('第 '+first+'–'+last+' 行','Lines '+first+'–'+last);
+    if(hits.some(e=>e.line!==first)&&(s.locations||s.pages||last!==first+1)){
       location=[...new Set(hits.map(e=>loc(s,e.line)))].join(' · ');
     }
     const link=interactive?btn(s.name,()=>viewSource(k,hits),'file','refHead'):el('div','','refHead');
@@ -256,8 +338,19 @@ function evidenceBox(r,interactive=true){
 }
 function detail(){
   const r=w.rows[w.selected],type=status(w.selected),list=pending(),j=list.indexOf(w.selected);
-  label($('progress'),t('证据核对','Evidence review'),'scan');
-  $('counter').textContent=j>=0?(j+1)+' / '+list.length:t('第 '+(w.selected+1)+' 句','Sentence '+(w.selected+1));
+  const modes=$('progress');modes.replaceChildren();
+  for(const [all,text] of [[false,t('看疑点','Flags')],[true,t('逐句核对','Every sentence')]]){
+    const button=btn(text,()=>{
+      w.all=all;
+      const ids=pending();
+      const target=all?(ids[0]??0):(ids[0]??w.selected);
+      select(target,mobile.matches);
+    });
+    button.setAttribute('aria-pressed',String(!!w.all===all));
+    button.title=all?t('按稿件顺序核对所有未处理的句子','Review every remaining sentence in order'):t('只跳转到有提示或未匹配的句子','Jump to flags and unmatched sentences');
+    modes.append(button);
+  }
+  $('counter').textContent=w.all?(w.selected+1)+' / '+w.rows.length:j>=0?(j+1)+' / '+list.length:t('第 '+(w.selected+1)+' 句','Sentence '+(w.selected+1));
   iconBtn($('prev'),'left',t('上一处','Previous'),()=>move(-1));
   iconBtn($('next'),'right',t('下一处','Next'),()=>move(1));
   $('prev').disabled=$('next').disabled=w.rows.length===1||(j>=0&&list.length===1);
@@ -285,9 +378,9 @@ function detail(){
   const actions=el('div','','actions');
   const author=btn(t('手动修改','Edit sentence'),()=>editOne(),'pencil','ghost');
   if(type==='saved'){
-    if(!list.length)body.append(el('p',t('所有标记已处理，可导出修订稿。','All flags handled. Your draft is ready to export.'),'why'));
+    if(!list.length)body.append(el('p',Object.keys(w.done).length===w.rows.length?t('每句都已处理，可导出修订稿。','All sentences handled. Ready to export.'):t('标记已处理。还有未标记的句子，可切换到「逐句核对」。','Flags handled. Select Every sentence to check the rest.'),'why'));
     actions.append(btn(t('恢复原句','Restore'),()=>{
-      w.undo.push([w.selected,w.done[w.selected]]);delete w.done[w.selected];render();
+      w.undo.push([w.selected,w.done[w.selected]]);delete w.done[w.selected];render();checkpoint();
     },'undo','ghost'),btn(t('导出','Export'),share,'download','mainBtn'));
   }else{
     const [a,b]=r.evidence;
@@ -305,16 +398,21 @@ function detail(){
     actions.append(author,btn(t('保留原句','Keep as is'),()=>apply(r.text,'keep')));
   }
   body.append(actions);
-  if(type==='check'||type==='missing')body.append(el('p',t('处理后自动跳到下一处。','Moves to the next flag after review.'),'meta'));
+  if(w.all)body.append(el('p',t('已处理 '+Object.keys(w.done).length+' 句，共 '+w.rows.length+' 句。',Object.keys(w.done).length+' of '+w.rows.length+' sentences handled.'),'meta'));
+  else if(type==='check'||type==='missing')body.append(el('p',t('处理后自动跳到下一处。','Moves to the next flag after review.'),'meta'));
 }
 mobile.addEventListener('change',()=>{if(w)render()});
 function sources(){
   openDialog(t('参考材料','Sources'));
-  w.sources.forEach((s,k)=>inside.append(choice(s.name, 'file',()=>viewSource(k,[]))));
+  w.sources.forEach((s,k)=>{
+    inside.append(choice(s.name, 'file',()=>viewSource(k,[])));
+    if(s.notices)inside.append(el('p',s.notices.join(' '),'hint fileNotice'));
+  });
   inside.append(btn(t('编辑材料','Edit sources'),()=>editor('edit'),'pencil','ghost'));
 }
 function viewSource(k,hits){
   const doc=w.sources[k];openDialog(doc.name);
+  if(doc.notices)inside.append(el('p',doc.notices.join(' '),'hint fileNotice'));
   const chosen=new Set(hits.map(h=>h.line));
   inside.append(el('p',hits.length?t('绿色为匹配行。','Matched lines are green.'):t('全文','Full source'),'hint'));
   const lines=doc.text.split(/\r\n?|\n/);
@@ -342,6 +440,7 @@ function editOne(){
   if(r.evidence.length)inside.append(evidenceBox(r,false));
   const edit=el('textarea');edit.value=currentText(w.selected);edit.rows=4;edit.maxLength=4000;
   edit.spellcheck=false;
+  edit.maxLength=Math.max(edit.maxLength,edit.value.length);
   edit.setAttribute('aria-label',t('修改后的句子','Your revision'));
   const save=btn(t('保存修改','Apply edit'),()=>{
     const s=edit.value.trim();
@@ -358,10 +457,11 @@ function help(){
   openDialog(t('怎样核对稿件','How to review'));
   const copy=[
     [t('放入稿件和参考材料','Add a draft and sources'),t('先粘贴一篇稿件，再逐份添加参考材料。可打开 UTF-8 的 TXT 和 Markdown 文件。在完整版中，可把解析后的 PDF、Word、PPT 等材料带入离线审稿器。','Paste a draft and add each reference separately. Import UTF-8 TXT or Markdown here. The full workspace can prepare a local reviewer with extracted PDF, Word and slide text.')],
-    [t('点选稿子里的句子','Select a sentence'),t('黄色是规则发现的疑点，虚线表示没有匹配到原文。点击文件名看上下文。没有标记的句子也可以点开复查。','Amber highlights show possible changes. Dashed lines mean no close match. Select the file name to see context. Even unmarked sentences are selectable.')],
+    [t('点选稿子里的句子','Select a sentence'),t('黄色是规则发现的疑点，虚线表示没有匹配到原文。点击文件名看上下文。选「逐句核对」可从头检查所有未处理的句子。','Amber highlights show possible changes. Dashed lines mean no close match. Select the file name to see context. Select Every sentence to go through all remaining sentences.')],
     [t('哪些地方可能会错','Limits'),t('这是实验性工具。它用中英文词语、数值和相邻句匹配，可能漏报或误报，尤其是跨语言、人物指代和复杂推论。匹配只提供线索，不证明事实。','This experimental tool uses Chinese and English words, figures and nearby sentences. Expect misses and false alarms, especially for translations, pronouns and inference. A match is a lead, not verification.')],
-    [t('本页不上传稿件','Your drafts stay on this page'),t('无需模型密钥。在浏览器中处理，刷新后清除。导出可得到修订稿或包含证据和编辑决定的明文记录，请妥善保管。','No API key. Reloading clears your work. Exports are plain text and can include excerpts and editorial decisions. Keep them private.')],
+    [t('本页不上传稿件','Your drafts stay on this page'),t('无需模型密钥。默认刷新后清空。可在新建或编辑时选择暂存，点击稿件上的恢复标记即可清除。导出可得到修订稿或包含证据和编辑决定的明文记录，请妥善保管。','No API key. Reload clears your work by default. Opt in when editing a draft. Click Recovery on to remove the copy. Exports are plain text and can include excerpts and editorial decisions. Keep them private.')],
   ];
+  if(getPdfReader)copy.splice(1,0,[t('PDF 参考材料','PDF sources'),t('每份最多 10 MB、100 页。仅读取文字层，不识别扫描图片。打开 PDF 时会从本站加载阅读组件，文件留在本机。','Up to 10 MB and 100 pages per file. Text layer only. The PDF reader loads from this site on demand. Files stay on your device.')]);
   for(const [title,text] of copy)inside.append(el('h3',title),el('p',text));
 }
 function editor(mode){
@@ -379,31 +479,55 @@ function editor(mode){
   const blocks=new Map();
   const error=message=>{alert.textContent=message;if(message)alert.scrollIntoView({block:'nearest'})};
   const add=btn(t('添加材料','Add source'),()=>addBlock({name:'',text:''},true),'plus','sm');
+  const statusLine=el('div','','readStatus');statusLine.setAttribute('role','status');
   const loadFiles=(multiple)=>{
-    const picker=el('input');picker.type='file';picker.accept='.md,.txt,.markdown';picker.multiple=multiple;
+    const picker=el('input');picker.type='file';picker.accept='.md,.txt,.markdown'+(multiple&&getPdfReader?',.pdf':'');picker.multiple=multiple;
     picker.onchange=async()=>{
       const files=Array.from(picker.files||[]);
       if(!files.length)return;
       const blank=Array.from(blocks.entries()).filter(([,v])=>!v.text.value.trim()&&!v.name.value.trim());
       if(multiple&&files.length+blocks.size-blank.length>10)return error(t('最多可放入 10 份材料。','Up to 10 sources.'));
-      if(files.some(f=>f.size>240000||!/\.(txt|md|markdown)$/i.test(f.name)))return error(t('仅支持不超过 240 KB 的 TXT 和 Markdown 文件。','Use TXT or Markdown files up to 240 KB each.'));
+      if(!form.isConnected)return;
+      error('');const imported=[],failures=[];
+      const controls=[...form.elements].filter(n=>!n.disabled);
+      controls.forEach(n=>n.disabled=true);
       try{
-        const docs=await Promise.all(files.map(async f=>{
-          const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
-          if(!text.trim()||text.includes('\u0000'))throw Error();
-          return {name:f.name,text};
-        }));
-        if(multiple){
-          blank.forEach(([b])=>{b.remove();blocks.delete(b)});
-          docs.forEach(s=>addBlock(s));
-        }else{
-          if(draft.value.trim()&&!confirm(t('用文件内容替换输入框中的稿件？','Replace the draft with this file?')))return;
-          draft.value=docs[0].text;if(!subtitle.value)subtitle.value=docs[0].name;
+        for(const f of files){
+          if(!form.isConnected||!modal.open)return;
+          try{
+            if(multiple&&getPdfReader&&/\.pdf$/i.test(f.name)){
+              statusLine.textContent=t('正在读取 ','Reading ')+f.name;
+              let reader;
+              try{reader=await getPdfReader()}catch{throw Error(t('PDF 组件无法加载，请粘贴文字。','PDF reader unavailable. Paste the source text.'))}
+              const pdf=await reader.readPdf(f,lang,(page,n)=>{statusLine.textContent=f.name+' · '+page+' / '+n});
+              imported.push(pdf);
+            }else{
+              if(f.size>240000||!/\.(txt|md|markdown)$/i.test(f.name))throw Error(t('文字文件限 UTF-8 TXT 或 Markdown，最多 240 KB。','Use UTF-8 TXT or Markdown files up to 240 KB.'));
+              let text;
+              try{text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())}catch{}
+              if(!text?.trim()||text.includes('\u0000'))throw Error(t('请确认文件为 UTF-8 文本且非空。','Check for non-empty UTF-8 text.'));
+              imported.push({name:f.name,text});
+            }
+          }catch(err){failures.push(f.name+' · '+err.message)}
         }
-        error('');
-      }catch{error(t('无法读取。请确认文件为 UTF-8 文本且非空。','Cannot read file. Check for non-empty UTF-8 text.'))}
+        if(!form.isConnected||!modal.open)return;
+        if(multiple&&imported.length){
+          blank.forEach(([b])=>{b.remove();blocks.delete(b)});
+          imported.forEach(s=>addBlock(s));
+        }else if(imported.length){
+          if(draft.value.trim()&&!confirm(t('用文件内容替换输入框中的稿件？','Replace the draft with this file?')))return;
+          draft.value=imported[0].text;if(!subtitle.value)subtitle.value=imported[0].name;
+        }
+        error(failures.join('\n'));
+      }finally{
+        controls.forEach(n=>n.disabled=false);
+        add.disabled=blocks.size>=10;statusLine.textContent='';
+      }
     };
-    picker.click();
+    picker.hidden=true;
+    picker.addEventListener('cancel',()=>picker.remove(),{once:true});
+    picker.addEventListener('change',()=>picker.remove(),{once:true});
+    form.append(picker);picker.click();
   };
   function addBlock(source,focus=false){
     const block=el('div','','block'),line=el('div','','group');
@@ -414,20 +538,30 @@ function editor(mode){
       block.remove();blocks.delete(block);add.disabled=false;
     });
     line.append(icon('file'),name,remove);
-    block.append(line,text);area.append(block);
+    block.append(line,text);
+    if(source.pages||source.locations){
+      const note=el('p','','hint fileNotice');
+      text.oninput=()=>{
+        const same=source.text===text.value;
+        note.textContent=same?(source.notices?.join(' ')||t('保留原始位置，请核对解析结果。','Original locations retained. Check the extracted text.')):t('文字已改动，将改用行号定位。','Text changed. Citations will use line numbers.');
+      };
+      text.oninput();block.append(note);
+    }
+    area.append(block);
     blocks.set(block,{name,text,source});add.disabled=blocks.size>=10;
     if(focus)text.focus();
   }
   const a=el('div','','fields'),b=el('div','','fields'),lbl=el('label',t('待核对稿件','Your draft'));lbl.htmlFor=draft.id;
   a.append(lbl,btn(t('打开文件','Open file'),()=>loadFiles(false),'file','sm'));
-  b.append(el('span',t('参考材料','Source material')),btn(t('批量打开','Open files'),()=>loadFiles(true),'files','sm'));
-  const hint=el('p',t('TXT / Markdown · 稿件最多 12,000 字符，材料最多 10 份、共 60,000 字符。仅本页处理，刷新后清空。','TXT / Markdown · Up to 12,000 draft characters and 10 sources totaling 60,000 characters. Local only. Reloading clears your work.'),'hint');
-  form.append(subtitle,a,draft,b,area,add,hint);
+  b.append(el('span',t('参考材料','Source material')),btn(getPdfReader?t('打开 PDF 或文本','Open PDF or text'):t('批量打开','Open files'),()=>loadFiles(true),'files','sm'));
+  const hint=el('p',t('稿件限 12,000 字符，材料最多 10 份，共 60,000 字符。','Up to 12,000 characters in your draft and 60,000 across 10 sources.')+(getPdfReader?t(' PDF 仅读文字层，限 10 MB、100 页。',' PDF text only, up to 10 MB and 100 pages.'):'') ,'hint');
+  form.append(subtitle,a,draft,b,statusLine,area,add,hint);
+  const consent=offerRecovery(form,editing);
   drafts.forEach(s=>addBlock(s));
   const run=btn(t('开始核对','Review draft'),null,'scan','mainBtn');run.type='submit';
   const actions=el('div','','actions');
   actions.append(btn(t('取消','Cancel'),()=>modal.close()),run);
-  if(editing&&w.undo.length)form.append(el('p',t('重新核对会以当前修订稿为准，并清除这篇稿件之前的操作记录。','Reviewing the revised text starts a new edit history.'),'hint'));
+  if(editing&&(w.undo.length||Object.keys(w.done).length))form.append(el('p',t('重新核对会以当前修订稿为准，并清除这篇稿件之前的操作记录。','Reviewing the revised text starts a new edit history.'),'hint'));
   form.append(alert,actions);inside.append(form);
   form.onsubmit=async e=>{
     e.preventDefault();
@@ -435,16 +569,25 @@ function editor(mode){
     const raw=draft.value;
     const sources=Array.from(blocks.values(),({source,name,text},i)=>{
       const entry={name:name.value.trim()||t('材料 ','Source ')+(i+1),text:text.value};
-      if(source.text===text.value&&source.locations)entry.locations=source.locations;
+      if(source.text===text.value){
+        if(source.pages){entry.pages=source.pages;if(source.notices)entry.notices=source.notices}
+        else if(source.locations)entry.locations=source.locations;
+      }
       return entry;
     });
     if(!raw.trim()||!sources.length||sources.some(s=>!s.text.trim()))return error(t('请放入稿件和至少一份材料，移除空白的材料框。','Provide a draft and at least one source. Remove any blank source fields.'));
     if(raw.length>12000||sources.length>10||sources.reduce((sum,s)=>sum+s.text.length,0)>60000)return error(t('文字超出上限，请分段核对。没有截断或提交任何文字。','Text exceeds the limit. Split it into smaller reviews. Nothing was truncated or sent.'));
-    const input={draft:raw,title:subtitle.value.trim()||t('未命名稿件','Untitled draft'),sources,key:editing&&w.sample==null?w.key:'draft'+(++serial)};
+    const input={draft:raw,title:subtitle.value.trim()||t('未命名稿件','Untitled draft'),sources,all:!!(editing&&w.all),key:editing&&w.sample==null?w.key:'draft'+(++serial)};
     run.disabled=true;run.textContent=t('正在匹配…','Matching…');
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     if(!modal.open||!form.isConnected)return;
-    try{start(input);modal.close()}
+    try{
+      const remove=editing&&w.key===pinned&&!consent?.checked;
+      const rows=compare(input);
+      if(remove&&!forget())return;
+      start(input,rows);modal.close();
+      if(consent?.checked)checkpoint(true);
+    }
     catch{error(t('未能完成核对，请将长段落拆成较短的句子后再试。','Review failed. Try splitting long passages into shorter sentences.'))}
     run.disabled=false;label(run,t('开始核对','Review draft'),'scan');
   };
@@ -456,6 +599,7 @@ function saveFile(name,text){
 }
 function ledger(){
   const lines=[w.title,t('仅本页规则核对，未联网核查。人工决定不等于证据支持。','Local rule matching only. Editorial actions are not evidence.'),'',t('修订稿','Revised draft'),revised(),''];
+  for(const doc of w.sources)if(doc.notices)lines.push(doc.name,...doc.notices,'');
   w.rows.forEach((r,i)=>{
     lines.push('#'+(i+1)+'  '+r.text);
     if(!r.evidence.length)lines.push(t('没有匹配到原文','No close passage found'));
@@ -483,4 +627,4 @@ function share(){
   choice(t('下载核对记录 · TXT','Download review log · TXT'),'note',()=>saveFile('Trace-review.txt',ledger())));
 }
 openExample(0);
-if(preload?.sources?.length)editor('preload');
+if(preload?.sources?.length)editor('preload');else restore();

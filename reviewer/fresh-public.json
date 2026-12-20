@@ -1,0 +1,295 @@
+{
+  "references": {
+    "R01": {
+      "name": "2024年全国教育事业发展统计公报",
+      "text": "全国小学招生1616.63万人，在校生10584.37万人，毕业生1857.27万人。",
+      "url": "https://hudong.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202506/t20250611_1193760.html",
+      "published": "2025-06-11"
+    },
+    "R02": {
+      "name": "2024年居民收入和消费支出情况",
+      "text": "全国居民人均可支配收入41314元，比上年名义增长5.3%，扣除价格因素，实际增长5.1%",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202501/t20250117_1958325.html",
+      "published": "2025-01-17"
+    },
+    "R03": {
+      "name": "关于2025年加力扩围实施大规模设备更新和消费品以旧换新政策的通知(发改环资〔2025〕13号)",
+      "text": "按产品销售价格的15%给予补贴，每位消费者每类产品可补贴1件，每件补贴不超过500元。",
+      "url": "https://www.ndrc.gov.cn/xwdt/ztzl/tddgmsbgxhxfpyjhx/gzdt/202501/t20250108_1395617_ext.html",
+      "published": "2025-01-08"
+    },
+    "R04": {
+      "name": "创历史纪录！我国航空公司完成的旅客运输量突破7亿人次！",
+      "text": "今年春运、暑运期间，民航日均旅客运输量分别完成210万人次和229万人次",
+      "url": "https://www.caac.gov.cn/PHONE/XWZX/MHYW/202412/t20241216_226136.html",
+      "published": "2024-12-16"
+    },
+    "R05": {
+      "name": "2024年通信业统计公报",
+      "text": "5G基站占移动电话基站总数达33.6%，占比较上年末提升4.5个百分点。",
+      "url": "https://www.miit.gov.cn/gxsj/tjfx/txy/art/2025/art_641c048c5d4f4e308098bf6c4e3dcb4a.html",
+      "published": "2025-01-26"
+    },
+    "R06": {
+      "name": "嫦娥六号月壤样品揭示首个月球背面古磁场信息",
+      "text": "嫦娥六号玄武岩样品的古磁场强度结果揭示月球磁场可能在28亿年前发生反弹",
+      "url": "https://www.cas.cn/syky/202412/t20241219_5043042.shtml",
+      "published": "2024-12-20"
+    },
+    "R07": {
+      "name": "2020 Census Apportionment Results Delivered to the President",
+      "text": "The U.S. resident population represents the total number of people living in the 50 states and the District of Columbia.",
+      "url": "https://www.census.gov/newsroom/press-releases/2021/2020-census-apportionment-results.html",
+      "published": "2021-04-26"
+    },
+    "R08": {
+      "name": "NASA’s Parker Solar Probe Makes History With Closest Pass to Sun",
+      "text": "NASA’s Parker Solar Probe hurtled through the solar atmosphere at a blazing 430,000 miles per hour",
+      "url": "https://science.nasa.gov/missions/parker-solar-probe/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/",
+      "published": "2024-12-27"
+    },
+    "R09": {
+      "name": "Nearly 1.8 billion adults at risk of disease from not doing enough physical activity",
+      "text": "nearly one third (31%) of adults worldwide, approximately 1.8 billion people, did not meet the recommended levels of physical activity in 2022.",
+      "url": "https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity",
+      "published": "2024-06-26"
+    },
+    "R10": {
+      "name": "Electricity - Renewables 2024",
+      "text": "Offshore wind capacity growth is expected to reach 212 GW by 2030, almost quadrupling the previous six-year period.",
+      "url": "https://www.iea.org/reports/renewables-2024/electricity",
+      "published": "2024-10-09"
+    },
+    "R11": {
+      "name": "Employment Situation News Release - 2024 M13 Results",
+      "text": "The unemployment rate changed little at 4.1 percent in December.",
+      "url": "https://www.bls.gov/news.release/archives/empsit_01102025.htm",
+      "published": "2025-01-10"
+    },
+    "R12": {
+      "name": "Association between active commuting and incident cardiovascular disease, cancer, and mortality: prospective cohort study",
+      "text": "Cycle commuting was associated with a lower risk of CVD, cancer, and all cause mortality.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28424154/",
+      "published": "2017-04-19",
+      "article": "https://www.bmj.com/content/357/bmj.j1456/"
+    }
+  },
+  "cases": [
+    {
+      "id": "R01a",
+      "lang": "zh",
+      "draft": "全国小学当年招收新生1857.27万人。",
+      "expected": "review",
+      "kind": "number",
+      "explanation": "把毕业生人数误作招生人数。",
+      "source": "R01"
+    },
+    {
+      "id": "R01b",
+      "lang": "zh",
+      "draft": "全国小学毕业生人数为1857.27万人。",
+      "expected": "clean",
+      "kind": "number",
+      "explanation": "毕业生人数与公报一致。",
+      "source": "R01"
+    },
+    {
+      "id": "R02a",
+      "lang": "zh",
+      "draft": "扣除价格因素后，全国居民人均可支配收入同比增长5.3%。",
+      "expected": "review",
+      "kind": "basis",
+      "explanation": "名义增速被写成扣除价格因素后的实际增速。",
+      "source": "R02"
+    },
+    {
+      "id": "R02b",
+      "lang": "zh",
+      "draft": "全国居民人均可支配收入比上年实际增长5.1%。",
+      "expected": "clean",
+      "kind": "basis",
+      "explanation": "实际增速已扣除价格因素。",
+      "source": "R02"
+    },
+    {
+      "id": "R03a",
+      "lang": "zh",
+      "draft": "补贴按产品售价的15%计算，每件最高补贴500元。",
+      "expected": "clean",
+      "kind": "qualifier",
+      "explanation": "保留比例和每件上限。",
+      "source": "R03"
+    },
+    {
+      "id": "R03b",
+      "lang": "zh",
+      "draft": "消费者每类产品可补贴1件，每件都能获得500元补贴。",
+      "expected": "review",
+      "kind": "qualifier",
+      "explanation": "把单件补贴的上限改成固定金额。",
+      "source": "R03"
+    },
+    {
+      "id": "R04a",
+      "lang": "zh",
+      "draft": "今年春运期间，民航日均旅客运输量达229万人次。",
+      "expected": "review",
+      "kind": "time",
+      "explanation": "将暑运数据错配给春运。",
+      "source": "R04"
+    },
+    {
+      "id": "R04b",
+      "lang": "zh",
+      "draft": "今年暑运期间，民航日均旅客运输量为229万人次。",
+      "expected": "clean",
+      "kind": "time",
+      "explanation": "按“分别”的顺序，第二个数值对应暑运。",
+      "source": "R04"
+    },
+    {
+      "id": "R05a",
+      "lang": "zh",
+      "draft": "5G基站占移动电话基站总数的比重比上年末增加4.5个百分点。",
+      "expected": "clean",
+      "kind": "unit",
+      "explanation": "保留了占比变化的单位。",
+      "source": "R05"
+    },
+    {
+      "id": "R05b",
+      "lang": "zh",
+      "draft": "5G基站占移动电话基站总数的比重较上年末增长4.5%。",
+      "expected": "review",
+      "kind": "unit",
+      "explanation": "占比的百分点差被改写为相对增长率。",
+      "source": "R05"
+    },
+    {
+      "id": "R06a",
+      "lang": "zh",
+      "draft": "嫦娥六号玄武岩样品显示，月球磁场在28亿年前可能发生过反弹。",
+      "expected": "clean",
+      "kind": "uncertainty",
+      "explanation": "保留原文的推测语气。",
+      "source": "R06"
+    },
+    {
+      "id": "R06b",
+      "lang": "zh",
+      "draft": "嫦娥六号玄武岩样品证实，月球磁场在28亿年前发生了反弹。",
+      "expected": "review",
+      "kind": "uncertainty",
+      "explanation": "“可能”被改成确定性的结论。",
+      "source": "R06"
+    },
+    {
+      "id": "R07a",
+      "lang": "en",
+      "draft": "The U.S. resident population covers only the 50 states and excludes the District of Columbia.",
+      "expected": "review",
+      "kind": "scope",
+      "explanation": "The draft removes the district from the count.",
+      "source": "R07"
+    },
+    {
+      "id": "R07b",
+      "lang": "en",
+      "draft": "The U.S. resident population includes people living in the District of Columbia as well as the 50 states.",
+      "expected": "clean",
+      "kind": "scope",
+      "explanation": "The geographical coverage includes the district.",
+      "source": "R07"
+    },
+    {
+      "id": "R08a",
+      "lang": "en",
+      "draft": "NASA’s Parker Solar Probe traveled through the solar atmosphere at 430,000 miles per hour.",
+      "expected": "clean",
+      "kind": "unit",
+      "explanation": "The draft keeps the speed and unit.",
+      "source": "R08"
+    },
+    {
+      "id": "R08b",
+      "lang": "en",
+      "draft": "NASA’s Parker Solar Probe traveled through the solar atmosphere at 430,000 kilometers per hour.",
+      "expected": "review",
+      "kind": "unit",
+      "explanation": "The speed unit changed from miles per hour to kilometers per hour without a conversion.",
+      "source": "R08"
+    },
+    {
+      "id": "R09a",
+      "lang": "en",
+      "draft": "In 2022, 31% of adults worldwide fell short of recommended physical activity levels.",
+      "expected": "clean",
+      "kind": "scope",
+      "explanation": "The statistic applies to adults worldwide.",
+      "source": "R09"
+    },
+    {
+      "id": "R09b",
+      "lang": "en",
+      "draft": "In 2022, 31% of the world’s population fell short of recommended physical activity levels.",
+      "expected": "review",
+      "kind": "scope",
+      "explanation": "The draft extends adult data to people of all ages.",
+      "source": "R09"
+    },
+    {
+      "id": "R10a",
+      "lang": "en",
+      "draft": "Offshore wind capacity growth has already reached 212 GW.",
+      "expected": "review",
+      "kind": "forecast",
+      "explanation": "The projected increase is presented as an observed outcome.",
+      "source": "R10"
+    },
+    {
+      "id": "R10b",
+      "lang": "en",
+      "draft": "Offshore wind capacity is expected to grow by 212 GW by 2030.",
+      "expected": "clean",
+      "kind": "forecast",
+      "explanation": "The draft presents the increase as a projection.",
+      "source": "R10"
+    },
+    {
+      "id": "R11a",
+      "lang": "en",
+      "draft": "The unemployment rate held roughly steady at 4.1% in January.",
+      "expected": "review",
+      "kind": "time",
+      "explanation": "The reference describes December, not January.",
+      "source": "R11"
+    },
+    {
+      "id": "R11b",
+      "lang": "en",
+      "draft": "In December the unemployment rate was little changed at 4.1%.",
+      "expected": "clean",
+      "kind": "time",
+      "explanation": "The rate and month agree.",
+      "source": "R11"
+    },
+    {
+      "id": "R12a",
+      "lang": "en",
+      "draft": "Commuting by bicycle was linked to a lower risk of cancer.",
+      "expected": "clean",
+      "kind": "causal",
+      "explanation": "The association is retained for one of the measured outcomes.",
+      "source": "R12"
+    },
+    {
+      "id": "R12b",
+      "lang": "en",
+      "draft": "Commuting by bicycle directly reduced the risk of cancer.",
+      "expected": "review",
+      "kind": "causal",
+      "explanation": "An observed association alone cannot establish a causal reduction.",
+      "source": "R12"
+    }
+  ]
+}

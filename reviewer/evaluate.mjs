@@ -5,13 +5,19 @@ import { review } from './engine.mjs';
 const argv = process.argv.slice(2);
 const json = argv.includes('--json');
 const args = argv.filter(arg => arg !== '--json');
-if (args.length !== 1 || !['dev', 'heldout'].includes(args[0]) || argv.length !== 1 + Number(json)) {
-  console.error('Usage: node reviewer/evaluate.mjs <dev|heldout> [--json]');
+if (args.length !== 1 || !['dev', 'heldout', 'fresh-synthetic', 'fresh-public', 'challenge', 'validation'].includes(args[0]) || argv.length !== 1 + Number(json)) {
+  console.error('Usage: node reviewer/evaluate.mjs <dev|heldout|fresh-synthetic|fresh-public|challenge|validation> [--json]');
   process.exit(2);
 }
 const split = args[0];
 const labels = ['review', 'clean', 'unmatched'];
-const cases = JSON.parse(readFileSync(new URL('./' + split + '.json', import.meta.url), 'utf8'));
+const data = JSON.parse(readFileSync(new URL('./' + split + '.json', import.meta.url), 'utf8'));
+// Each public excerpt is stored once, with two independent candidate sentences.
+const cases = Array.isArray(data) ? data : data.cases.map(row => {
+  const src = data.references[row.source];
+  if (!src?.url?.startsWith('https://')) throw Error('Missing source link ' + row.id);
+  return {...row, sources: [src]};
+});
 if (!Array.isArray(cases) || !cases.length) throw new Error('Empty or invalid evaluation split');
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;

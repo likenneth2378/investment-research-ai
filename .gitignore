@@ -31,3 +31,9 @@ trace-*.json
 
 # Private local reviewer exports
 Trace-private*.html
+Trace-review*.txt
+Trace-draft*.txt
+
+# Static reviewer build inputs and outputs
+dist/
+pdfjs-dist-*.tgz
