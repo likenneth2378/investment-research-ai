@@ -522,19 +522,28 @@ function compare(q,ranks,index,lang,prev) {
 }
 
 export function review(draft,sources,lang='zh') {
-  if(typeof draft!=='string'||!Array.isArray(sources)||sources.some(x=>!x||typeof x.text!=='string'))throw new TypeError('Expected draft and an array of {name, text} sources');
-  const index=indexSources(sources);
-  let prev=[];
-  const out=[];
-  for(const part of passages(draft)){
-    const q=info(part);
-    const ranks=rank(q,index);
-    const record=compare(q,ranks,index,lang,prev);
-    out.push(record);
-    prev=ranks;
-  }
-  return out;
+  return Array.from(review.plan(draft,sources,lang));
 }
+
+// Consume a rewrite a few sentences at a time. The index and previous
+// matches live across pages so a page boundary never resets the context.
+review.plan = function(draft,sources,lang='zh'){
+  if(typeof draft!=='string'||!Array.isArray(sources)||sources.some(x=>!x||typeof x.text!=='string'))throw new TypeError('Expected draft and an array of {name, text} sources');
+  const parts=passages(draft);
+  return {
+    length:parts.length,
+    *[Symbol.iterator](){
+      const index=indexSources(sources);
+      let prev=[];
+      for(const part of parts){
+        const q=info(part);
+        const ranks=rank(q,index);
+        yield compare(q,ranks,index,lang,prev);
+        prev=ranks;
+      }
+    }
+  };
+};
 
 // Search is a separate, user-initiated view. Keep the automatic ranking and
 // evaluation outputs unchanged. Store only offsets, never an editable quote.

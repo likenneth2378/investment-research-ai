@@ -230,3 +230,85 @@ footer button,footer a{font-size:.775rem}footer{justify-content:center;column-ga
   .findMeta{gap:6px}
   .findMeta .ghost{padding-inline:10px}
 }
+
+/* Before/after comparison and export share one surface. */
+dialog.revisionDialog{width:min(94%,860px)}
+.revisionDialog[open]{display:flex;flex-direction:column}
+.revisionDialog .modalHead{flex-shrink:0;border-bottom:0;padding-bottom:6px}
+.revisionDialog #inside{display:flex;flex-direction:column;min-height:0;padding:0}
+.revisionDialog :is(.revisionTabs,.revisionActions,.revisionTitle,.revisionTools){display:flex;align-items:center;gap:10px}
+.revisionTabs,.revisionActions{flex:none;flex-wrap:wrap;padding:0 25px}
+.revisionTabs{border-bottom:1px solid var(--rule)}
+.revisionTabs button{border-radius:0;gap:6px;font-weight:500;min-height:46px;padding:7px 10px;border-bottom:2px solid transparent}
+.revisionTabs button[aria-pressed=true]{border-color:var(--primary);color:var(--primary);font-weight:600}
+.tabCount{font-size:.84rem;font-variant-numeric:tabular-nums;font-weight:500;background:var(--bg);min-width:21px;padding-inline:4px;border-radius:5px}
+.revisionTabs button[aria-pressed=true] .tabCount{background:var(--tint)}
+.revisionHint{color:var(--soft);font-size:.88rem;padding:14px 25px 0}
+.revisionList{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 25px 8px}
+.revisionList textarea{margin:15px 0 10px;display:block;width:100%;line-height:1.8}
+.revisionItem{padding:14px 0 13px}
+.revisionItem+.revisionItem{border-top:1px solid var(--rule)}
+.revisionTitle{flex-wrap:wrap;color:var(--soft);font-size:.875rem;row-gap:4px}
+.revisionTitle strong{font-weight:600;color:var(--ink)}
+.revisionTitle .method{font-size:.84rem}
+.initialFlag{color:#8b541a;border-left:1px solid var(--rule);padding-left:10px}
+.revisionTitle button,.quickCheck{font-size:.86rem;gap:3px;padding:4px 0;min-height:32px}
+.revisionTitle button{flex-direction:row-reverse}
+.revisionTitle svg,.quickCheck svg{width:16px;height:16px}
+.revisionPair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin:8px 0}
+.revisionPair>div{min-width:0}
+.revisionPair>div+div{border-left:1px solid var(--rule);padding-left:24px}
+.revisionPair .before>span,.revisionPair .after>span{color:var(--soft);font-size:.86rem}
+.revisionPair .after>span{color:var(--green)}
+#inside .revisionPair p,#inside p.revisionSingle{color:var(--ink);margin:4px 0;white-space:pre-wrap;line-height:1.85;overflow-wrap:anywhere}
+.revisionPair del,.revisionPair ins{padding:2px 0;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.revisionPair del{background:#fce8e8;color:#893d43;text-decoration-color:#aa5159}
+.revisionPair ins{background:#d7f4e8;color:#0b644e;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#68b6a2}
+.revisionTools .originalRef{flex:1;min-width:0}
+.originalRef summary{color:#4e6378;font-size:.87rem;cursor:pointer;padding:6px 0}
+.originalRef[open] summary,.quickCheck{color:var(--primary)}
+.originalRef[open]+.quickCheck{align-self:flex-start}
+.quickCheck{flex-shrink:0;margin-left:auto}
+.editCheck{background:#f6f8fc;border-radius:9px;padding:13px 16px;margin:9px 0 4px}
+.editCheck strong,.originalRef>strong{font-size:.9rem;font-weight:600}
+#inside .editCheck p,#inside .originalRef p{font-size:.94rem;margin:6px 0}
+#inside .editCheck .recheckIssue{color:#8b541a}
+#inside .editCheck .reviewQuote{font-weight:600;color:var(--ink)}
+.revisionList .refs{margin:9px 0}
+.revisionList .ref{padding:10px 13px}
+.revisionList .refHead{margin-bottom:3px}
+#inside .revisionEmpty{text-align:center;margin:42px 0;color:var(--soft)}
+.revisionActions{padding-block:16px;border-top:1px solid var(--rule)}
+.revisionActions button{min-height:40px}
+.revisionActions button:first-child{padding-left:0}
+@media(max-width:620px){
+  .revisionDialog .modalHead{padding:10px 14px 2px}
+  .revisionDialog .modalHead h2{font-size:1.02rem}
+  .revisionDialog :is(.revisionTabs,.revisionActions,.revisionTitle,.revisionTools){gap:5px}
+  .revisionDialog :is(.revisionTabs,.revisionActions,.revisionList,.revisionHint){padding-inline:13px}
+  .revisionDialog .revisionTabs{justify-content:space-between}
+  .revisionTabs button{padding-inline:1px;gap:3px;font-size:.84rem;min-height:40px}
+  .tabCount{min-width:15px;padding-inline:2px;font-size:.8rem}
+  .revisionHint{font-size:.84rem;padding-top:10px}
+  .revisionPair{display:block}
+  .revisionPair>div+div{border:0;padding:4px 0 0}
+  .revisionTitle{font-size:.84rem}
+  .initialFlag{padding-left:6px}
+  .revisionItem{padding:10px 0}
+  .revisionActions{padding-block:10px}
+  .revisionActions button{padding:6px;font-size:.84rem}
+  .revisionActions .grow,.revisionActions svg{display:none}
+  .revisionActions{justify-content:space-between}
+  .revisionTools{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .revisionDialog .revisionActions{padding-inline:8px;gap:3px}
+  .revisionActions button{font-size:.8rem;padding-inline:3px;min-height:42px}
+  .revisionDialog .revisionTabs{padding-inline:9px;gap:3px}
+  .revisionTabs button{font-size:.8rem}
+}
+@media(max-height:480px){
+  .revisionDialog[open]{display:block}
+  .revisionDialog #inside{display:block}
+  .revisionList{overflow:visible}
+}
