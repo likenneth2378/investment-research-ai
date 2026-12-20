@@ -35,10 +35,44 @@ export function createRecovery(storage) {
     }
   }
 
+  function rowKeys(rows, length) {
+    const keys = record(rows);
+    for (const key of keys) check(/^(0|[1-9]\d*)$/.test(key) && Number(key) < length);
+    return keys;
+  }
+
+  function splitsPair(text, i) {
+    return /[\uD800-\uDBFF]/.test(text[i-1]) && /[\uDC00-\uDFFF]/.test(text[i]);
+  }
+
+  // Source offsets are absolute UTF-16 positions. Index each referenced
+  // document at most once, even if many sentences cite the same line.
+  function validatePins(pins, sources, length) {
+    const starts = new Map();
+    for (const key of rowKeys(pins, length)) {
+      const pin = pins[key];
+      record(pin, ['source', 'line', 'start', 'end']);
+      const {source, line, start, end} = pin;
+      check([source, line, start, end].every(Number.isSafeInteger));
+      check(source >= 0 && source < sources.length && line >= 1);
+      const {text} = sources[source];
+      check(start >= 0 && start < end && end <= text.length);
+      if (!starts.has(source)) {
+        const offsets = [0];
+        for (const m of text.matchAll(/\r\n?|\n/g)) offsets.push(m.index + m[0].length);
+        starts.set(source, offsets);
+      }
+      const offsets = starts.get(source);
+      check(line <= offsets.length && start >= offsets[line-1] && end <= (offsets[line] ?? text.length));
+      check(!/\s/.test(text[start]) && !/\s/.test(text[end-1]));
+      check(!splitsPair(text, start) && !splitsPair(text, end));
+    }
+  }
+
   function validate(data) {
-    const mode=data!=null&&Object.hasOwn(data,'all');
-    record(data, ['lang', 'draft', 'title', 'sources', 'selected', 'done', ...(mode?['all']:[])]);
-    if(mode)check(typeof data.all==='boolean');
+    const optional = ['all', 'pins'].filter(key => data != null && Object.hasOwn(data, key));
+    record(data, ['lang', 'draft', 'title', 'sources', 'selected', 'done', ...optional]);
+    if (optional.includes('all')) check(typeof data.all === 'boolean');
     const {lang, draft, title, sources, selected, done} = data;
     check(lang === 'zh' || lang === 'en');
     check(typeof title === 'string' && title.length <= 256);
@@ -65,18 +99,24 @@ export function createRecovery(storage) {
       }
       remaining -= source.text.length;
     }
+    const pins = optional.includes('pins') ? data.pins : {};
+    validatePins(pins, sources, draft.length);
     let characters = 0;
-    for (const index of record(done)) {
-      check(/^(0|[1-9]\d*)$/.test(index) && Number(index) < draft.length);
+    for (const index of rowKeys(done, draft.length)) {
       const action = done[index];
       record(action, ['type', 'text']);
       check(['edit', 'extract', 'keep'].includes(action.type));
-      // A kept sentence may occupy the entire draft. The editor can also
-      // shorten such a sentence without first cutting it to 4,000 characters.
-      const limit = action.type === 'keep' ? draft.length : Math.max(draft.length, 4000);
-      check(typeof action.text === 'string' && action.text.length <= limit && action.text.trim());
+      check(typeof action.text === 'string');
       characters += action.text.length;
       check(characters <= maxSize);
+      if (action.type === 'extract' && Object.hasOwn(pins, index)) {
+        const {source, start, end} = pins[index];
+        check(action.text.length === end - start && action.text === sources[source].text.slice(start, end));
+      } else {
+        // Keep and edit support sentences that span the entire draft.
+        const limit = action.type === 'keep' ? draft.length : Math.max(draft.length, 4000);
+        check(action.text.length <= limit && action.text.trim());
+      }
     }
     return data;
   }

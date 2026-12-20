@@ -4,6 +4,27 @@
 
 [Try the three examples](https://trace-evidence-reader.likenn2378.chatgpt.site/?example=creator) · [Inspect the test cases](../reviewer/trial/) · [Earlier evaluation](https://github.com/likenneth2378/investment-research-ai/blob/5b344aba207648de99b237e20745105ab343afde/docs/evaluation.md)
 
+## Passage retrieval
+
+**新一轮只测能否找到目标原文。** 在 20 条新编的双文件题中，首条引文命中 11 条，合计原有自动引文命中 12 条。「查找原文」显示的前五条候选包含 17 条目标原句。用户能否选对、改写是否忠实，仍要单独评估。
+
+[Inspect the new cases](../reviewer/trial/retrieval.json) · [Scoring code](../reviewer/trial/retrieval.mjs) · [Search UI](trace-find.jpg)
+
+| Drafts | First automatic quote | Any automatic quote | First two suggestions | Up to five suggestions |
+| --- | ---: | ---: | ---: | ---: |
+| 20 new, two fictional sources each | 11 | 12 | 15 | 17 |
+| 48 previous creator rewrites | 38 | 38 | 48 | 48 |
+| 20 previous report rewrites | 18 | 18 | 18 | 18 |
+| All 88 | 67 | 68 | 81 | 83 |
+
+We fixed the suggestion order before reading the 20 new cases. A separate AI author prepared 12 Chinese and 8 English cases without the engine or earlier labels. The two older sets were already known. Each case identifies a target file and line. The retriever sees the draft and documents only. A hit requires the designated source and line, and every candidate must reproduce the exact span. Other lines may also be relevant. There was no independent human validation.
+
+The first two suggestions use the existing lexical ranking. We then add the following and preceding sentences of the first match when adjacent, fill remaining slots with other ranked passages, and remove duplicates. Candidates may offer context only. Across the 88 drafts, 15 target lines absent from the automatic evidence became available in suggestions. This measures availability after opening the picker. It does not measure human choices or improve the original automatic flags.
+
+**Remaining misses** were R01, R02, R07, L04.2 and L05.2. In R01, “晚上九点半” and “21时30分” refer to the same time, but the schedule and event listing serve different purposes. Searching for “周五” in the schedule finds the correct passage. Manual search is excluded from the table.
+
+Run `node reviewer/trial/retrieval.mjs` from the repository root to inspect the counts and all missed IDs. The original 568 automatic outputs were unchanged when this feature was added. The following sections document the [earlier evaluation at its original revision](https://github.com/likenneth2378/investment-research-ai/blob/07ce2ce5f55aa0687aebd56ea3cc700af64e45da/docs/evaluation.md).
+
 ## 1. Can the browser generalize beyond the examples?
 
 The creator demo illustrates how a year-end total becomes new signings, an option becomes a requirement, and intent becomes action. Those three questions were known during development. We kept them out of the comparison below.

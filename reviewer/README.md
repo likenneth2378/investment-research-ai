@@ -24,7 +24,11 @@ The first PDF opens the local [PDF.js](https://github.com/mozilla/pdf.js) reader
 
 - Draft input accepts text up to 12,000 UTF-16 units. The ten reference slots share 60,000 units. Each PDF is limited to 10,000,000 bytes and 100 pages.
 - Only the PDF text layer is extracted. Check page warnings, columns, tables and symbols against the original. Run OCR separately for scans. Editing extracted text switches citations to line numbers.
-- The reviewer keeps work in memory by default. On opt-in after a successful review, one tab-scoped `sessionStorage` entry holds plain text, filenames, location data, warnings, selection, review mode and saved decisions. It excludes the PDF file, unsubmitted edits, undo stack and model credentials. A new opt-in replaces the previous copy. The app expires it on the first read at least 12 hours after its last save. Browsers may restore tabs or block storage. Click **Recovery on** to clear the copy. Export important work before closing the tab.
+- The reviewer keeps work in memory by default. On opt-in after a successful review, one tab-scoped `sessionStorage` entry holds plain text, filenames, location data, warnings, selection, review mode, optional manual source offsets and saved decisions. It excludes the PDF file, unsubmitted edits, undo stack and model credentials. A new opt-in replaces the previous copy. The app expires it on the first read at least 12 hours after its last save. Browsers may restore tabs or block storage. Click **Recovery on** to clear the copy. Export important work before closing the tab.
+
+## Finding a passage
+
+Use **Find passage** to see up to five suggestions. Use **Browse all** or filter by document and search for a literal phrase within a sentence. Matching normalizes Unicode, letter case and whitespace. The quoted text always comes from the original source string. Every selection is resolved against a whole sentence, document index, one-based line and exact UTF-16 offsets. The app recomputes the comparison on that sentence in isolation, keeps the first automatic result available and leaves the user's draft unchanged. A fresh review resets selections. See [retrieval results](../docs/evaluation.md#passage-retrieval).
 
 ## Release checks
 

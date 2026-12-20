@@ -202,6 +202,43 @@ footer button,footer a{font-size:.775rem}footer{justify-content:center;column-ga
   html[lang=en] #progress button{flex:1}
 }
 .ref .sourceTerm{background:#d5f4e9;color:#12594a;font-weight:600;border-radius:3px}
+
+/* Keep passage selection separate from accepting a revision. */
+.findTools,.findTop,.findBar,.findMeta,.findPages{display:flex;align-items:center;gap:10px;min-width:0}
+.findTools{flex-wrap:wrap;margin:7px 0 12px;gap:4px}
+.refs+.findTools{margin-top:-12px}
+.findTools button,.findTop button{color:var(--primary);font-size:.88rem;padding:4px 6px}
+.findTools button:first-child{margin-left:-5px}
+.findTools svg{width:16px;height:16px}
+.findTools+.actions{margin-top:9px}
+.pinLabel,.originalMatch,.nearby,.findTop,.findMeta,.findPages{color:var(--soft);font-size:.88rem}
+.pinLabel{margin:14px 0 0;color:var(--green)}
+.pinLabel+.refs{margin-top:6px}
+.originalMatch{margin-top:12px}
+.originalMatch summary,.nearby summary{cursor:pointer;padding:4px 0}
+.originalMatch[open] summary{margin-bottom:6px}
+.key.manual{background:var(--tint);border-bottom:2px solid var(--primary)}
+.sentence[data-type="manual"]{border-bottom:1px dashed var(--primary)}
+#inside .findDraft{margin:0 0 15px;padding-left:12px;border-left:3px solid #c7cdee;max-height:6.8em;overflow:auto;color:var(--ink)}
+.findBar input{min-width:0;flex:1}
+.findBar select{font:inherit;font-size:.92rem;max-width:36%;min-width:0;color:var(--ink);background:white;border:1px solid #d8dfea;border-radius:8px;padding:10px 6px;min-height:47px}
+.findTop,.findMeta{justify-content:space-between}
+.findTop{margin:10px 0 0;min-height:40px}
+.findItem{border-top:1px solid var(--rule);padding:10px 0}
+.findMeta span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#315965}
+.findMeta span:nth-child(2){margin-right:auto;flex-shrink:0;max-width:36%}
+.findMeta .ghost{padding:6px 14px;flex:none;color:var(--primary);font-size:.88rem}
+#inside .findText{color:var(--ink);margin:4px 0;max-height:12em;overflow:auto}
+.findItem mark{background:#d5f4e9;color:#12594a;border:0;padding:0}
+.nearby[open]{max-height:16em;overflow:auto}
+.nearby .line{line-height:1.7;background:#f6f8fc}
+.findPages{justify-content:center;margin:6px 0 12px}
+@media(max-width:520px){
+  .findBar{flex-direction:column;gap:6px}
+  .findBar select{width:100%;max-width:100%;min-height:40px;font-size:1rem}
+  .findMeta{gap:6px}
+  .findMeta .ghost{padding-inline:10px}
+}
 </style>
 </head>
 <body>
@@ -1198,6 +1235,46 @@ function review(draft,sources,lang='zh') {
   return out;
 }
 
+// Search is a separate, user-initiated view. Keep the automatic ranking and
+// evaluation outputs unchanged. Store only offsets, never an editable quote.
+review.finder = function(sources) {
+  const index=indexSources(sources);
+  const byOffset=new Map(index.all.map(r=>[r.source+':'+r.start,r]));
+  const hit=({source,line,start,end,text})=>({source,line,start,end,text});
+  function locate(pin){
+    const {source,line,start,end}=pin;
+    const r=byOffset.get(source+':'+start);
+    if(!r||r.source!==source||r.start!==start||r.end!==end||r.line!==line||
+       sources[source].text.slice(start,end)!==r.text)throw Error('Source sentence moved');
+    return r;
+  }
+  return {
+    // Alongside the strongest two lexical matches show the lead and follow-up
+    // to the first, then fill the five positions with other ranked sentences.
+    candidates(text){
+      const ranked=rank(info({text}),index);
+      if(!ranked.length)return [];
+      const next=neighbor(index,ranked[0],1),prior=neighbor(index,ranked[0],-1);
+      return uniq([...ranked.slice(0,2),next,prior,...ranked.slice(2)].filter(Boolean))
+        .slice(0,5).map(hit);
+    },
+    search(query,source=-1){
+      const phrase=norm(query);
+      return index.all.filter(r=>(source===-1||source===r.source)&&r.s.includes(phrase)).map(hit);
+    },
+    // Only the selected sentence is considered here. Never combine it with
+    // the old notice or imply that this checks all documents for conflicts.
+    select(row,pin,lang='zh'){
+      const selected=locate(pin);
+      const original=row.automatic||row;
+      const {text,start,end}=original;
+      const single={...selected,id:0};
+      const result=compare(info({text,start,end}),[single],{all:[single]},lang,[]);
+      return {...result,evidence:[hit(selected)],automatic:original};
+    }
+  };
+};
+
 return review;
 })();
 const inspectDraft = review;
@@ -1239,10 +1316,44 @@ function createRecovery(storage) {
     }
   }
 
+  function rowKeys(rows, length) {
+    const keys = record(rows);
+    for (const key of keys) check(/^(0|[1-9]\d*)$/.test(key) && Number(key) < length);
+    return keys;
+  }
+
+  function splitsPair(text, i) {
+    return /[\uD800-\uDBFF]/.test(text[i-1]) && /[\uDC00-\uDFFF]/.test(text[i]);
+  }
+
+  // Source offsets are absolute UTF-16 positions. Index each referenced
+  // document at most once, even if many sentences cite the same line.
+  function validatePins(pins, sources, length) {
+    const starts = new Map();
+    for (const key of rowKeys(pins, length)) {
+      const pin = pins[key];
+      record(pin, ['source', 'line', 'start', 'end']);
+      const {source, line, start, end} = pin;
+      check([source, line, start, end].every(Number.isSafeInteger));
+      check(source >= 0 && source < sources.length && line >= 1);
+      const {text} = sources[source];
+      check(start >= 0 && start < end && end <= text.length);
+      if (!starts.has(source)) {
+        const offsets = [0];
+        for (const m of text.matchAll(/\r\n?|\n/g)) offsets.push(m.index + m[0].length);
+        starts.set(source, offsets);
+      }
+      const offsets = starts.get(source);
+      check(line <= offsets.length && start >= offsets[line-1] && end <= (offsets[line] ?? text.length));
+      check(!/\s/.test(text[start]) && !/\s/.test(text[end-1]));
+      check(!splitsPair(text, start) && !splitsPair(text, end));
+    }
+  }
+
   function validate(data) {
-    const mode=data!=null&&Object.hasOwn(data,'all');
-    record(data, ['lang', 'draft', 'title', 'sources', 'selected', 'done', ...(mode?['all']:[])]);
-    if(mode)check(typeof data.all==='boolean');
+    const optional = ['all', 'pins'].filter(key => data != null && Object.hasOwn(data, key));
+    record(data, ['lang', 'draft', 'title', 'sources', 'selected', 'done', ...optional]);
+    if (optional.includes('all')) check(typeof data.all === 'boolean');
     const {lang, draft, title, sources, selected, done} = data;
     check(lang === 'zh' || lang === 'en');
     check(typeof title === 'string' && title.length <= 256);
@@ -1269,18 +1380,24 @@ function createRecovery(storage) {
       }
       remaining -= source.text.length;
     }
+    const pins = optional.includes('pins') ? data.pins : {};
+    validatePins(pins, sources, draft.length);
     let characters = 0;
-    for (const index of record(done)) {
-      check(/^(0|[1-9]\d*)$/.test(index) && Number(index) < draft.length);
+    for (const index of rowKeys(done, draft.length)) {
       const action = done[index];
       record(action, ['type', 'text']);
       check(['edit', 'extract', 'keep'].includes(action.type));
-      // A kept sentence may occupy the entire draft. The editor can also
-      // shorten such a sentence without first cutting it to 4,000 characters.
-      const limit = action.type === 'keep' ? draft.length : Math.max(draft.length, 4000);
-      check(typeof action.text === 'string' && action.text.length <= limit && action.text.trim());
+      check(typeof action.text === 'string');
       characters += action.text.length;
       check(characters <= maxSize);
+      if (action.type === 'extract' && Object.hasOwn(pins, index)) {
+        const {source, start, end} = pins[index];
+        check(action.text.length === end - start && action.text === sources[source].text.slice(start, end));
+      } else {
+        // Keep and edit support sentences that span the entire draft.
+        const limit = action.type === 'keep' ? draft.length : Math.max(draft.length, 4000);
+        check(action.text.length <= limit && action.text.trim());
+      }
     }
     return data;
   }
@@ -1460,7 +1577,7 @@ function checkpoint(enable=false){
   if(preload||!w||(!enable&&pinned!==w.key))return;
   try{
     const {title,draft,sources,done,selected}=w;
-    createRecovery(window.sessionStorage).save({title,draft,sources,lang,done,selected,all:!!w.all});
+    createRecovery(window.sessionStorage).save({title,draft,sources,lang,done,selected,all:!!w.all,pins:w.pins||{}});
   }catch{
     // The previous draft still owns the storage slot until setItem succeeds.
     const again=pinned===w.key;
@@ -1517,6 +1634,13 @@ function offerRecovery(form,editing){
   return consent;
 }
 
+// Reuse one on-demand index for the active set of sources. Keep it out of
+// the session snapshot. Editing sources creates a new array and new anchors.
+const lookups=new WeakMap();
+function finder(sources){
+  if(!lookups.has(sources))lookups.set(sources,inspectDraft.finder(sources));
+  return lookups.get(sources);
+}
 function compare(input){
   const rows=inspectDraft(input.draft,input.sources,lang);
   if(!rows.length)throw Error(t('没有可核对的句子。','No sentences to check.'));
@@ -1530,10 +1654,14 @@ function compare(input){
       if(!line?.includes(hit.text))throw Error('Source offset mismatch');
     }
   }
+  for(const [i,pin] of Object.entries(input.pins||{})){
+    if(!rows[i])throw Error('Unknown draft sentence');
+    rows[i]=finder(input.sources).select(rows[i],pin,lang);
+  }
   return rows;
 }
 function start(input,rows=compare(input)){
-  w={...input,rows,selected:0,done:{},undo:[]};
+  w={...input,rows,selected:0,done:{},pins:{},undo:[]};
   sessions.set(w.key,w);
   w.selected=pending()[0]??0;
   render();window.scrollTo(0,0);
@@ -1561,14 +1689,18 @@ function picker(){
       btn(t('确认移除','Remove'),()=>{if(w.key===pinned&&!forget())return;sessions.delete(w.key);openExample(0)},'x','ghost'));
   }));
 }
+function sourceName(k){
+  const name=w.sources[k].name;
+  return w.sources.some((doc,i)=>i!==k&&doc.name===name)?(k+1)+' · '+name:name;
+}
 function status(i){
   const r=w.rows[i];
-  return w.done[i]?'saved':r.issues.length?'check':r.evidence.length?'quiet':'missing';
+  return w.done[i]?'saved':r.issues.length?'check':r.automatic?'manual':r.evidence.length?'quiet':'missing';
 }
 function pending(){
   const ids=w.rows.map((_,i)=>i);
   if(w.all)return ids.filter(i=>!w.done[i]);
-  return ['check','missing'].flatMap(type=>ids.filter(i=>status(i)===type));
+  return ['check','manual','missing'].flatMap(type=>ids.filter(i=>status(i)===type));
 }
 function currentText(i){return w.done[i]?.text??w.rows[i].text}
 function revised(){
@@ -1601,9 +1733,29 @@ function apply(text,type){
   select(next??ids[0]??i);
   notify(type==='keep'?t('已保留原句，可撤销','Kept original · Undo available'):t('已修改，可撤销','Applied · Undo available'));
 }
+function setPassage(i,pin){
+  const row=w.rows[i];
+  if(!row||w.done[i])throw Error('Restore sentence before changing its reference');
+  if(pin){
+    const {source,line,start,end}=pin;
+    w.rows[i]=finder(w.sources).select(row,pin,lang);
+    (w.pins??={})[i]={source,line,start,end};
+  }else{
+    w.rows[i]=row.automatic||row;
+    if(w.pins)delete w.pins[i];
+  }
+}
+function changePassage(pin){
+  const i=w.selected,previous=w.pins?.[i];
+  setPassage(i,pin);
+  w.undo.push([i,undefined,previous]);
+  modal.close();select(i,true);
+  notify(pin?t('已更换核对依据，稿件未改动','Passage selected. Draft unchanged.'):t('已恢复自动匹配','Automatic match restored'));
+}
 function undo(){
-  const [i,last]=w.undo.pop();
-  if(last)w.done[i]=last;else delete w.done[i];
+  const action=w.undo.pop(),[i,last,pin]=action;
+  if(action.length===3)setPassage(i,pin);
+  else if(last)w.done[i]=last;else delete w.done[i];
   select(i);
 }
 function render(){
@@ -1658,7 +1810,7 @@ function render(){
     p.append(n);
   });
   const legend=$('legend');legend.replaceChildren();
-  for(const [key,name] of [['check',t('待核对','To review')],['missing',t('未匹配','No match')],['saved',t('已处理','Handled')]]){
+  for(const [key,name] of [['check',t('待核对','To review')],['manual',t('手选待核','Selected')],['missing',t('未匹配','No match')],['saved',t('已处理','Handled')]]){
     const ids=w.rows.map((_,i)=>i).filter(i=>status(i)===key);
     if(!ids.length)continue;
     const b=btn(name+' '+ids.length,()=>select(ids.find(i=>i>w.selected)??ids[0],true));
@@ -1682,8 +1834,8 @@ function evidenceBox(r,interactive=true){
     if(hits.some(e=>e.line!==first)&&(s.locations||s.pages||last!==first+1)){
       location=[...new Set(hits.map(e=>loc(s,e.line)))].join(' · ');
     }
-    const link=interactive?btn(s.name,()=>viewSource(k,hits),'file','refHead'):el('div','','refHead');
-    if(!interactive)label(link,s.name,'file');
+    const link=interactive?btn(sourceName(k),()=>viewSource(k,hits),'file','refHead'):el('div','','refHead');
+    if(!interactive)label(link,sourceName(k),'file');
     link.append(el('span',location,'loc'));
     if(interactive){link.append(icon('expand'));link.title=t('查看上下文','View context')}
     ref.append(link);
@@ -1725,6 +1877,7 @@ function detail(){
     snippet.title=t('回到稿件','Back to draft');body.append(snippet);
   }
   const explanations={
+    manual:[t('已选原文，待复核','Review your selection'),t('所选句未触发规则。请结合上下文判断它是否支持稿件。','No rule fired for this sentence. Check its context before deciding.')],
     quiet:[t('找到相近原文','Related passage'),t('规则没有标出差异。请自行确认这段材料能否支持整句。','No rule fired. Check whether the passage supports the full statement.')],
     saved:[t('已处理','Handled'),t('人工选择只改变稿件，原始证据和核对记录会保留。','Your decision changes the draft. The original evidence and findings remain.')],
     missing:[t('未匹配到原文','No matching passage'),t('现有材料没有匹配到相近的段落。建议补充来源或检查关键词。','No close match was retrieved. Add a source or check the wording.')]
@@ -1738,7 +1891,23 @@ function detail(){
     const decision={keep:t('保留原句','Kept original'),edit:t('人工修改','Manual edit'),extract:t('采用原文','Used source')};
     body.append(el('p',decision[w.done[w.selected].type]+(r.issues.length?' · '+r.issues.map(i=>kind(i.kind)).join(' / '):''),'meta'));
   }
+  if(r.automatic){
+    const old=r.automatic,history=el('details','','originalMatch');
+    const title=old.issues.length?t('原提示 · ','Original flags · ')+old.issues.map(i=>kind(i.kind)).join(' / '):t('原自动匹配','Original match');
+    history.append(el('summary',title));
+    for(const issue of old.issues)history.append(el('p',issue.reason,'why'));
+    if(old.evidence.length)history.append(evidenceBox(old));
+    else history.append(el('p',t('原先未匹配到原文','No automatic match'),'meta'));
+    body.append(history,el('p',t('手选原文 · 仅核对这一句','Selected passage · Checked in isolation'),'pinLabel'));
+  }
   if(r.evidence.length)body.append(evidenceBox(r));
+  if(type!=='saved'){
+    const tools=el('div','','findTools');
+    const change=btn(r.automatic?t('更换原文','Change passage'):t('查找原文','Find passage'),choosePassage,'search');
+    tools.append(change);
+    if(r.automatic)tools.append(btn(t('恢复自动匹配','Restore auto match'),()=>changePassage(null),'reset'));
+    body.append(tools);
+  }
   const actions=el('div','','actions');
   const author=btn(t('手动修改','Edit sentence'),()=>editOne(),'pencil','ghost');
   if(type==='saved'){
@@ -1751,9 +1920,11 @@ function detail(){
     const pair=r.evidence.length===2 && a.source===b.source && b.line===a.line+1 &&
       r.issues.every(i=>i.kind==='scope') && /仅限|只覆盖|不代表|restricted to|limited to/i.test(b.text) &&
       a.text.length+b.text.length<=250;
-    const safe=pair||r.suggestion&&r.evidence.some(e=>e.text===r.suggestion)&&!r.issues.some(x=>['conflict','independence'].includes(x.kind));
+    const blocked=[...r.issues,...(r.automatic?.issues||[])].some(x=>['conflict','independence'].includes(x.kind));
+    const suggestion=r.automatic&&a.text.length<=250?a.text:r.suggestion;
+    const safe=!blocked&&(pair||suggestion&&r.evidence.some(e=>e.text===suggestion));
     if(safe){
-      actions.append(btn(t('采用原文','Use source'),()=>apply(pair?a.text+(/[a-z]$/i.test(a.text.slice(-2,-1))?' ':'')+b.text:r.suggestion,'extract'),'check','mainBtn'));
+      actions.append(btn(t('采用原文','Use source'),()=>apply(pair?a.text+(/[a-z]$/i.test(a.text.slice(-2,-1))?' ':'')+b.text:suggestion,'extract'),'check','mainBtn'));
       author.className='';
     }else{
       author.className='mainBtn';
@@ -1763,19 +1934,103 @@ function detail(){
   }
   body.append(actions);
   if(w.all)body.append(el('p',t('已处理 '+Object.keys(w.done).length+' 句，共 '+w.rows.length+' 句。',Object.keys(w.done).length+' of '+w.rows.length+' sentences handled.'),'meta'));
-  else if(type==='check'||type==='missing')body.append(el('p',t('处理后自动跳到下一处。','Moves to the next flag after review.'),'meta'));
+  else if(list.length>1&&(type==='check'||type==='manual'||type==='missing'))body.append(el('p',t('处理后自动跳到下一处。','Moves to the next flag after review.'),'meta'));
 }
 mobile.addEventListener('change',()=>{if(w)render()});
 function sources(){
   openDialog(t('参考材料','Sources'));
   w.sources.forEach((s,k)=>{
-    inside.append(choice(s.name, 'file',()=>viewSource(k,[])));
+    inside.append(choice(sourceName(k), 'file',()=>viewSource(k,[])));
     if(s.notices)inside.append(el('p',s.notices.join(' '),'hint fileNotice'));
   });
   inside.append(btn(t('编辑材料','Edit sources'),()=>editor('edit'),'pencil','ghost'));
 }
+function choosePassage(){
+  const row=w.rows[w.selected],index=finder(w.sources);
+  const suggested=index.candidates(row.text),pin=w.pins?.[w.selected];
+  openDialog(t('查找原文','Find passage'));
+  const draft=el('p',row.text,'findDraft');
+  const tools=el('div','','findBar');
+  const query=el('input');query.type='search';query.spellcheck=false;query.autocomplete='off';
+  query.placeholder=t('搜索原文中的词或数字','Search for a phrase or number');
+  query.setAttribute('aria-label',query.placeholder);
+  const file=el('select');file.setAttribute('aria-label',t('筛选材料','Filter sources'));
+  file.append(new Option(t('全部材料','All sources'),'-1'));
+  w.sources.forEach((s,k)=>file.append(new Option((k+1)+' · '+s.name,String(k))));
+  tools.append(query,file);
+  const top=el('div','','findTop'),count=el('span');count.setAttribute('role','status');
+  const results=el('div','','findResults'),pages=el('div','','findPages');
+  const pageSize=6;
+  let browse=!suggested.length,page=0,items=[];
+  const filtering=()=>!!query.value.trim()||file.value!=='-1';
+  const toggle=btn('',()=>{
+    browse=!suggested.length||!(browse||filtering());
+    query.value='';file.value='-1';refresh();
+  });
+  top.append(count,toggle);
+  inside.append(draft,tools,top,results,pages,
+    el('p',t('选择后只用这一句重新核对。稿件不会自动修改。','Selecting a passage checks just that sentence. Your draft stays unchanged.'),'hint'));
+
+  function draw(){
+    results.replaceChildren();pages.replaceChildren();
+    const start=page*pageSize;
+    for(const hit of items.slice(start,start+pageSize)){
+      const doc=w.sources[hit.source],item=el('div','','findItem');
+      const active=pin&&pin.source===hit.source&&pin.start===hit.start;
+      const meta=el('div','','findMeta');
+      const name=el('span',(hit.source+1)+' · '+doc.name);
+      name.title=doc.name;
+      meta.append(name,el('span',loc(doc,hit.line)));
+      const pick=btn(active?t('当前选择','Selected'):t('选这句','Select'),()=>changePassage(hit),null,'ghost');
+      pick.disabled=!!active;meta.append(pick);
+      const phrase=el('p','','findText');
+      const slice=query.value.trim();
+      const pos=slice?hit.text.toLowerCase().indexOf(slice.toLowerCase()):-1;
+      if(pos>=0&&hit.text.slice(pos,pos+slice.length).toLowerCase()===slice.toLowerCase()){
+        phrase.append(hit.text.slice(0,pos),el('mark',hit.text.slice(pos,pos+slice.length)),hit.text.slice(pos+slice.length));
+      }else phrase.textContent=hit.text;
+      item.append(meta,phrase);
+      const around=el('details','','nearby');
+      around.append(el('summary',t('查看上下文','Show context')));
+      around.ontoggle=()=>{
+        if(!around.open||around.childElementCount>1)return;
+        const lines=doc.text.split(/\r\n?|\n/);
+        for(let n=Math.max(1,hit.line-1);n<=Math.min(lines.length,hit.line+1);n++){
+          const line=el('div','','line'),content=el('div');
+          if(n===hit.line){
+            const from=hit.start-Math.max(doc.text.lastIndexOf('\n',hit.start-1),doc.text.lastIndexOf('\r',hit.start-1))-1;
+            content.append(lines[n-1].slice(0,from),el('mark',hit.text),lines[n-1].slice(from+hit.text.length));
+          }else content.textContent=lines[n-1]||' ';
+          line.append(el('span',loc(doc,n)),content);around.append(line);
+        }
+      };
+      item.append(around);results.append(item);
+    }
+    if(!items.length)results.append(el('p',t('没有找到。试试更短的词，或切换材料。','No results. Try fewer words or another source.'),'hint'));
+    if(items.length>pageSize){
+      const turn=step=>{page+=step;draw();modal.scrollTop=0;query.focus({preventScroll:true})};
+      const back=btn(t('上一页','Previous page'),()=>turn(-1),'left');
+      const next=btn(t('下一页','Next page'),()=>turn(1),'right');
+      back.disabled=!page;next.disabled=start+pageSize>=items.length;
+      pages.append(back,el('span',(page+1)+' / '+Math.ceil(items.length/pageSize)),next);
+    }
+  }
+  function refresh(){
+    page=0;
+    const filtered=filtering();
+    const showAll=browse||filtered;
+    items=showAll?index.search(query.value,Number(file.value)):suggested;
+    count.textContent=(showAll?t('按原文顺序','In document order'):t('相关原文','Suggested passages'))+' · '+items.length;
+    label(toggle,showAll?t('返回推荐','Show suggestions'):t('浏览全部','Browse all'));
+    toggle.hidden=!suggested.length&&!filtered;
+    if(!suggested.length&&filtered)label(toggle,t('清除筛选','Clear filters'));
+    draw();modal.scrollTop=0;
+  }
+  query.oninput=refresh;file.onchange=refresh;
+  refresh();if(!mobile.matches)query.focus();
+}
 function viewSource(k,hits){
-  const doc=w.sources[k];openDialog(doc.name);
+  const doc=w.sources[k];openDialog(sourceName(k));
   if(doc.notices)inside.append(el('p',doc.notices.join(' '),'hint fileNotice'));
   const chosen=new Set(hits.map(h=>h.line));
   inside.append(el('p',hits.length?t('绿色为匹配行。','Matched lines are green.'):t('全文','Full source'),'hint'));
@@ -1821,7 +2076,7 @@ function help(){
   openDialog(t('怎样核对稿件','How to review'));
   const copy=[
     [t('放入稿件和参考材料','Add a draft and sources'),t('先粘贴一篇稿件，再逐份添加参考材料。可打开 UTF-8 的 TXT 和 Markdown 文件。在完整版中，可把解析后的 PDF、Word、PPT 等材料带入离线审稿器。','Paste a draft and add each reference separately. Import UTF-8 TXT or Markdown here. The full workspace can prepare a local reviewer with extracted PDF, Word and slide text.')],
-    [t('点选稿子里的句子','Select a sentence'),t('黄色是规则发现的疑点，虚线表示没有匹配到原文。点击文件名看上下文。选「逐句核对」可从头检查所有未处理的句子。','Amber highlights show possible changes. Dashed lines mean no close match. Select the file name to see context. Select Every sentence to go through all remaining sentences.')],
+    [t('点选稿子里的句子','Select a sentence'),t('黄色是规则发现的疑点，虚线表示没有匹配到原文。点击文件名看上下文。引文不合适时，点「查找原文」搜索材料并选择一句。选「逐句核对」可从头检查所有未处理的句子。','Amber highlights show possible changes. Dashed lines mean no close match. Select the file name for context, or Find passage to choose a different sentence. Select Every sentence to go through all remaining sentences.')],
     [t('哪些地方可能会错','Limits'),t('这是实验性工具。它用中英文词语、数值和相邻句匹配，可能漏报或误报，尤其是跨语言、人物指代和复杂推论。匹配只提供线索，不证明事实。','This experimental tool uses Chinese and English words, figures and nearby sentences. Expect misses and false alarms, especially for translations, pronouns and inference. A match is a lead, not verification.')],
     [t('本页不上传稿件','Your drafts stay on this page'),t('无需模型密钥。默认刷新后清空。可在新建或编辑时选择暂存，点击稿件上的恢复标记即可清除。导出可得到修订稿或包含证据和编辑决定的明文记录，请妥善保管。','No API key. Reload clears your work by default. Opt in when editing a draft. Click Recovery on to remove the copy. Exports are plain text and can include excerpts and editorial decisions. Keep them private.')],
   ];
@@ -1925,7 +2180,7 @@ function editor(mode){
   const run=btn(t('开始核对','Review draft'),null,'scan','mainBtn');run.type='submit';
   const actions=el('div','','actions');
   actions.append(btn(t('取消','Cancel'),()=>modal.close()),run);
-  if(editing&&(w.undo.length||Object.keys(w.done).length))form.append(el('p',t('重新核对会以当前修订稿为准，并清除这篇稿件之前的操作记录。','Reviewing the revised text starts a new edit history.'),'hint'));
+  if(editing&&(w.undo.length||Object.keys(w.done).length||Object.keys(w.pins||{}).length))form.append(el('p',t('重新核对会以当前修订稿为准，并清除之前的手选原文和操作记录。','Reviewing again clears passage selections and edit history.'),'hint'));
   form.append(alert,actions);inside.append(form);
   form.onsubmit=async e=>{
     e.preventDefault();
@@ -1963,15 +2218,26 @@ function saveFile(name,text){
 }
 function ledger(){
   const lines=[w.title,t('仅本页规则核对，未联网核查。人工决定不等于证据支持。','Local rule matching only. Editorial actions are not evidence.'),'',t('修订稿','Revised draft'),revised(),''];
-  for(const doc of w.sources)if(doc.notices)lines.push(doc.name,...doc.notices,'');
+  w.sources.forEach((doc,k)=>{if(doc.notices)lines.push(sourceName(k),...doc.notices,'')});
   w.rows.forEach((r,i)=>{
     lines.push('#'+(i+1)+'  '+r.text);
     if(!r.evidence.length)lines.push(t('没有匹配到原文','No close passage found'));
     else if(!r.issues.length)lines.push(t('仅匹配，未判定事实','Match only. No verdict.'));
-    for(const hit of r.evidence){
-      const doc=w.sources[hit.source];lines.push(doc.name+' · '+loc(doc,hit.line)+'   '+hit.text);
+    function references(row){
+      for(const hit of row.evidence){
+        const doc=w.sources[hit.source];
+        const span=hit.start==null?'':t(' · 全文字符 ',' · Source characters ')+(hit.start+1)+'–'+hit.end+' (UTF-16)';
+        lines.push(sourceName(hit.source)+' · '+loc(doc,hit.line)+span+'   '+hit.text);
+      }
+      for(const issue of row.issues)lines.push(kind(issue.kind)+'   '+issue.reason);
     }
-    for(const issue of r.issues)lines.push(kind(issue.kind)+'   '+issue.reason);
+    if(r.automatic){
+      lines.push(t('手选原文 · 规则仅对照这一句','Manual selection · Checked in isolation'));
+      references(r);
+      lines.push(t('原自动匹配与提示','Initial automatic match and flags'));
+      if(!r.automatic.evidence.length)lines.push(t('原先未匹配到原文','No automatic match'));
+      references(r.automatic);
+    }else references(r);
     const action=w.done[i];
     if(action)lines.push(({keep:t('保留','Kept'),edit:t('人工修改','Edited'),extract:t('采用原文','Adopted passage')})[action.type]+'   '+action.text);
     else lines.push(t('未处理','No decision'));
