@@ -1,0 +1,249 @@
+[
+  {
+    "id": "8f6f816ed4dfabc9",
+    "verdict": "insufficient",
+    "reason": "The passage identifies recipients of the first issue but gives no sign-up rule for freelancers.",
+    "source_quote": [
+      61,
+      108
+    ],
+    "draft_quote": [
+      0,
+      73
+    ]
+  },
+  {
+    "id": "4e8a1611ac508cf2",
+    "verdict": "supported",
+    "reason": "Offering to help in response to a call for mentors expresses interest. Twelve is the number already matched, not the number who volunteered.",
+    "source_quote": [
+      108,
+      144
+    ],
+    "draft_quote": [
+      0,
+      76
+    ]
+  },
+  {
+    "id": "fa1f79727b0ecbf3",
+    "verdict": "insufficient",
+    "reason": "The passage compares ownership and subscription rates without defining the language category. The age threshold appears only in a comparison of households with and without children.",
+    "source_quote": [
+      297,
+      357
+    ],
+    "draft_quote": [
+      11,
+      63
+    ]
+  },
+  {
+    "id": "7d890dca14be710e",
+    "verdict": "supported",
+    "reason": "The survey combined the same three services into one broadband category.",
+    "source_quote": [
+      126,
+      218
+    ],
+    "draft_quote": [
+      11,
+      95
+    ]
+  },
+  {
+    "id": "c3b30c990d3d77fb",
+    "verdict": "supported",
+    "reason": "摄影师保留默认设置时，访客预览到的正是付费图集的前三张照片。",
+    "source_quote": [
+      16,
+      39
+    ],
+    "draft_quote": [
+      2,
+      24
+    ]
+  },
+  {
+    "id": "a3cd2da0e845debc",
+    "verdict": "supported",
+    "reason": "Publishing every month meets the stated minimum of one issue in each of the six months. The draft claims eligibility only.",
+    "source_quote": [
+      122,
+      171
+    ],
+    "draft_quote": [
+      53,
+      98
+    ]
+  },
+  {
+    "id": "8647693ba9794809",
+    "verdict": "insufficient",
+    "reason": "原文给出了六月底有编辑权限的账号总数，但没有说明这个后台属于哪家电台，无法确认统计对象是小巷电台。",
+    "source_quote": [
+      20,
+      47
+    ],
+    "draft_quote": [
+      6,
+      29
+    ]
+  },
+  {
+    "id": "0914700426f4b82a",
+    "verdict": "supported",
+    "reason": "原文明确说明老年卡会员在调价后第一次续费仍付老价，下一次才按新会员的价格付费。",
+    "source_quote": [
+      32,
+      59
+    ],
+    "draft_quote": [
+      9,
+      28
+    ]
+  },
+  {
+    "id": "fb56b479cf97a583",
+    "verdict": "insufficient",
+    "reason": "原文只交代了设备调试的参加安排，没有说明露脸的作者是否必须和导播排练开场。",
+    "source_quote": [
+      20,
+      38
+    ],
+    "draft_quote": [
+      13,
+      24
+    ]
+  },
+  {
+    "id": "2241d2d58acb5902",
+    "verdict": "contradicted",
+    "reason": "预告片可以提前发布，但即使已经交稿，评选结束前正片仍只能给评委看。",
+    "source_quote": [
+      42,
+      67
+    ],
+    "draft_quote": [
+      12,
+      27
+    ]
+  },
+  {
+    "id": "559c8aedd8341587",
+    "verdict": "supported",
+    "reason": "The August closing count includes members who carried over from July, so it measures paid memberships on the books.",
+    "source_quote": [
+      92,
+      130
+    ],
+    "draft_quote": [
+      17,
+      81
+    ]
+  },
+  {
+    "id": "12e8391b2359110d",
+    "verdict": "insufficient",
+    "reason": "The passage identifies staff columnists as recipients of the first issue. It gives no delivery policy or opt-out setting for freelancers.",
+    "source_quote": [
+      61,
+      108
+    ],
+    "draft_quote": [
+      21,
+      86
+    ]
+  },
+  {
+    "id": "f3331f89303827d8",
+    "verdict": "insufficient",
+    "reason": "The 12 percent figure measures reliance on cellular data as the only internet connection. The passage gives no smartphone ownership rate for this age group.",
+    "source_quote": [
+      491,
+      572
+    ],
+    "draft_quote": [
+      0,
+      79
+    ]
+  },
+  {
+    "id": "d34bb95d2fef212c",
+    "verdict": "supported",
+    "reason": "读者回答的是愿不愿意花六元提前看结局。草稿准确转述了这五百三十人的意愿，没有说他们已付款。",
+    "source_quote": [
+      31,
+      43
+    ],
+    "draft_quote": [
+      1,
+      23
+    ]
+  },
+  {
+    "id": "0e2b89d42a727cfd",
+    "verdict": "supported",
+    "reason": "问卷中有一百二十六人表达了到场意愿，草稿没有把人数算作已预约或实际到场的人数。",
+    "source_quote": [
+      30,
+      56
+    ],
+    "draft_quote": [
+      4,
+      18
+    ]
+  },
+  {
+    "id": "cfbc5ec60fb87606",
+    "verdict": "insufficient",
+    "reason": "The passage describes how weekly publication affects scoring. It gives no minimum issue count, qualifying period or spacing rule.",
+    "source_quote": [
+      65,
+      115
+    ],
+    "draft_quote": [
+      0,
+      48
+    ]
+  },
+  {
+    "id": "b0bb75268c96c90f",
+    "verdict": "supported",
+    "reason": "The editors explicitly accept written pitches for consideration without a voice note. The separate requirement for a clip link still applies.",
+    "source_quote": [
+      127,
+      179
+    ],
+    "draft_quote": [
+      34,
+      62
+    ]
+  },
+  {
+    "id": "d7843b71e65a569e",
+    "verdict": "insufficient",
+    "reason": "按主播每月合计八百元的上限有依据，但原文没有说明这项报销规定属于海盐。",
+    "source_quote": [
+      23,
+      39
+    ],
+    "draft_quote": [
+      0,
+      11
+    ]
+  },
+  {
+    "id": "c119994603426b1a",
+    "verdict": "insufficient",
+    "reason": "原文明确了预告片可提前放在个人主页、正片在评选结束前仅限评委观看，但没有说明这是花窗的参赛规则。",
+    "source_quote": [
+      0,
+      19
+    ],
+    "draft_quote": [
+      0,
+      16
+    ]
+  }
+]

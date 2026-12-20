@@ -10,7 +10,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from . import ai, editor, search
+from . import ai, editor, search, semantic
 from .claims import briefing, clean, fidelity
 from .labels import action, formatter, label, t
 from .parse import FORMATS, digest
@@ -67,7 +67,7 @@ def route(page, claim=None):
 
 def switch(pid, page="overview"):
     st.query_params["project"] = pid
-    for k in ("focus", "project_picker", "read_config", "active_pid"):
+    for k in ("focus", "project_picker", "read_config", "active_pid", "_semantic_last"):
         S.pop(k, None)
     S["page"] = page
     st.rerun()
@@ -306,6 +306,7 @@ def documents(w):
         ):
             if st.button(t("删除材料", "Delete document")):
                 p.remove(d.key)
+                S.pop("_semantic_last", None)
                 w.save()
                 st.rerun()
 
@@ -665,6 +666,147 @@ def external(w, c):
             st.rerun()
 
 
+def semantic_review(w, c, proposed):
+    """A private, user-triggered opinion, separate from all persistent evidence."""
+    if w.store.owner != "local" or w.p.mode == "quick":
+        return
+    scope = digest(w.store.owner, w.pid, c.id)
+    if not st.toggle(t("AI 语义复核", "AI second opinion"), key="opinion" + scope):
+        return
+    adjacent = st.checkbox(
+        t("附上前后各一句", "Include adjacent sentences"),
+        key="opinionContext" + scope,
+        on_change=S.pop,
+        args=("_semantic_last", None),
+        help=t(
+            "只从同一文件选取可定位的上句和下句。缺失或不连续的部分会省略。",
+            "Include up to one sentence on either side from this document. Missing or discontinuous text is omitted.",
+        ),
+    )
+    try:
+        spans = semantic.source_window(w.docs[c.doc], c, adjacent)
+    except ValueError:
+        st.warning(
+            t(
+                "无法确认原文位置，未发送。",
+                "Source location cannot be verified. Nothing sent.",
+            )
+        )
+        return
+    passage = "\n".join(text for _, _, text in spans)
+    st.caption(
+        t(
+            "只发送上面的摘要和下方预览的原文。位置标记留在本机。每次点击请求一次，服务商可能收费。结果仅在本次会话显示。",
+            "Only your draft and the preview below go to the provider. Locations stay local. One request per click, charges may apply. Session only.",
+        )
+    )
+    locations = [
+        f"{loc} · {start + 1}–{start + len(text)}" for loc, start, text in spans
+    ]
+    st.text(
+        t("原文位置与字符范围 · ", "Source locations and character ranges · ")
+        + " / ".join(locations)
+    )
+    st.text(passage)
+    try:
+        task = semantic.make_task(proposed, passage, t("zh", "en"))
+    except ValueError:
+        st.warning(
+            t(
+                "摘要限 3,000 字符，原文合计限 6,000 字符，均不能为空。请缩短摘要或取消附加前后文。未发送。",
+                "Use a nonempty draft up to 3,000 characters and a passage up to 6,000 including context. Shorten the draft or remove context. Nothing sent.",
+            )
+        )
+        return
+    config = w.p.read_config
+    providers = list(ai.PROVIDERS)
+    provider = st.selectbox(
+        t("服务商", "Provider"),
+        providers,
+        index=providers.index(config[0]) if config and config[0] in providers else 0,
+        key="opinionProvider" + scope,
+    )
+    model = st.text_input(
+        t("模型 ID", "Model ID"),
+        value=config[1] if config and config[0] == provider else "",
+        key="opinionModel" + scope + provider,
+        max_chars=160,
+    ).strip()
+    key = digest(
+        scope, w.p.mode, adjacent, task["id"], semantic.PROMPT, provider, model
+    )
+    with st.form("opinionRequest" + key, clear_on_submit=True, enter_to_submit=False):
+        secret = st.text_input(provider + " API key", type="password")
+        send = st.form_submit_button(
+            t("发送这两段文字并复核", "Send both passages for review")
+        )
+    if send:
+        secret = secret.strip()
+        if not model or not secret or secret in model:
+            st.error(
+                t(
+                    "请分别填写模型 ID 和密钥。",
+                    "Enter the model ID and key separately.",
+                )
+            )
+            return
+        if secret in proposed or secret in passage:
+            st.error(
+                t(
+                    "待发送的文字包含密钥，未发送。",
+                    "The text contains the API key. Nothing sent.",
+                )
+            )
+            return
+        with st.spinner(t("正在核对措辞…", "Comparing wording…")):
+            result = semantic.review(task, provider, model, secret)
+        S["_semantic_last"] = (key, result)
+    last = S.get("_semantic_last")
+    if not last or last[0] != key:
+        return
+    result = last[1]
+    if result.reply:
+        reply = result.reply
+        verdict = {
+            "supported": t("这段原文支持该表述", "Supported by this passage"),
+            "overstated": t("表述超出原文", "Stronger than the passage"),
+            "contradicted": t("与原文矛盾", "Contradicts the passage"),
+            "insufficient": t("仅凭此段无法判断", "Insufficient context"),
+        }[reply.verdict]
+        st.text(t("模型意见 · ", "Model opinion · ") + verdict)
+        st.text(t("摘要 · ", "Draft · ") + reply.draft_quote)
+        st.text(t("原文 · ", "Source · ") + reply.source_quote)
+        st.text(reply.reason)
+        st.caption(
+            t(
+                "已核对两处引文的位置。模型判断仍需人工确认，不改变证据状态。",
+                "Both quotes matched their inputs. Review the interpretation yourself. Evidence status is unchanged.",
+            )
+        )
+    else:
+        st.warning(
+            {
+                "rate_limit": t(
+                    "服务商限流，请稍后重试。", "Rate limited. Retry later."
+                ),
+                "invalid": t(
+                    "回复不完整、格式错误或引文无法核对，未采纳。",
+                    "Rejected an incomplete, invalid or ungrounded reply.",
+                ),
+                "unavailable": t(
+                    "服务不可用，请检查模型、密钥或网络。",
+                    "Unavailable. Check the model, key or connection.",
+                ),
+            }[result.state]
+        )
+    usage = [f"{result.seconds:.1f} s"]
+    if result.input_tokens is not None:
+        usage.append(f"Tokens ↑ {result.input_tokens}")
+    if result.output_tokens is not None:
+        usage.append(f"Tokens ↓ {result.output_tokens}")
+    st.caption(" · ".join(usage))
+
+
 def claim_detail(w, c):
     d = w.docs[c.doc]
     st.subheader(t("证据详情", "Evidence detail"))
@@ -708,7 +850,7 @@ def claim_detail(w, c):
         proposed = st.text_area(
             t("粘贴已有摘要，对比这句原文", "Compare a summary to this passage"),
             max_chars=5000,
-            key="proposed" + c.id,
+            key="proposed" + w.pid + c.id,
         )
         if proposed:
             issues = fidelity(c.statement, proposed)
@@ -716,6 +858,7 @@ def claim_detail(w, c):
                 " · ".join(label(x) for x in issues)
                 or t("与原文一致", "Matches source wording")
             )
+            semantic_review(w, c, proposed)
     related = [
         (rel, b if a == c.id else a) for rel, a, b in w.p.pairs if c.id in (a, b)
     ]
@@ -1097,6 +1240,7 @@ def manage(w):
                     "read_config",
                     "focus",
                     "receipt",
+                    "_semantic_last",
                 ):
                     S.pop(key, None)
                 st.rerun()

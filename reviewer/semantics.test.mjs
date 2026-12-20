@@ -60,3 +60,46 @@ test('a result must not borrow its conditions from the next sentence',()=>{
   assert.ok(compare(source,'The fan lasts 11 hours in boost mode.').includes('scope'));
   assert.deepEqual(compare(source,'In quiet mode the fan lasts 11 hours.'),[]);
 });
+
+test('distinguish choice, action and time basis with traceable terms',()=>{
+  for(const [source,draft,kind] of [
+    ['读者可自主选择使用阅读助手。','读者必须使用阅读助手。','obligation'],
+    ['Canopy writers may choose to activate the new editor.','Canopy writers are required to activate the new editor.','obligation'],
+    ['问卷中有35%的读者愿意订阅杂志。','问卷中有35%的读者已订阅杂志。','intent'],
+    ['22% of users said they would try the new app.','22% of users already tried the new app.','intent'],
+    ['到期末平台签约作家总数为800人。','本年平台新增签约作家800人。','stock'],
+    ['The library had 400 members as of December.','The library added 400 members this year.','stock']
+  ]){
+    const result=review(draft,[{text:source}])[0];
+    const issue=result.issues.find(x=>x.kind===kind);
+    assert.ok(issue,draft+' '+JSON.stringify(result));
+    assert.ok(draft.includes(issue.term)&&source.includes(issue.sourceTerm));
+  }
+});
+
+test('equivalent, negative and conditional statements do not add a contrast',()=>{
+  for(const [source,draft] of [
+    ['作者可自行决定是否开启智能校对。','作者不必开启智能校对。'],
+    ['作者可以自由选择是否参与。','作者并非必须参与。'],
+    ['作者可自行开启助手，启用后必须接受提示。','启用助手后，作者必须接受提示。'],
+    ['作者可自主决定是否开启辅助审稿。','作者可以自行选择是否开启辅助审稿。'],
+    ['读者中有38%愿意购买纸书。','读者中有38%愿意尝试购买纸书。'],
+    ['读者中有38%愿意购买纸书。','读者中有38%尚未购买纸书。'],
+    ['截至年底，平台年内累计新增作家800人。','平台全年新增作家800人。'],
+    ['截至年底，平台共签约300人。','平台年底签约总数为300人。'],
+    ['年末电子阅读占比提升3个百分点。','电子阅读占比增加3个百分点。'],
+    ['Writers can choose to submit.','Writers are not required to submit.'],
+    ['Members are willing to pay.','Members would consider paying.'],
+    ['The club added 80 new members by the end of May.','The club added 80 new members.']
+  ]){
+    assert.deepEqual(compare(source,draft).filter(k=>['stock','intent','obligation'].includes(k)),[],draft);
+  }
+});
+
+test('a superseding notice can change a date even though the old notice still matches',()=>{
+  const sources=[{text:'Registration for the city forum closes on May 12.'},
+    {text:'Registration for the city forum closes on May 17. This replaces the previous date and supersedes the original notice.'}];
+  const [row]=review('The revised date for registration for the city forum is May 12.',sources,'en');
+  assert.equal(row.evidence[0].source,1);
+  assert.ok(row.issues.some(x=>x.kind==='time'));
+});

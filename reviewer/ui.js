@@ -79,6 +79,9 @@ modal.onclick=e=>{
 };
 const choice=(text,key,fn,active=false)=>btn(text,fn,key,'choice'+(active?' selected':''));
 const kinds={
+ obligation:['选择变成了要求','Choice became a requirement'],
+ intent:['意愿写成了行为','Intent became action'],
+ stock:['总数写成了新增量','Total became new additions'],
  scope:['适用范围有变化','Scope changed'], number:['数字需要核对','Check the figure'], unit:['单位有变化','Check the unit'],
  attribution:['缺少信息来源','Attribution missing'], ownership:['权属表述变强','Ownership claim'],
  time:['时间不一致','Check the time frame'], forecast:['预测写成了事实','Uncertainty lost'],frequency:['频率有变化','Frequency changed'],
@@ -197,7 +200,7 @@ function picker(){
     inside.append(choice(doc.title,'file',()=>{w=doc;w.rows=compare(w);modal.close();render();window.scrollTo(0,0)},doc===w));
   }
   inside.append(el('p',t('虚构示例和你的稿件使用同一套规则。','The same rules apply to fictional examples and your drafts.'),'hint'));
-  examples[lang].forEach((e,i)=>inside.append(choice(e.name,['book','chart','seal'][i],()=>openExample(i),w.sample===i)));
+  examples[lang].forEach((e,i)=>inside.append(choice(e.name,['book','chart','seal','paper'][i],()=>openExample(i),w.sample===i)));
   inside.append(choice(t('核对新稿','New review'),'plus',()=>editor('new')));
   if(preload?.sources?.length)inside.append(choice(t('使用预载材料','Use preloaded sources'),'stack',()=>editor('preload')));
   if(w.sample!=null)inside.append(choice(t('重置当前示例','Reset this example'),'reset',()=>{sessions.delete(w.key);openExample(w.sample)}));
@@ -240,10 +243,11 @@ function move(dir){
 }
 function apply(text,type){
   const i=w.selected;
-  w.undo.push([i,w.done[i]]);w.done[i]={text,type};
+  // Preserve the displayed queue, including unmatched rows after the flags.
   const ids=pending();
-  const next=w.all?(ids.find(n=>n>i)??ids[0]??i):(ids[0]??i);
-  select(next);
+  const next=w.all?ids.find(n=>n>i):ids[ids.indexOf(i)+1];
+  w.undo.push([i,w.done[i]]);w.done[i]={text,type};
+  select(next??ids[0]??i);
   notify(type==='keep'?t('已保留原句，可撤销','Kept original · Undo available'):t('已修改，可撤销','Applied · Undo available'));
 }
 function undo(){
@@ -332,7 +336,16 @@ function evidenceBox(r,interactive=true){
     link.append(el('span',location,'loc'));
     if(interactive){link.append(icon('expand'));link.title=t('查看上下文','View context')}
     ref.append(link);
-    hits.forEach(e=>ref.append(el('p',e.text)));box.append(ref);
+    for(const hit of hits){
+      const paragraph=el('p');
+      const term=r.issues.find(i=>i.sourceTerm&&hit.text.includes(i.sourceTerm))?.sourceTerm;
+      if(term){
+        const at=hit.text.indexOf(term);
+        paragraph.append(hit.text.slice(0,at),el('strong',term,'sourceTerm'),hit.text.slice(at+term.length));
+      }else paragraph.textContent=hit.text;
+      ref.append(paragraph);
+    }
+    box.append(ref);
   }
   return box;
 }
@@ -626,5 +639,8 @@ function share(){
   }),choice(t('下载修订稿 · TXT','Download revised draft · TXT'),'download',()=>saveFile('Trace-draft.txt',text)),
   choice(t('下载核对记录 · TXT','Download review log · TXT'),'note',()=>saveFile('Trace-review.txt',ledger())));
 }
-openExample(0);
+// A public link can select a fictional example only. It cannot supply text
+// or override a private preload or a saved review.
+const creatorDemo=!preload&&new URLSearchParams(location.search).get('example')==='creator';
+openExample(creatorDemo?3:0);
 if(preload?.sources?.length)editor('preload');else restore();

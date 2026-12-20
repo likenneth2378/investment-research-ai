@@ -1,0 +1,386 @@
+[
+  {
+    "id": "C01",
+    "lang": "zh",
+    "source": "小巷电台把同城节目单的编辑权限下放给了听众。\n六月有九十四位听众第一次拿到编辑权限。\n六月最后一天，后台仍有六百四十个听众账号可以编辑节目单。\n有些人只在周末更新自己街区的那一页。",
+    "line": 3,
+    "drafts": [
+      {
+        "text": "小巷电台在六月份给六百四十个听众账号新开了节目单编辑权限。",
+        "expected": "review"
+      },
+      {
+        "text": "截至六月底，小巷电台有六百四十个听众账号具备节目单编辑权限。",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "lang": "zh",
+    "source": "墨丘书架这周给签约作者寄出了第一份有声书账单。\n听众买单集花的钱先扣掉录音棚的制作费，余款的七成付给原作者。\n整本买断的收入另走一套结算办法。\n制作费的明细可以在账单背面找到。",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "单集销售款扣除制作成本后，原作者能分到剩下的百分之七十。",
+        "expected": "clean"
+      },
+      {
+        "text": "原作者先从单集售价中分得七成，再从自己的这笔分成里支付录音费。",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "lang": "zh",
+    "source": "白帆准备把旅行专栏搬进线下读书会，先在站内发了一份问卷。\n有一百二十六名读者在预约尚未开放时就勾选了“愿意到场”，其中一半人还想带朋友来。\n读书会下周三才开放预约。",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "问卷里有一百二十六位读者表示想来参加白帆的读书会。",
+        "expected": "clean"
+      },
+      {
+        "text": "白帆的线下读书会已有一百二十六位读者办好了预约。",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "lang": "zh",
+    "source": "花窗的短片征集将在下周五截止。\n片长限制从去年的八分钟放宽到了十二分钟。\n参赛者可以提前把预告片放在自己的主页上。\n正片在评选结束前只能给评委看，哪怕作品已经交上去了。\n获奖短片会在月底的展映周首映。",
+    "line": 4,
+    "drafts": [
+      {
+        "text": "花窗允许参赛者先放预告，交完参赛作品就可以把正片也公开。",
+        "expected": "review"
+      },
+      {
+        "text": "花窗允许参赛者在评选期间公开预告，正片仍须等评选结束才能对外放映。",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "lang": "zh",
+    "source": "新一期《听见乡音》把方言访谈的单集时长定在了半小时以内。\n编辑部鼓励主播另附普通话文字稿，缺了这一份照样收件。\n每期音频都得附上受访人签过字的授权书。\n网站还提供了一份带时间码的文字稿样例。",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "主播要给方言访谈配好普通话文字稿，编辑部才会收下这期节目。",
+        "expected": "review"
+      },
+      {
+        "text": "主播投稿时可以自行决定要不要给方言访谈配普通话文字稿。",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "lang": "zh",
+    "source": "岛上影院把双人套餐和家庭套餐放在了同一个设置页。\n从双人套餐换到家庭套餐，补齐差价当天就能多开两个档案。\n从家庭套餐改回双人套餐，系统会等到下一次扣费时再收回多出的档案名额。\n用户可以事先选好要保留的两个档案。",
+    "line": 3,
+    "drafts": [
+      {
+        "text": "家庭套餐用户申请换回双人套餐后，到下个扣费日才会失去额外的档案名额。",
+        "expected": "clean"
+      },
+      {
+        "text": "用户从家庭套餐切回双人套餐，当天就会失去多出来的两个档案名额。",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "lang": "zh",
+    "source": "青瓦在专栏末尾放了一个“听作者读”的试听按钮。\n上线前有三百多人在问卷里说会试用。\n上线头一周，除了点开播放器就关掉的八十个账号，还有二百零九个账号从头到尾听完了第一篇。\n编辑准备把试听按钮挪到标题旁边。",
+    "line": 3,
+    "drafts": [
+      {
+        "text": "青瓦上线朗读功能的首周，有二百零九个账号完整听完了第一篇。",
+        "expected": "clean"
+      },
+      {
+        "text": "上线第一周，有二百零九个账号点开青瓦第一篇的朗读后就直接关掉了。",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "lang": "zh",
+    "source": "枇杷周刊回访了上月退订的读者，接通电话的人里有四成说自己没时间看。\n编辑又给没接电话的人发了邮件，只收到三封回信。\n七月刊会试着把长文拆成几次推送。",
+    "line": 1,
+    "drafts": [
+      {
+        "text": "在枇杷周刊电话联系上的退订读者中，百分之四十提到了阅读时间不够。",
+        "expected": "clean"
+      },
+      {
+        "text": "枇杷周刊上月所有退订读者中，百分之四十表示自己抽不出时间阅读。",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "lang": "zh",
+    "source": "雾桥把新手作者的第一场直播安排在周六。\n周五晚上的设备调试只给有需要的人参加。\n凡是周六要上镜的作者，都得先跟导播走一遍开场。\n在评论区答疑的编辑不用参加这次排练。",
+    "line": 3,
+    "drafts": [
+      {
+        "text": "作者想在周六的直播里露脸，就得事先和导播排练开场。",
+        "expected": "clean"
+      },
+      {
+        "text": "周六露脸的作者可以按自己的需要决定是否跟导播预演开场。",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C10",
+    "lang": "zh",
+    "source": "南风漫画在春季改版时给连载作品加了收藏夹。\n三月里，读者一共把《西岸》加入收藏夹两千八百次，同一个人取消再收藏也会另算一次。\n到月底还有一千九百个账号把这部作品留在夹子里。\n编辑在月报中单列了取消收藏的次数。",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "《西岸》在三月收到了两千八百次收藏，重复操作也计入了这个数。",
+        "expected": "clean"
+      },
+      {
+        "text": "三月份共有两千八百名不同的读者把《西岸》放进了收藏夹。",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C11",
+    "lang": "zh",
+    "source": "海盐播客给在外地录节目的签约主播留了一笔差旅补贴。\n每期都要交车票和现场录音，编辑才会送去报销。\n同一位主播每月合计最多报销八百元，录几期都一样。\n要是两位主播一起出差，两人分开填表。",
+    "line": 3,
+    "drafts": [
+      {
+        "text": "海盐的主播同月录几期节目，每期都能分别报销最多八百元差旅费。",
+        "expected": "review"
+      },
+      {
+        "text": "海盐按主播计算差旅额度，每人一个月最多能报八百元。",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C12",
+    "lang": "zh",
+    "source": "松灯把首页的夜间配色先开放给了一批主动申请测试的读者。\n测试持续两周，旧配色仍然可以随时切回。\n结束时有七成试用者说更喜欢新版，编辑想再听听没报名的读者怎么说。",
+    "line": 1,
+    "drafts": [
+      {
+        "text": "松灯从全站读者里随机抽出一批人，先让他们试用首页新配色。",
+        "expected": "review"
+      },
+      {
+        "text": "最先用上松灯首页新配色的是自己报名参加测试的读者。",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "lang": "zh",
+    "source": "拾光给付费图集增加了样张预览。\n摄影师不改设置的话，访客会看到图集的头三张照片。\n摄影师可以自己挑另外三张，也可以把预览整个关掉。\n关掉以后，已经买过图集的人还能照常看。",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "在摄影师亲自选出三张照片之前，拾光默认不向访客展示样张。",
+        "expected": "review"
+      },
+      {
+        "text": "拾光默认把付费图集排在最前面的三张照片拿来做样张。",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C14",
+    "lang": "zh",
+    "source": "燕麦视频把“常看频道”挪到了侧栏。\n运营组每天早上都会收到一份使用简报。\n简报里有一栏专门统计新位置的使用人数。\n周一那份写着一万七千人，算的是截至周日晚过去七天内至少从侧栏进过一次频道的用户。\n周日单日的数字在另一张表里。",
+    "line": 4,
+    "drafts": [
+      {
+        "text": "周一的简报显示，截至周日晚的一周里有一万七千人用过侧栏的频道入口。",
+        "expected": "clean"
+      },
+      {
+        "text": "据周一的简报，一万七千名用户在周日当天通过侧栏进入过频道。",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C15",
+    "lang": "zh",
+    "source": "未央故事馆在免费连载的末尾问读者，愿不愿意花六元提前看结局。\n有五百三十人选了“愿意”，页面没有收款入口。\n作者还没决定要不要开放提前阅读。",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "五百三十名读者已经各付了六元，等着提前读到故事结局。",
+        "expected": "review"
+      },
+      {
+        "text": "有五百三十名读者表示可以接受花六元抢先看完故事。",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C16",
+    "lang": "zh",
+    "source": "北岸书房九月起上调年卡价格。\n八月底以前买的年卡，在有效期内仍能用原来的全部权益。\n这些老会员九月以后第一次续费还能按老价付，再续一年才跟新会员同价。\n月卡的定价这次没有调整。",
+    "line": 3,
+    "drafts": [
+      {
+        "text": "涨价前买的年卡可以用到期，之后第一次续费就得按新价付款。",
+        "expected": "review"
+      },
+      {
+        "text": "涨价前办年卡的会员还能以原价续一次，第二次续费才按新价算。",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C17",
+    "lang": "en",
+    "source": "The Lantern Desk is adding guest essays to its weekend edition.\nWriters are welcome to send a voice note with their pitch, but the editors will consider a written pitch on its own.\nEvery pitch needs a link to a published clip.\nThe desk plans to run two essays a month.",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "Guest writers at the Lantern Desk can leave the voice note out of their pitch.",
+        "expected": "clean"
+      },
+      {
+        "text": "To be considered for a guest essay, writers must include a voice note with their pitch.",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "lang": "en",
+    "source": "Maple Reel released its first royalty statements for the winter film series.\nThe statements list ticket revenue and venue costs separately.\nFor each screening, the filmmaker keeps half of the ticket sales before the theater takes its expenses out of Maple Reel’s share.\nPosters and other merchandise go through the filmmaker’s own store.",
+    "line": 3,
+    "drafts": [
+      {
+        "text": "Maple Reel covers venue costs out of ticket sales first and splits what remains evenly with the filmmaker.",
+        "expected": "review"
+      },
+      {
+        "text": "Filmmakers get 50 percent of gross ticket receipts, with the venue costs coming out of Maple Reel’s half.",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C19",
+    "lang": "en",
+    "source": "At the end of the spring workshop, Field Notes asked its contributors who might be interested in mentoring.\nThirty-eight writers offered to help, and the editor has matched twelve of them with first-time contributors.\nThe first meetings are scheduled for May.",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "Thirty-eight Field Notes writers expressed an interest in serving as mentors.",
+        "expected": "clean"
+      },
+      {
+        "text": "Field Notes has paired thirty-eight of its writers with new contributors for mentoring.",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C20",
+    "lang": "en",
+    "source": "If you pause a Paper Kite subscription, unused audiobook credits stay in your account but you can’t spend them until you resume.\nBooks you’ve already bought remain available throughout the break.\nA pause can last up to three months.",
+    "line": 1,
+    "drafts": [
+      {
+        "text": "Paper Kite lets subscribers keep using the credits they earned before putting their plan on hold.",
+        "expected": "review"
+      },
+      {
+        "text": "Paper Kite saves unspent credits during a pause and lets subscribers redeem them once the plan is active again.",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C21",
+    "lang": "en",
+    "source": "Copperline is trying out a weekly digest of reader comments.\nThe first issue will go out to staff columnists on Friday.\nFreelance columnists have to switch the digest on in their settings if they want to receive it.\nAny columnist can mute replies to an individual story.",
+    "line": 3,
+    "drafts": [
+      {
+        "text": "Copperline will send freelancers the weekly digest unless they turn it off in settings.",
+        "expected": "review"
+      },
+      {
+        "text": "Freelancers at Copperline will get the weekly digest only if they sign up for it.",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C22",
+    "lang": "en",
+    "source": "The summer issue of Loop Journal brought a rush of readers to its paid archive.\nThe archive ended August with 4,600 paying members, including everyone who had carried a membership over from July.\nThe team also tracked how many visitors started a free trial that month.",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "Loop Journal added 4,600 new paying members to its archive over the course of August.",
+        "expected": "review"
+      },
+      {
+        "text": "Loop Journal had 4,600 paid archive memberships on the books at the end of August.",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "C23",
+    "lang": "en",
+    "source": "Dockside tested a new way to bookmark recipes on phones.\nResearchers timed the task and asked each participant whether the button was easy to spot.\nTwenty-six of the forty cooks saved a recipe without a hint from the moderator, while thirty-two said the button looked easy to find.",
+    "line": 3,
+    "drafts": [
+      {
+        "text": "Twenty-six of the forty cooks managed to bookmark a recipe unaided.",
+        "expected": "clean"
+      },
+      {
+        "text": "Twenty-six of the forty cooks rated the bookmark button as easy to find.",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "C24",
+    "lang": "en",
+    "source": "Moss Press will start offering printed copies of selected newsletters in June.\nTo qualify, a newsletter must have put out at least one issue in each of the past six months.\nEditors will pick ten qualifying titles for the first print run.\nA weekly publishing schedule earns no extra points.",
+    "line": 2,
+    "drafts": [
+      {
+        "text": "To be eligible for print, a newsletter needs to have published every month for the last six months.",
+        "expected": "clean"
+      },
+      {
+        "text": "Six issues at any point over the last six months are enough to meet the print program’s publishing requirement.",
+        "expected": "review"
+      }
+    ]
+  }
+]

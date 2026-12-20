@@ -1,62 +1,83 @@
-# Can Trace flag a misleading rewrite?
+# What can Trace catch?
 
-Trace flagged **21 of 52** misleading rewrites in the latest held-out comparison. The previous release flagged 18. All three extra detections came from synthetic material. On passages taken from public documents both versions caught **4 of 20**. For a consequential draft, use **Every sentence** and check the source even where there is no highlight.
+**浏览器规则能指出三个创作平台示例的改写问题，但在 34 组新题上，新旧规则都只检出 7 条，另有 7 条误报。** 单独做的模型盲审能发现更多问题，补充上下文后仍有 9 条无法判断。试验使用独立的 AI 审稿会话，尚未用实际服务商账号做对照。不能据此推断线上准确率。
 
-## Same inputs, two releases
+[Try the three examples](https://trace-evidence-reader.likenn2378.chatgpt.site/?example=creator) · [Inspect the test cases](../reviewer/trial/) · [Earlier evaluation](https://github.com/likenneth2378/investment-research-ai/blob/5b344aba207648de99b237e20745105ab343afde/docs/evaluation.md)
 
-Each group pairs one acceptable and one deliberately misleading rewrite with the same source. Two separate AI agents prepared the final sets without seeing the matching code or earlier labels. Matching rules were frozen before opening these sets. The estimate covers 52 paired groups, comprising 104 short Chinese and English rewrites.
+## 1. Can the browser generalize beyond the examples?
 
-| Final set | Previous detections | Current detections | Previous false alarms | Current false alarms |
+The creator demo illustrates how a year-end total becomes new signings, an option becomes a requirement, and intent becomes action. Those three questions were known during development. We kept them out of the comparison below.
+
+The new evaluation pairs two rewrites per source claim, one faithful and one deliberately misleading. Independent AI authors prepared 24 [fictional content-platform cases](../reviewer/trial/content.json) in Chinese and English and 10 [cases](../reviewer/trial/cases.json) from a [U.S. Census Bureau report](../reviewer/trial/provenance.md). Each report rewrite was matched against **all 133 prepared lines of prose** from the same report. Tables, graphics, layout and PDF parsing were outside this test. All 68 drafts are single sentences.
+
+| Fresh inputs | Target line ranked first | Previous rules, hits | Current rules, hits | False alarms, each release |
 | --- | ---: | ---: | ---: | ---: |
-| [Synthetic passages](../reviewer/challenge.json) | 14/32 | 17/32 | 2/32 | 3/32 |
-| [Public excerpts with source links](../reviewer/validation.json) | 4/20 | 4/20 | 2/20 | 2/20 |
-| Combined | 18/52 | 21/52 | 4/52 | 5/52 |
+| Creator cases | 38/48 | 5/24 | 5/24 | 5/24 |
+| One report | 18/20 | 2/10 | 2/10 | 2/10 |
+| Total | 56/68 | 7/34 | 7/34 | 7/34 |
 
-Recall, the share of misleading rewrites flagged, went from 34.6% to 40.4%. Precision, the share of flags attached to misleading rewrites, went from 18/22 (81.8%) to 21/26 (80.8%). The current release missed 31 misleading rewrites. Thirty retrieved a passage without a warning and one had no match. All 52 acceptable rewrites retrieved a passage.
+The engine received only text, a generic filename and language. It saw neither labels nor target lines. The two releases produced identical trial rows. Only **4 of the 7** flagged problem sentences had the designated line first. Some other lines may be relevant too. Exact line agreement measures retrieval separately from detecting a problem. It cannot establish that the explanation is sound.
 
-The public passages are short published excerpts. Their paired rewrites and labels were generated for this exercise. There was no human adjudication. The balanced sample, shared passages and small counts limit generalization. These numbers cannot estimate reliability on a long document, the prevalence of errors in user drafts, PDF extraction quality or the truth of an underlying source. This test covers only the browser reviewer.
+For example, C01 distinguishes people granted access in June from accounts that still had access at month-end. An unchanged number can belong to a different population. Use **Every sentence** when an unflagged change would matter.
 
-## Inspect the failure modes
+## 2. Does reading the passage help?
 
-In [validation.json](../reviewer/validation.json), each case points to a reference with a URL and an excerpt. The examples illustrate why reviewing the retrieved passage matters.
+We fixed the browser ranking and [comparison prompt](../reviewer/semantic-prompt.txt) before examining the new labels. Four separate, label-blind AI reviewer sessions each received 17 shuffled tasks. Paired rewrites went to different sessions. Each task contained only an opaque ID, language, draft and first retrieved sentence. No rules, reference answers, target line numbers or web lookup were supplied. This was a grouped pilot within one model family. **No commercial API endpoint was benchmarked.** The local app uses a manually selected passage and a separate Python sentence splitter. The pilot used the browser retriever.
 
-| ID | What changed | Current result |
-| --- | --- | --- |
-| V03a | A percentage-point change became relative growth. | Flagged |
-| V01b | A year-over-year increment was given as the annual total. | Missed |
-| V04a | Berths in existence at year end became newly built berths. | Missed |
-| V10b | A paraphrase retained the forecast in different words. | False alarm |
+| Method on the same 68 drafts | Hits / 34 | False alarms / 34 | Insufficient context / 68 | Hits with target ranked first |
+| --- | ---: | ---: | ---: | ---: |
+| Browser rules | 7 | 7 | — | 4 |
+| AI pilot, first sentence | 30 | 0 | 19 | 28 |
+| AI pilot, selective follow-up | 31 | 0 | 9 | 28 |
+| Either rules or follow-up flags, exploratory | 33 | 7 | — | 28 |
 
-## How the test works
+A hit means a flagged misleading sentence. A false alarm means a flagged faithful sentence. Rules flag any issue. For AI only `overstated` and `contradicted` trigger a flag. A reply of `insufficient` counts as an abstention and a miss on a misleading draft. An abstention on a faithful draft is still unresolved. No row was dropped. Both quoted spans and the task ID are checked on replay. Correctly copying a phrase cannot prove the reasoning.
 
-[The evaluator](../reviewer/evaluate.mjs) supplies only the draft, source names and text, and interface language. IDs, categories, links and expected labels stay outside the engine. Any issue counts as `review`. Without an issue, a retrieved passage counts as `clean` and no passage counts as `unmatched`. A miss includes both quiet and unmatched misleading cases. Each returned quotation must appear verbatim on the declared source line. Draft character offsets and coverage are checked as well. A flag for the wrong reason can still count as a detection. The test does not grade explanation quality or whether the best possible passage was retrieved.
+- The first pass found 21/24 creator problems and 9/10 report problems. Two flagged creator cases, C15 and C19, retrieved a survey question in place of the designated supporting line. A flag can be right for an incomplete reason.
+- After observing 19 abstentions, two new blind sessions re-read only those cases with up to one sentence on each side of the retrieved line. This was an exploratory follow-up. Nine faithful drafts received support, C04 changed to contradicted, and 6 faithful and 3 misleading drafts remained unresolved. This trial used **68 + 19** judgments. The app never triggers a follow-up on its own.
+- Combining alerts added C24 and L05, where the rule fired on a different line for a different reason. The count increased without adding a hit anchored to the target first line. Trace keeps the model opinion separate from human decisions and external verification.
 
-## Development history
+The sources, rewrites and reviewers share AI-assisted preparation. Only one report was real, and its candidate drafts were generated. There is no human adjudication or representative error prevalence. Zero observed false alarms in the pilot does not establish a zero false-positive rate. The next check is [observed use with human editors](usability.md) plus a new, independently labeled set before any product accuracy claim.
 
-The repository contains 500 cases in six sets. Keep the 396 development and regression cases separate from the 104 final cases.
+## 3. What changed on known cases?
 
-- The [original development set](../reviewer/dev.json) has 132 examples. The [old holdout](../reviewer/heldout.json) has 144. On first use, the earlier release flagged 34/64 misleading cases in that holdout. See [the original report](https://github.com/likenneth2378/investment-research-ai/blob/13ff92df7cae2226c6ef4d3eed2330c0129de2af/docs/evaluation.md). Both sets then informed revisions. All 276 now match their labels.
-- A second development round used [96 synthetic rewrites](../reviewer/fresh-synthetic.json) and [24 rewrites of public excerpts](../reviewer/fresh-public.json). Before tuning on them, an intermediate prototype detected 30/60 with 9 false alarms, compared with the previous release's 27/60 and 7. The intermediate build was exploratory and is not released. After tuning, the current engine detects 54/60 with no false alarms on those same inputs.
-- The final two sets above were reserved for a single comparison. Once reviewed, they become regression tests for future development. New performance claims will require fresh cases.
+All 500 older cases are now development or regression material. On the previous 104-case comparison, 30 of 31 misses had some text retrieved. In the public subset all 16 misses had the exact source excerpt. But in T034 a matching March 10 came from the old notice even though the draft explicitly mentioned a revision to the deadline. The new ranking prefers the revised notice in this case. A relevant quote can still be the wrong version.
 
-## Reproduce
+| Regression set | Previous hits | Current hits | False alarms, each release |
+| --- | ---: | ---: | ---: |
+| [Synthetic](../reviewer/challenge.json) | 17/32 | 18/32 | 3/32 |
+| [Public excerpts](../reviewer/validation.json) | 4/20 | 8/20 | 2/20 |
+| Combined | 21/52 | 26/52 | 5/52 |
 
-Use Node.js 20 or newer from the repository root. Add `--json` to a run to inspect per-case warnings, locations and language breakdowns. The automated tests validate every set offline.
+These results informed development. They cannot measure performance on unseen data. The new 68 are now public too. Reserve new cases for the next evaluation.
+
+## Reproduce offline
+
+Run from the repository root with Node.js and the project's Python environment. The replay reconstructs literal quotes from character offsets and checks the [saved first pass](../reviewer/trial/pilot.json) and [follow-up](../reviewer/trial/adjacent.json). It reproduces scoring, without generating fresh model judgments.
 
 ```bash
-node --test reviewer/*.test.mjs
+python -m reviewer.trial.report
 node reviewer/evaluate.mjs challenge
 node reviewer/evaluate.mjs validation
-cat reviewer/engine.mjs reviewer/bindings.mjs reviewer/semantics.mjs | sha256sum
-# 89de55f3d66e98615f9d81099fe3515fa09820079639644da4156eda9479e5b4
+node --test reviewer/*.test.mjs
+python -m pytest -q tests/test_trial.py tests/test_semantic.py
 ```
 
-Compare the previous release using the same evaluator and inputs in a full Git clone.
+Compare the browser outputs byte for byte in a full Git clone.
 
 ```bash
 prior=$(mktemp -d)
-git show 13ff92df7cae2226c6ef4d3eed2330c0129de2af:reviewer/engine.mjs > "$prior/engine.mjs"
-cp reviewer/evaluate.mjs reviewer/challenge.json reviewer/validation.json "$prior/"
-node "$prior/evaluate.mjs" challenge
-node "$prior/evaluate.mjs" validation
+base=5b344aba207648de99b237e20745105ab343afde
+for part in engine bindings semantics; do
+  git show "$base:reviewer/$part.mjs" > "$prior/$part.mjs"
+done
+node reviewer/trial/run.mjs "$prior/engine.mjs" > "$prior/previous.json"
+node reviewer/trial/run.mjs > "$prior/current.json"
+cmp "$prior/previous.json" "$prior/current.json"
 ```
+
+The engine, bindings and semantics files concatenated in that order had SHA-256 `88a7c99eaac695e4e9ae8f3d2bcefbae98378aa0938ed36867a6d6c9015472a0` at freeze. Extending the display highlight from 截至年 to 截至年底 changed that digest to `c46675436495fec69a01b149ca7aa610bef4f81e0343b7b9321b05e5f1285892`. All six previous evaluation JSON outputs and the 68 new trial rows were byte-identical before and after this display fix.
+
+### Optional provider experiment
+
+`python -m reviewer.trial.report --help` describes the opt-in live run. It requires `--live`, `--model`, an explicit `--max-calls` and a key entered at the prompt. Only the fixed trial text is submitted. Each call may be billed. A cap of 1 is a connectivity test and deliberately exits with no full-set score. A complete run can require 68–136 requests. It stops on an invalid or failed reply. Record the provider, exact model revision, date, usage, failures and cost separately. The pilot above cannot predict those measurements.

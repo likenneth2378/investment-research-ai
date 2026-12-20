@@ -43,6 +43,8 @@ const no=/没(?:有)?|并未|尚未|并非|未能|不会|不能|未曾|无权|�
 
 export function semanticChanges(d,s,lang){
   const issues=[];
+  const change=contrast(d,s,lang);
+  if(change)issues.push(change);
   const t=(z,e)=>lang==='en'?e:z;
   const flag=(kind,re,z,e)=>{
     const term=typeof re==='string'?re:d.match(re)?.[0];
@@ -126,4 +128,59 @@ function boundShift(source,draft) {
   if(original<0||current===original||limits[original].test(draft)||/^(?:岁|年)/.test(source.slice(a[0].index+a[0][0].length)))return;
   if(current===-1&&/符合|时长要求|申请条件|资格|eligible|eligibility|qualif|requirements?/i.test(draft))return;
   return b[0][0];
+}
+
+// Contrastive checks are directional. Only compare a value or a policy in
+// the best matching passage. Nearby sentences can describe different cohorts.
+const stock = /截至(?:[^，。]{0,12}?[末底日月年](?:[末底])?|目前|当时)|(?:[年月季期]末|年底)(?:时|在册|共有|拥有|已|累计)?|存量|现有|在册|总数|累计|\b(?:as of|by the end of|at (?:the )?(?:end of|year.end)|in total|total (?:number|count)|cumulative|on (?:its|the) books)\b/i;
+const flow = /新增|新签(?:约)?|新建|净增|新招募|新加入|新入驻|新注册|新上线|新开通|新订阅|增加了?|\b(?:added|newly|gained|net additions|signed up|new (?:authors?|writers?|titles?|users?|subscribers?|members?|registrations?|accounts?|contracts?))\b/i;
+const periodFlow = /(?:全年|年度内?|当年|本年|当月|本月|该月|当季|本季[度]?|期间|年内|过去一年|这一年|今年).{0,14}(?:签约|招募|开通|注册|签下|吸纳|入驻|加入)|\b(?:signed|recruited|enrolled|joined)\b.{0,45}\b(?:during|this year|that year|over the year|last year)\b/i;
+const optional = /自(?:主|行|由)(?:选择|决定|开启|开通|申请|使用)|是否.{0,10}(?:由|自行)|有权选择|有权决定|自愿|可选|非强制|不强制|不必|无须|无需|不要求|可(?:以)?按需|(?<![不可])可以(?:选择|自行|自由|决定|拒绝|不开启|使用|关闭|开启)|可(?:选择|决定|拒绝|不开启)|\b(?:optional(?:ly)?|voluntary|voluntarily|opt[- ]in|at (?:their|your) discretion|not (?:required|mandatory|compulsory)|(?:can|may) (?:choose|decide|opt|decline|enable|disable|use|turn on)|up to (?:each|the) (?:author|user|writer))\b/i;
+const required = /(?<![不非无未])(?:必须|强制|一律|务必|均须|均需|须要)|(?<![无不毋])须(?:在|于|先|将|使用|开启|启用|开通|接受|提供|完成|上传|提交)|不得(?:拒绝|关闭|退出)|\b(?:must|mandatory|compulsory|required to|(?:requires?|obliges?) .{1,32} to|have to|has to|obligatory)\b/i;
+const intention = /(?:表示|有)?(?:愿意|愿尝试|愿为|愿付|意愿|有意向|打算|考虑|想要|倾向于|有兴趣)(?:尝试)?|\b(?:willing(?:ness)?|would (?:consider|try|pay|subscribe|buy|sign)|interested in|intend(?:ed|s)? to|plan(?:s|ned)? to|considering)\b/i;
+const act = /(?:已经|已|实际|确实)(?:有|在|完成|开始|尝试|为|购买|使用|付费|消费|开通|订阅|选择|参与|续订|续费|转化|注册|付款|支付|下单|办理|签约|启用|参加|加入|成为|打赏|转为|升级)|(?:购买|开通|付费|订阅|支付|使用|参加|充值|尝试)了|完成(?:了)?(?:购买|付款|支付|订阅|注册)|\b(?:actually|already|paid|purchased|bought|subscribed|renewed|enrolled|activated|signed up|converted|became|made a purchase)\b/i;
+const negated = /并非|并未|尚未|从未|没有|不曾|不代表|未必|不能|不一定|未曾|不是|无需|无须|不可|\b(?:not|never|no|without|cannot|haven't|didn't|doesn't|isn't|wasn't)\b/i;
+const quantities = /\d+(?:[,.]\d+)*|[一二三四五六七八九十百千万亿两零〇]+(?=人|名|位|万|千|个|家|册|部|本|项|份|篇|户|条|成)/g;
+const sharedValue = (s,d) => {
+  const values = new Set(s.match(quantities));
+  return (d.match(quantities)||[]).some(v=>values.has(v)&&!/^(?:19|20)\d\d$/.test(v));
+};
+function contrast(d,s,lang) {
+  const en=lang.startsWith('en');
+  const question=(kind,from,to,zh,msg)=>({
+    kind,term:to,sourceTerm:from,
+    reason:en?'“'+from+'” → “'+to+'”. '+msg:'原文是“'+from+'”，稿件写成了“'+to+'”。'+zh
+  });
+  const choice=s.match(optional)?.[0], obligation=d.match(required)?.[0];
+  const both=/可选.{0,25}必须|必须.{0,25}可选|选择.{0,25}必须|\b(?:if|once|unless)\b/i;
+  if(choice&&obligation&&!optional.test(d)&&!negated.test(d)&&!both.test(s)&&!both.test(d)
+     &&!required.test(s.replace(choice,''))){
+    return question('obligation',choice,obligation,'当事人有选择权。请核对强制要求的依据。',
+      'The source allows a choice. Check the basis for requiring it.');
+  }
+  const intent=s.match(intention)?.[0];
+  const completed=d.match(act)?.[0];
+  if(intent&&completed&&!act.test(s.slice(0,s.indexOf(intent)))&&!intention.test(d)&&!negated.test(d)&&!/拟将|将于|未来|希望|预计|计划|未付费|未订阅|不愿|拒绝|\b(?:future|plans?|might|may|will|would|willing)\b/i.test(d)
+     &&!/(?:实际|最终|后来|其中|\b(?:actually|ultimately|already)\b)/i.test(s.slice(s.indexOf(intent)+intent.length))){
+    return question('intent',intent,completed,'意愿不能证明行动已经发生。请查行为记录或保留意愿表述。',
+      'Stated intent alone does not establish an action. Check behavior records or preserve the intent.');
+  }
+  if(!sharedValue(s,d))return;
+  const total=s.match(stock)?.[0], change=d.match(flow)?.[0]||d.match(periodFlow)?.[0];
+  const comparesRate=/百分点|百分比|比率|占比|比重|同比|环比|%|％|\b(?:percent|percentage|rate|ratio|share)\b/i;
+  if(total&&change&&!flow.test(s)&&!periodFlow.test(s)&&!negated.test(d)
+     &&!comparesRate.test(d)&&!/比上|相比|较上|相比于|\bcompared (?:to|with)\b/i.test(d)){
+    return question('stock',total,change,'请区分截至某时的总数和一段时间内的新增量。',
+      'Check whether this is a total at a point in time or new additions over a period.');
+  }
+  const admissions=s.match(/人次|访问次数|播放次数|\b(?:visits|admissions|plays|views)\b/i)?.[0];
+  const unique=d.match(/不同的?|去重|独立(?:用户|观众|访客)|\b(?:unique|distinct|different people)\b/i)?.[0];
+  if(admissions&&unique&&!s.includes(unique)&&!negated.test(d))
+    return question('metric',admissions,unique,'同一个人可能被计算多次，请检查是否去重。',
+      'One person can be counted more than once. Check deduplication.');
+  const standard=s.match(/选配|可选配|支持扩展|\b(?:optional upgrade|configurable up to)\b/i);
+  const base=d.match(/标配|默认配备|\b(?:as standard|by default|comes standard)\b/i)?.[0];
+  if(standard&&base&&!/选配|支持扩展|\bconfigurable\b/i.test(d)&&!negated.test(d)
+     &&sharedValue(s.slice(standard.index),d)&&!sharedValue(s.slice(0,standard.index),d))
+    return question('metric',standard[0],base,'请核对默认配置和可选配置。','Check the default and upgraded configurations.');
 }
