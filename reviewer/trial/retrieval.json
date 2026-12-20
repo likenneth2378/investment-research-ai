@@ -1,0 +1,342 @@
+[
+  {
+    "id": "R01",
+    "lang": "zh",
+    "draft": "北汀书房延长了开放时间，周五能一直看书到晚上九点半。",
+    "sources": [
+      {
+        "name": "北汀书房｜夜读会报名页",
+        "text": "本月的夜读会一律安排在周六。\n嘉宾分享将在晚上九点半结束。\n散场后请从西门离开。"
+      },
+      {
+        "name": "北汀书房｜夏季作息调整",
+        "text": "夏季延时开放从本周开始。\n每逢周五，阅览室闭馆时间由20时推迟至21时30分。\n外借窗口仍在19时停止受理。"
+      }
+    ],
+    "target": {"source": 1, "line": 2},
+    "reason": "周五阅览室延时至21时30分，恰好是晚上九点半。夜读会的散场时间只适用于周六。"
+  },
+  {
+    "id": "R02",
+    "lang": "zh",
+    "draft": "鹿苇剧场那次复排会上，最先提议删去尾声的是导演何汐。",
+    "sources": [
+      {
+        "name": "鹿苇剧场｜复排会议记录",
+        "text": "导演何汐主持了当天的讨论。\n众人先看了首演录像。\n编剧温绡第一个提出整段拿掉尾声。\n散会前，何汐请大家再读一遍剧本。"
+      },
+      {
+        "name": "鹿苇剧场｜首演后访谈",
+        "text": "何汐说，尾声比预想的长了三分钟。\n她打算下次缩短换景时间。\n温绡很喜欢尾声里的那场雨。"
+      }
+    ],
+    "target": {"source": 0, "line": 3},
+    "reason": "会议记录把最先提出删去尾声的人记为编剧温绡。何汐在首演后谈过时长，不能据此把提议归给她。"
+  },
+  {
+    "id": "R03",
+    "lang": "zh",
+    "draft": "在照石社驻留的画家，每个人都得参加周六的公众导览。",
+    "sources": [
+      {
+        "name": "照石社｜开放日值班须知",
+        "text": "所有值班志愿者都须参加周六的公众导览。\n请在上午九点到前厅领取胸牌。"
+      },
+      {
+        "name": "照石社｜画家驻留手册",
+        "text": "驻留画家可自行决定是否参加周六的公众导览。\n有意参加者请在周四前告知联络员。\n周五的消防演练须全员到场。"
+      }
+    ],
+    "target": {"source": 1, "line": 1},
+    "reason": "手册明确允许驻留画家自行决定是否参加导览。值班须知中的强制要求适用于志愿者。"
+  },
+  {
+    "id": "R04",
+    "lang": "zh",
+    "draft": "萤堤计划公布的82%结业率只算了春季入班的学员。",
+    "sources": [
+      {
+        "name": "萤堤计划｜年度教学简报",
+        "text": "今年共开设春、秋两期课程。\n结业率为82%，统计范围仅限春季入班的学员。\n秋季班的作品评审尚未结束。"
+      },
+      {
+        "name": "萤堤计划｜课程问卷汇总",
+        "text": "两期学员都收到了问卷。\n秋季班的问卷回收率为82%。\n春季班的回收率为79%。"
+      }
+    ],
+    "target": {"source": 0, "line": 2},
+    "reason": "教学简报直接限定了结业率的统计范围。秋季班的82%指问卷回收率。"
+  },
+  {
+    "id": "R05",
+    "lang": "zh",
+    "draft": "弦浦灯船节最终把开幕日定在了9月14日。",
+    "sources": [
+      {
+        "name": "弦浦灯船节｜筹备会初拟日程",
+        "text": "暂定9月14日开幕。\n首场灯船巡游拟于当晚举行。\n码头的使用许可还在办理中。"
+      },
+      {
+        "name": "弦浦灯船节｜组委会最终公告",
+        "text": "南码头已获准开放。\n9月14日全天进行灯船联排。\n本届灯船节的开幕日期正式确定为9月15日。\n闭幕日期维持原定安排。"
+      }
+    ],
+    "target": {"source": 1, "line": 3},
+    "reason": "最终公告确认9月15日开幕。初拟日程里的9月14日后来用于联排。"
+  },
+  {
+    "id": "R06",
+    "lang": "zh",
+    "draft": "据棠屿回收站统计，六月平均每户交回了6.4公斤旧衣。",
+    "sources": [
+      {
+        "name": "棠屿回收站｜六月旧衣回收月报",
+        "text": "六月旧衣回收量按户平均为4.8公斤，按袋平均为6.4公斤。\n同一住址的多次投递合并计户。\n未登记住址的捐赠另列。"
+      },
+      {
+        "name": "棠屿回收站｜五月旧衣回收月报",
+        "text": "五月平均每户交回旧衣6.4公斤。\n本月首次增设夜间投递点。"
+      }
+    ],
+    "target": {"source": 0, "line": 1},
+    "reason": "六月的户均重量是4.8公斤，6.4公斤是每袋的均重。五月的户均数字恰好也为6.4公斤。"
+  },
+  {
+    "id": "R07",
+    "lang": "zh",
+    "draft": "《雾檐》的纸本增刊头一回就印了三千册。",
+    "sources": [
+      {
+        "name": "《雾檐》发行简讯（正刊）",
+        "text": "本期正刊首印五千册。\n其中三千册已寄往外埠书店。\n电子版将于下周上线。"
+      },
+      {
+        "name": "《雾檐》发行简讯（增刊）",
+        "text": "本期增刊收录了十六幅旧城地图。\n纸质增刊首批印数为3000册。\n加印数量将视预订情况决定。"
+      }
+    ],
+    "target": {"source": 1, "line": 2},
+    "reason": "增刊简讯给出的首批印数是3000册。正刊简讯中的三千册是寄往外埠的数量。"
+  },
+  {
+    "id": "R08",
+    "lang": "zh",
+    "draft": "从十一月起，柳帆渡口的晚班船每周只有周三停航。",
+    "sources": [
+      {
+        "name": "柳帆渡口｜十月航班表",
+        "text": "早班船每天六时发船。\n晚班船仅在周三停航。\n本表执行至十月三十一日。"
+      },
+      {
+        "name": "柳帆渡口｜十一月起执行的新班表",
+        "text": "渡口将分时段检修浮桥。\n早班船每周三停航。\n午班船照常运行。\n晚班船每周二和周三均停航。"
+      }
+    ],
+    "target": {"source": 1, "line": 4},
+    "reason": "新班表中晚班船每周停航两天。只在周三停航的是新班表的早班船和旧班表的晚班船。"
+  },
+  {
+    "id": "R09",
+    "lang": "zh",
+    "draft": "岫钟工坊把第二批瓷片送到了禾砾修复室。",
+    "sources": [
+      {
+        "name": "岫钟工坊｜瓷片交接簿",
+        "text": "首批瓷片已由白槲馆签收。\n第二批瓷片分装在四只木箱里。\n禾砾修复室已收齐工坊送来的第二批瓷片。"
+      },
+      {
+        "name": "禾砾修复室｜返还清单",
+        "text": "第二批木雕已送还岫钟工坊。\n随车返还的还有两箱釉料。\n瓷片的返还日期待定。"
+      }
+    ],
+    "target": {"source": 0, "line": 3},
+    "reason": "交接簿确认禾砾修复室收齐了第二批瓷片。返还清单记载的第二批货物是从修复室送回工坊的木雕。"
+  },
+  {
+    "id": "R10",
+    "lang": "zh",
+    "draft": "五月八日，石雀湾的观测员等潮水开始退了，才放出当天第一枚浮标。",
+    "sources": [
+      {
+        "name": "石雀湾｜五月八日浮标投放日志",
+        "text": "当天的海面很平静。\n观测员在开始退潮前十分钟就放出了当天第一枚浮标。\n第二枚浮标在退潮后投放。"
+      },
+      {
+        "name": "石雀湾｜五月八日浮标回收日志",
+        "text": "潮水开始退去后，观测员回收了当天第一枚浮标。\n浮标外壳没有明显擦痕。"
+      }
+    ],
+    "target": {"source": 0, "line": 2},
+    "reason": "第一枚浮标在退潮前十分钟投放。退潮以后发生的是它的回收和第二枚浮标的投放。"
+  },
+  {
+    "id": "R11",
+    "lang": "zh",
+    "draft": "砚尾村的净水试验中，砂滤组比对照组少用了四分之一的电。",
+    "sources": [
+      {
+        "name": "砚尾村｜净水试验耗材结算单",
+        "text": "砂滤组的耗材费用比对照组低15%。\n炭滤组的耗材费用比对照组低25%。\n电费另行结算。"
+      },
+      {
+        "name": "砚尾村｜净水试验电表读数汇总",
+        "text": "各组的出水量相同。\n砂滤组的总耗电量相当于对照组的75%。\n炭滤组的电表出现故障。"
+      }
+    ],
+    "target": {"source": 1, "line": 2},
+    "reason": "砂滤组用电量为对照组的75%，比对照组少25%，即四分之一。耗材结算单里的25%属于炭滤组。"
+  },
+  {
+    "id": "R12",
+    "lang": "zh",
+    "draft": "墨栎奖把本届译作奖的奖金从八千栎币提高到了一万栎币。",
+    "sources": [
+      {
+        "name": "墨栎奖｜本届评奖办法修订说明",
+        "text": "本届仍设原创和译作两个奖项。\n原创奖奖金维持八千栎币。\n译作奖的参评语种有所增加。\n译作奖奖金由上届的八千栎币增至本届的一万栎币。"
+      },
+      {
+        "name": "墨栎奖｜本届预算讨论稿",
+        "text": "秘书处建议将原创奖奖金提高到一万栎币。\n译作奖奖金拟维持八千栎币。\n预算尚待理事会表决。"
+      }
+    ],
+    "target": {"source": 0, "line": 4},
+    "reason": "修订说明明确列出译作奖上届和本届的金额。讨论稿中的预算提议尚未获批。"
+  },
+  {
+    "id": "R13",
+    "lang": "en",
+    "draft": "Dr. Elna Venn identified the pale flecks on the Kelm panels as traces of glue.",
+    "sources": [
+      {
+        "name": "Kelm panels | Tour transcript",
+        "text": "Guide Oren Noll thought the pale flecks looked like glue.\nHe referred visitors to Dr. Elna Venn for a closer reading."
+      },
+      {
+        "name": "Kelm panels | Conservation report",
+        "text": "The team examined both panels under magnification.\nDr. Elna Venn identified the pale flecks as chalk and ruled out glue.\nGlue was present along the frame."
+      }
+    ],
+    "target": {"source": 1, "line": 2},
+    "reason": "Venn called the flecks chalk and explicitly ruled out glue. The glue theory came from the guide."
+  },
+  {
+    "id": "R14",
+    "lang": "en",
+    "draft": "The first stop after departure on the Mallowick night shuttle is the kiln gate.",
+    "sources": [
+      {
+        "name": "Mallowick shuttle | Night route",
+        "text": "Once the night shuttle leaves the depot, it calls first at the kiln gate.\nIt then turns south toward the ferry landing.\nThe final stop is the old mill."
+      },
+      {
+        "name": "Mallowick shuttle | Day route",
+        "text": "The day shuttle leaves from the kiln gate.\nThe old mill is its first stop after departure."
+      }
+    ],
+    "target": {"source": 0, "line": 1},
+    "reason": "The night route names the kiln gate as the first call after leaving the depot. The day route uses the gate as its departure point."
+  },
+  {
+    "id": "R15",
+    "lang": "en",
+    "draft": "Stallholders at Brindlehook Market can choose whether to join the reusable cup scheme.",
+    "sources": [
+      {
+        "name": "Brindlehook Market | Stallholder terms",
+        "text": "Every stall receives a registration pack.\nVendors may choose their own cup designs.\nParticipation in the reusable cup scheme is compulsory for every stallholder.\nThe market office collects the cups each evening."
+      },
+      {
+        "name": "Brindlehook Market | Visitor guide",
+        "text": "Visitors can opt into the reusable cup scheme at any stall.\nThe deposit is refundable at the exit."
+      }
+    ],
+    "target": {"source": 0, "line": 3},
+    "reason": "The terms require every stallholder to participate. Visitors can opt in, while vendors have a choice of cup design."
+  },
+  {
+    "id": "R16",
+    "lang": "en",
+    "draft": "The winter edition of Salt & Sparrow went to press on 6 February.",
+    "sources": [
+      {
+        "name": "Salt & Sparrow | Spring production diary",
+        "text": "Orders for the spring edition opened on 6 February.\nThe spring edition went to press on 19 March."
+      },
+      {
+        "name": "Salt & Sparrow | Winter production diary",
+        "text": "The printer returned proofs on 4 February.\nPrinting of the winter edition began on 6 February.\nCopies reached the shops on 12 February."
+      }
+    ],
+    "target": {"source": 1, "line": 2},
+    "reason": "Printing began on 6 February for the winter edition. The same date in the spring diary marks the opening of orders."
+  },
+  {
+    "id": "R17",
+    "lang": "en",
+    "draft": "The Merris Vale orchard survey counts a tree as mature as soon as it yields its third harvest.",
+    "sources": [
+      {
+        "name": "Merris Vale orchard survey | Field definitions",
+        "text": "Record a harvest only if the fruit is picked.\nA tree qualifies as mature at its fifth harvest, regardless of age.\nUse a separate code for damaged trees."
+      },
+      {
+        "name": "Merris Vale orchard survey | Sampling instructions",
+        "text": "Begin collecting fruit samples at a tree’s third harvest.\nLabel each sample with the tree number."
+      }
+    ],
+    "target": {"source": 0, "line": 2},
+    "reason": "The maturity threshold is the fifth harvest. The third harvest triggers fruit sampling."
+  },
+  {
+    "id": "R18",
+    "lang": "en",
+    "draft": "The 14% drop in repairs at Ternloom Works was measured against the same quarter a year earlier.",
+    "sources": [
+      {
+        "name": "Ternloom Works | Cost review",
+        "text": "Repair costs fell 14% from the previous quarter.\nThe workshop spent less on spare parts."
+      },
+      {
+        "name": "Ternloom Works | Workshop activity",
+        "text": "The workshop stayed open throughout the second quarter.\nStaff completed 860 repairs.\nSecond-quarter repair counts fell 14% from the same quarter last year.\nNew orders rose slightly."
+      }
+    ],
+    "target": {"source": 1, "line": 3},
+    "reason": "The workshop report compares repair counts across two second quarters a year apart. The quarter-to-quarter comparison concerns costs."
+  },
+  {
+    "id": "R19",
+    "lang": "en",
+    "draft": "Only returning crews qualified for the 40-crown fuel allowance at the Nivecross Regatta.",
+    "sources": [
+      {
+        "name": "Nivecross Regatta | Entry discounts",
+        "text": "Only returning crews qualified for a 40-crown discount on entry fees.\nThe discount appeared automatically at registration."
+      },
+      {
+        "name": "Nivecross Regatta | Crew travel expenses",
+        "text": "First-time and returning crews alike qualified for the 40-crown fuel allowance.\nCrews collected their payments at the boathouse.\nThe allowance was paid once per boat."
+      }
+    ],
+    "target": {"source": 1, "line": 1},
+    "reason": "First-time crews also qualified for the fuel allowance. The returning-crew restriction applied to a separate entry discount of the same amount."
+  },
+  {
+    "id": "R20",
+    "lang": "en",
+    "draft": "The Pellwick Guild lent the glass compass to the Orrow Fen Museum.",
+    "sources": [
+      {
+        "name": "Orrow Fen Museum | Incoming objects",
+        "text": "The navigation gallery received three objects in May.\nThe brass compass was a gift from the Pellwick Guild.\nThe tide clock came from a private collection.\nThe museum received the glass compass on loan from the Pellwick Guild."
+      },
+      {
+        "name": "Orrow Fen Museum | Outgoing objects",
+        "text": "The museum lent a glass sextant to the Pellwick Guild.\nThe guild will display it beside a wooden compass."
+      }
+    ],
+    "target": {"source": 0, "line": 4},
+    "reason": "The incoming register identifies the glass compass as a loan from the guild. The gift was a brass compass, and the loan in the opposite direction involved a sextant."
+  }
+]

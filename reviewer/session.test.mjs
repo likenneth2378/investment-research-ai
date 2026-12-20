@@ -183,3 +183,102 @@ test('a kept long sentence fits, an invalid replacement keeps the last good copy
   assert.throws(() => api.save({...full, done:{0:{type:'keep',text:text+'字'}}}));
   assert.deepEqual(api.load(), full);
 });
+
+function pinned() {
+  const data = draft();
+  const prefix = '首行。\r\n\r  同行。 ';
+  const text = '😀手选原句。';
+  data.sources[1] = {name:'book.pdf', text:prefix + text + '\n后文。', pages:[1,1,4,5]};
+  data.pins = {2:{source:1, line:3, start:prefix.length, end:prefix.length + text.length}};
+  data.done[2].text = text;
+  return data;
+}
+
+test('manual citations survive reload with PDF breaks, multiple sentences and optional decisions', () => {
+  const {api} = session();
+  const data = pinned();
+  api.save(data);
+  assert.deepEqual(api.load(), data);
+  data.all = true;
+  data.pins[0] = {source:0, line:1, start:0, end:4};
+  delete data.done[2];
+  api.save(data);
+  assert.deepEqual(api.load(), data);
+  api.save(draft());
+  assert.deepEqual(api.load(), draft());
+});
+
+test('invalid citations and mismatched extracts fail before replacing or restoring a snapshot', () => {
+  const {api, map} = session();
+  api.save(pinned());
+  const [[key, payload]] = map;
+  for (const change of [
+    d => d.pins = null,
+    d => d.pins = [],
+    d => d.pins = {['__proto__']:d.pins[2]},
+    d => d.pins['01'] = d.pins[2],
+    d => d.pins[d.draft.length] = d.pins[2],
+    d => d.done[2] = {type:'extract', text:'😀手选原文。'},
+    d => { d.done[2] = pinned().done[2]; d.sources[1].text = d.sources[1].text.replace('手选', '更改'); },
+    d => d.pins[2].text = 'extra',
+    d => delete d.pins[2].line,
+    d => d.pins[2].source = 2,
+    d => d.pins[2].source = -1,
+    d => d.pins[2].source = '1',
+    d => d.pins[2].line = 0,
+    d => d.pins[2].line = 2,
+    d => d.pins[2].line = 4,
+    d => d.pins[2].line = 5,
+    d => d.pins[2].start = -1,
+    d => d.pins[2].start -= 1, // leading space
+    d => d.pins[2].start += 1, // low surrogate
+    d => d.pins[2].end = d.pins[2].start,
+    d => d.pins[2].end = d.pins[2].start + 1, // high surrogate
+    d => d.pins[2].end += 0.5,
+    d => d.pins[2].end += 1, // newline
+    d => d.pins[2].end = d.sources[1].text.length, // spans lines
+    d => d.pins[2].end = d.sources[1].text.length + 1,
+  ]) {
+    const data = pinned();
+    // Check anchor boundaries independently of the extract equality guard.
+    delete data.done[2];
+    change(data);
+    assert.throws(() => api.save(data), /Invalid recovery data/, change.toString());
+    assert.equal(map.get(key), payload);
+    map.set(key, JSON.stringify({...JSON.parse(payload), snapshot:data}));
+    assert.throws(api.load, /Invalid recovery data/, change.toString());
+    map.set(key, payload);
+  }
+});
+
+test('citation fields never invoke a getter or accept hidden metadata', () => {
+  const {api} = session();
+  for (const change of [
+    d => Object.setPrototypeOf(d.pins, {hidden:true}),
+    d => Object.defineProperty(d, 'pins', {get() { throw new Error('getter'); }}),
+    d => Object.defineProperty(d.pins[2], 'source', {get() { throw new Error('getter'); }}),
+    d => Object.defineProperty(d.pins[2], 'extra', {value:42}),
+  ]) {
+    const data = pinned();
+    change(data);
+    assert.throws(() => api.save(data), /Invalid recovery data/);
+  }
+});
+
+test('only a literal pinned extract can exceed ordinary editing bounds', () => {
+  const {api} = session();
+  const data = pinned();
+  const text = '字'.repeat(12000) + '。';
+  data.sources[1] = {name:'long.txt', text};
+  data.pins[2] = {source:1, line:1, start:0, end:text.length};
+  data.done[2].text = text;
+  api.save(data);
+  const saved = api.load();
+  assert.deepEqual(saved, data);
+  assert.throws(() => api.save({...data, pins:{}}));
+  data.done[2].type = 'edit';
+  assert.throws(() => api.save(data));
+  data.done[2] = {type:'extract', text:'x'.repeat(text.length)};
+  assert.throws(() => api.save(data));
+  assert.deepEqual(api.load(), saved);
+});

@@ -4,13 +4,13 @@
 
 原文只调查了**城市居民**，摘要却写成了**全国**。数字没变，结论变了。
 
-点一下「全国」，就能看到它漏掉的调查范围。选「核对新稿」，粘贴自己的稿件，打开 PDF 或文本材料，即可逐句对照。无需安装或 API Key。
+点「全国」看漏掉的调查范围。引文不合适？[查找原文](docs/trace-find.jpg)，自己选一句重新核对。用「核对新稿」粘贴稿件，打开 PDF 或文本材料。无需安装或 API Key。
 
 [![Trace 审稿界面。点击稿件中的“全国”，右侧显示调查仅限城市居民的原文、文件名和行号。](docs/trace-review.jpg)](https://trace-evidence-reader.likenn2378.chatgpt.site)
 
 **[再试一篇 · 创作平台公告](https://trace-evidence-reader.likenn2378.chatgpt.site/?example=creator)**　作者可以自行决定，怎么就变成了“必须开启”？[查看界面](docs/trace-creator.jpg)
 
-**Check a draft against its sources.** Switch to **English**. Select a highlight to see the passage and page or line number. Choose **Every sentence** to review unmarked text too. Revise, keep or export your work.
+**Check a draft against its sources.** Switch to **English**. Select a highlight to see the passage and page or line number. Use **Find passage** to compare another sentence from your sources. Choose **Every sentence** to review unmarked text too. Revise, keep or export your work.
 
 The browser compares text locally, without model calls or web searches. In a [new stress test](docs/evaluation.md), rules flagged 7 of 34 misleading sentences and 7 of 34 faithful ones. Check important claims yourself. Refresh recovery is optional and keeps one plain-text draft and its sources in this tab. For offline text review, [download Trace.html](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/Trace.html) and open it in a browser.
 
@@ -103,6 +103,7 @@ python reviewer/build.py
 node --test reviewer/*.test.mjs
 node reviewer/evaluate.mjs challenge
 node reviewer/evaluate.mjs validation
+node reviewer/trial/retrieval.mjs
 ```
 
 See [evaluation and failure cases](docs/evaluation.md) for the frozen benchmark. For the full workspace, run these checks in the local environment.

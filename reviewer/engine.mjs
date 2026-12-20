@@ -535,3 +535,43 @@ export function review(draft,sources,lang='zh') {
   }
   return out;
 }
+
+// Search is a separate, user-initiated view. Keep the automatic ranking and
+// evaluation outputs unchanged. Store only offsets, never an editable quote.
+review.finder = function(sources) {
+  const index=indexSources(sources);
+  const byOffset=new Map(index.all.map(r=>[r.source+':'+r.start,r]));
+  const hit=({source,line,start,end,text})=>({source,line,start,end,text});
+  function locate(pin){
+    const {source,line,start,end}=pin;
+    const r=byOffset.get(source+':'+start);
+    if(!r||r.source!==source||r.start!==start||r.end!==end||r.line!==line||
+       sources[source].text.slice(start,end)!==r.text)throw Error('Source sentence moved');
+    return r;
+  }
+  return {
+    // Alongside the strongest two lexical matches show the lead and follow-up
+    // to the first, then fill the five positions with other ranked sentences.
+    candidates(text){
+      const ranked=rank(info({text}),index);
+      if(!ranked.length)return [];
+      const next=neighbor(index,ranked[0],1),prior=neighbor(index,ranked[0],-1);
+      return uniq([...ranked.slice(0,2),next,prior,...ranked.slice(2)].filter(Boolean))
+        .slice(0,5).map(hit);
+    },
+    search(query,source=-1){
+      const phrase=norm(query);
+      return index.all.filter(r=>(source===-1||source===r.source)&&r.s.includes(phrase)).map(hit);
+    },
+    // Only the selected sentence is considered here. Never combine it with
+    // the old notice or imply that this checks all documents for conflicts.
+    select(row,pin,lang='zh'){
+      const selected=locate(pin);
+      const original=row.automatic||row;
+      const {text,start,end}=original;
+      const single={...selected,id:0};
+      const result=compare(info({text,start,end}),[single],{all:[single]},lang,[]);
+      return {...result,evidence:[hit(selected)],automatic:original};
+    }
+  };
+};
