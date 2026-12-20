@@ -9,7 +9,7 @@ from .parse import Record, digest
 
 RULES = "ledger-5"
 DATE = re.compile(
-    r"(?<![\d$€¥])(?<!USD )(?<!CNY )(?<!RMB )(?<!EUR )(?<!人民币)(?:19|20)\d{2}(?!\d)"
+    r"(?<![\d$€¥])(?<!USD )(?<!CNY )(?<!RMB )(?<!EUR )(?<!人民币)(?:19|20)\d{2}(?!\d|公司|集团|研究院|大学|股份|有限公司|版|型|号)"
     r"(?:年(?:(?:1[0-2]|0?[1-9])月(?:(?:3[01]|[12]\d|0?[1-9])日)?)?"
     r"|[./-](?:1[0-2]|0?[1-9])(?!\d)(?:[./-](?:3[01]|[12]\d|0?[1-9])(?!\d))?"
     r"|(?!\s*(?:人|元|名|亿|万|个|项|%|吨|例|家|美元|million|billion|thousand|participants|employees|patents|projects)))"
@@ -252,15 +252,23 @@ def analyze(text, focus=None, *, doc="", index=0, start=0, part=0):
     doi = doi_of(text)
     if doi:
         tags.append("citation")
-    nums = amounts(focus)
-    if nums:
-        tags.append("number")
     metric = next(
         (key for key, rx in METRICS.items() if re.search(rx, focus, re.I)), ""
     )
     subject = subject_of(text, metric)
     if not subject and speaker:
         subject = speaker[1] or speaker[2]
+    # Company identifiers such as 企业2024公司 are part of the name.
+    measure_text = focus
+    if (
+        subject
+        and re.search(r"\d", subject)
+        and re.search(r"公司|集团|研究院|大学", subject)
+    ):
+        measure_text = focus.replace(subject, " ", 1)
+    nums = amounts(measure_text)
+    if nums:
+        tags.append("number")
     if not tags or not set(tags) - {"quote", "negative", "limitation", "revision"}:
         tags.append("statement")
     return Claim(
@@ -381,8 +389,6 @@ def compare(a, b, external=False):
     """Only compare a single measure. Unknown scope always requires human review."""
     if clean(a.statement) == clean(b.statement):
         return "repeat"
-    if a.lead or b.lead:
-        return "basis"
     if (
         not a.metric
         or a.metric != b.metric
@@ -390,6 +396,8 @@ def compare(a, b, external=False):
         or clean(a.subject) != clean(b.subject)
     ):
         return ""
+    if a.lead or b.lead:
+        return "basis"
     if (
         a.metric == "date"
         and len(a.dates) == len(b.dates) == 1

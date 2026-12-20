@@ -175,3 +175,16 @@ def test_summary_never_writes_new_claims():
     )
     items = extract(doc)
     assert [c.statement for c in briefing(items)] == [u.text for u in doc.units]
+
+
+def test_numbers_inside_entity_names_are_not_dates_or_quantities():
+    claims = [
+        analyze(f"企业{i}公司2025年营收为{i + 1}万元。")
+        for i in (1, 1900, 2000, 2024, 2025, 2099)
+    ]
+    assert all(c.dates == ["2025"] and len(c.amounts) == 1 for c in claims)
+    assert len({c.subject for c in claims}) == len(claims)
+    assert not findings(claims)
+    assert (
+        compare(claims[3], analyze("企业2024公司2025年营收为3000万元。")) == "conflict"
+    )

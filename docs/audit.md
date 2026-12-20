@@ -50,3 +50,7 @@ The six original files would require six extraction requests with the classic Li
 - Public smoke tests returned the Crossref title and year for the SciFact paper, Wikipedia leads for Paris and a real body passage from PMC1182327. The first Europe PMC XML attempt timed out. The final flow resolves the open record through Europe PMC then reads body paragraphs via NCBI BioC. The example remained insufficient evidence for the broader conclusion.
 - No live Tavily or paid LLM validation. Provider fixtures exercise success, missing text, invalid references, timeouts and rate limits. No real OIDC tenant, Windows desktop or production traffic test. Streamlit interaction tests do not certify browser layout, mobile rendering or accessibility.
 - No statistical claim of extraction precision or recall. A labeled set of long bilingual reports, scanned pages and ambiguous cross-document cases is still needed. Do not equate the number of passing tests with research accuracy.
+
+### Counterexample from the larger synthetic run
+
+A separate input used 5,000 different company identifiers, one line per company, all reporting the same year. The initial rules stripped 1900–2099 from names such as 企业2024公司, resulting in 199 unrelated comparison pairs. The revised parser protects these entity suffixes and excludes digits inside matched organization names from amounts. Re-running the same input yielded 5,000 candidates and zero unrelated pairs. A regression test also checks that two different amounts for the *same* numbered organization remain comparable.
