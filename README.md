@@ -1,15 +1,33 @@
 # Trace · 溯证
 
-**An evidence workspace for long documents.** Trace shows what was said, by whom, where to find it, and what still needs checking. It works in English and Chinese. The repository and original investment workflow keep their existing links.
+**[在线核对一篇稿件 · Try Trace](https://trace-evidence-reader.likenn2378.chatgpt.site)**　[English screenshot](docs/trace-review-en.jpg) · [中文指南](docs/guide-zh.md) · [评测结果](docs/evaluation.md)
 
-> 公司称目前涉及 11 项核心专利。
-> *The company says its work involves 11 core patents.*
+原文只调查了**城市居民**，摘要却写成了**全国**。数字没变，结论变了。
 
-Changing that to *the company owns 11 patents* silently changes both attribution and the legal claim. Trace keeps the original sentence visible, highlights a narrower focus when useful and lets the reader compare a proposed summary with the source. A matching quotation tells you what the author wrote. Independent confirmation requires more evidence.
+点开示例，选中「全国」「每周」或「已经」，对照原文再改稿。也可以直接粘贴自己的文章和参考材料。无需安装，无需 API Key。
 
-[中文使用指南](docs/guide-zh.md) · [Audit and measurements](docs/audit.md) · [Research and design decisions](docs/research.md) · [Deployment and privacy](docs/deployment.md) · [Original failure cases](docs/failure-cases.md)
+[![Trace 审稿界面。点击稿件中的“全国”，右侧显示调查仅限城市居民的原文、文件名和行号。](docs/trace-review.jpg)](https://trace-evidence-reader.likenn2378.chatgpt.site)
 
-## Run locally
+**Check a draft against its sources.** Select a highlighted phrase, read the passage in context, then revise or keep the sentence. Switch to **English** in the top bar. Try a survey, a product test or a company's patent disclosure.
+
+The browser reviewer uses local rules. It can miss changes and flag valid paraphrases. It makes no model calls or web searches. Export before refreshing. For offline use, [download Trace.html](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/Trace.html) and open it in a browser.
+
+## Choose a workspace
+
+| I want to… | Start here |
+| --- | --- |
+| Check a summary, article or script against up to ten sources | [Browser reviewer](https://trace-evidence-reader.likenn2378.chatgpt.site) · paste text or open UTF-8 TXT / Markdown |
+| Read PDF, Word or slides, save notes, compare documents and check public evidence | [Full local workspace](#full-local-workspace) · optional AI and search |
+| Revisit an investment memo or export a diligence PDF | [Original investment workflow](#original-investment-workflow) |
+
+## Full local workspace
+
+Trace keeps the source, the claim, external evidence and your decision separate. For example, *the company says its work involves 11 patents* leaves both the speaker and the nature of the relationship visible. Rewriting it as *the company owns 11 patents* changes both.
+
+[Audit and measurements](docs/audit.md) · [Research and design](docs/research.md) · [Deployment and privacy](docs/deployment.md) · [Original failure cases](docs/failure-cases.md)
+
+<details>
+<summary><strong>Install and run the full workspace</strong></summary>
 
 Use Python 3.11 or 3.12. A virtual environment is recommended.
 
@@ -27,6 +45,10 @@ python run_local.py
 Open [localhost:8501](http://127.0.0.1:8501) if the browser does not open automatically. Windows users with the Python launcher can use **run_app.bat**. No API key is needed to start, read, compare documents or save work.
 
 **Use the local launcher for refresh recovery.** It binds to loopback and stores extracted projects in SQLite under the current OS account. The original command `streamlit run app.py` defaults to a temporary guest session so an anonymous public deployment cannot list visitors' projects. Export before leaving a guest session. See [hosting modes](docs/deployment.md) for OIDC.
+
+</details>
+
+To review a draft against parsed files, open **Review a draft against project sources** in a local project. Select references, download the private HTML and open it locally. This file embeds the selected text and locations in plain text. Keep it private.
 
 ## Try a two-minute investigation
 
@@ -70,6 +92,16 @@ Choose **Classic investment workspace** in the sidebar to keep Snapshot, Researc
 
 ## Development
 
+The public reviewer is a single file. Edit [reviewer/](reviewer/), then run the commands below from the repository root. Python builds the bundle and Node.js runs the developer tests. Neither is needed to open the finished file.
+
+```bash
+python reviewer/build.py
+node --test reviewer/*.test.mjs
+node reviewer/evaluate.mjs heldout
+```
+
+See [evaluation and failure cases](docs/evaluation.md) for the frozen benchmark. For the full workspace, run these checks in the local environment.
+
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
@@ -83,6 +115,7 @@ The tests run offline with synthetic fixtures. The [benchmark protocol](docs/aud
 
 | Path | Responsibility |
 | --- | --- |
+| [reviewer/](reviewer/), [tracework/editor.py](tracework/editor.py) | Browser matching, review UI and local export with selected references |
 | [app.py](app.py), [run_local.py](run_local.py) | Entry point and local-only launcher |
 | [tracework/parse.py](tracework/parse.py), [claims.py](tracework/claims.py) | File structure, original offsets, claim rules and numeric comparison |
 | [tracework/workspace.py](tracework/workspace.py) | SQLite, owner scoping, revisions and import validation |

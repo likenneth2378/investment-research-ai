@@ -10,7 +10,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from . import ai, search
+from . import ai, editor, search
 from .claims import briefing, clean, fidelity
 from .labels import action, formatter, label, t
 from .parse import FORMATS, digest
@@ -360,6 +360,72 @@ class View:
                 if st.button(t("查看证据", "Inspect"), key=key + c.id, type="tertiary"):
                     route("claims", c.id)
                 st.text(self.ref(c) + "  ·  " + label(self.status(c)))
+
+
+def offline_editor(w, mode):
+    with st.expander(t("用项目材料审稿", "Review a draft against project sources")):
+        if mode != "local":
+            st.caption(
+                t(
+                    "仅本机工作空间支持预载材料。请用 python run_local.py 启动。",
+                    "Preloading sources requires a local workspace. Start with python run_local.py.",
+                )
+            )
+            return
+        st.caption(
+            t(
+                "只选参考材料，待审稿件稍后粘贴。最多 10 份，合计 6 万个 UTF-16 代码单元。只使用已解析文字，不含图片。",
+                "Choose sources only. Paste the draft later. Up to 10 files and 60,000 UTF-16 units total. Extracted text only, no images.",
+            )
+        )
+        selected = st.multiselect(
+            t("参考材料", "Reference documents"),
+            list(w.docs),
+            format_func=lambda key: w.docs[key].name + " · " + w.docs[key].sha[:7],
+            max_selections=editor.MAX_FILES,
+            key="editor_sources_" + w.pid,
+        )
+        if not selected:
+            return
+        docs = [w.docs[key] for key in selected]
+        if any(d.notices for d in docs):
+            st.warning(
+                t(
+                    "所选材料有解析提示，请先在材料页核对原件。",
+                    "Check the parsing notices in Documents against the originals.",
+                )
+            )
+        try:
+            data = editor.build_editor(docs, t("zh", "en"))
+        except editor.EditorUnavailable:
+            st.error(
+                t(
+                    "审稿器缺失或版本不兼容。请恢复仓库根目录的 Trace.html。",
+                    "Missing or incompatible editor. Restore Trace.html in the repository root.",
+                )
+            )
+            return
+        except ValueError:
+            st.warning(
+                t(
+                    "所选文字超出上限、为空或无法编码。请减少材料或检查原件，未导出任何内容。",
+                    "Text is too long, empty or invalid. Select fewer sources or check the originals. Nothing was exported.",
+                )
+            )
+            return
+        st.caption(
+            t(
+                "用浏览器在本机打开。下载的 HTML 含所选材料明文，请勿公开分享。",
+                "Open locally in your browser. This HTML contains the selected text in plaintext. Do not share it publicly.",
+            )
+        )
+        st.download_button(
+            t("下载离线审稿器", "Download offline editor"),
+            data,
+            "Trace-private.html",
+            "application/octet-stream",
+            on_click="ignore",
+        )
 
 
 def overview(w):
@@ -1136,6 +1202,8 @@ def render(store, mode):
                 f"{notices} parsing notices. Inspect Documents.",
             )
         )
+    if p.docs and page == ("overview" if p.claims else "files"):
+        offline_editor(w, mode)
     if not p.claims and page not in {"files", "export"}:
         st.info(t("请在材料页添加有文字的文档。", "Add readable files in Documents."))
         return

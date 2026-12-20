@@ -28,3 +28,6 @@ trace-*.json
 .pytest_cache/
 .ruff_cache/
 .venv/
+
+# Private local reviewer exports
+Trace-private*.html
