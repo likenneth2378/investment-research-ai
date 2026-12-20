@@ -1,3 +1,5 @@
+import {checkBindings} from './bindings.mjs';
+import {semanticChanges} from './semantics.mjs';
 /**
  * Browser-local evidence retrieval. Statement offsets are UTF-16 offsets, exactly
  * as for String.slice. All scores are private retrieval weights, never verdicts.
@@ -50,11 +52,11 @@ const metrics=[
   ['study',/研究|调查|survey|research|stud(y|ies)/i],
   ['rate',/比例|百分比|\brate\b|proportion|share/i]
 ];
-const attr=/[各该本]?(?:公司|企业|集团|机构|管理层|高管|董事会|员工代表|团队|项目方|研究人员|作者|厂商|校方|实验室|发言人|负责人|受访者|研究者|专家|品牌方|投资方|官方|教授|学者|研究院)(?:曾|方面|公开|自己)?(?:称|自称|宣称|声称|表明|表示|指出|介绍|认为|预计|透露|披露|宣布)|据.{0,15}?(?:报道|消息|披露|透露|说法|表示|称)|据悉|声称|自称|宣称|坦言|\b(?:according to|reportedly|claim(?:s|ed)?|said|say(?:s)?|believe[sd]?|assert(?:s|ed)?|announce(?:s|d)?|reported that)\b/i;
-const attrAlt=/表示|声称|认为|称|披露|指出|宣布|报道|转述|据|提到|提及|写道|报告显示|报告中|所述|预计|介绍|采访|透露|消息|来自|\b(?:reports?|reported|suggested|notes?|mentions?|states?|believes?|said|says?|claims?|according|announced|disclosed|expects?|estimates?)\b/i;
-const possibility=/或将|有望|预计|预估|计划|目标|预定|拟于|拟在|拟将|预测|可能|尚在规划|希望|打算|准备|力争|或许|意向|将于|\b(?:may|might|could|would|plans?|intends?|proposed|estimates?|predict(?:s|ed)?|will|targets?|expects?|forecasts?|expected|planned|estimated|projected|potential(?:ly)?|possible|possibly|intend(?:s|ed)?|aims?|hopes?|likely)\b/i;
+const attr=/[各该本]?(?:主办方|参展商|运营方|供应商|当事人|校长|市长|总裁|公司|企业|集团|机构|管理层|高管|董事会|员工代表|团队|项目方|研究人员|作者|厂商|校方|实验室|发言人|负责人|受访者|研究者|专家|品牌方|投资方|官方|教授|学者|研究院)(?:曾|方面|公开|自己)?(?:称|自称|宣称|声称|表明|表示|指出|介绍|认为|预计|透露|披露|宣布)|据.{0,15}?(?:报道|消息|披露|透露|说法|表示|称)|据悉|声称|自称|宣称|坦言|\b(?:according to|reportedly|claim(?:s|ed)?|said|say(?:s)?|believe[sd]?|assert(?:s|ed)?|announce(?:s|d)?|reported that)\b/i;
+const attrAlt=/推测|估计|主张|声称|表示|声称|认为|称|披露|指出|宣布|报道|转述|据|提到|提及|写道|报告显示|报告中|所述|预计|介绍|采访|透露|消息|来自|\b(?:reports?|reported|suggested|notes?|mentions?|states?|believes?|said|says?|claims?|according|announced|disclosed|expects?|estimates?)\b/i;
+const possibility=/或将|有望|预计|预估|计划|目标|预定|拟于|拟在|拟将|预测|可能|有意向|或可|或有|据估计|尚在规划|希望|打算|准备|力争|或许|意向|将于|\b(?:may(?!\s+\d|\s+(?:to|through|and)\s+)|due to (?:open|reopen|begin|start)|scheduled to|set to|suggests?|might|could|would|plans?|intends?|proposed|estimates?|predict(?:s|ed)?|will|targets?|expects?|forecasts?|expected|planned|estimated|projected|potential(?:ly)?|possible|possibly|intend(?:s|ed)?|aims?|hopes?|likely)\b/i;
 const achieved=/已(?:经|正式|确定|达成|实现|完成|达到|达|推出|发布|取得|成为)|实现了|实际(?:值|收入|完成)|确认完成|正式发布|\b(?:already|guaranteed|opened|earned|achieved|realized|completed|launched|fulfilled|reached|has become)\b/i;
-const neg=/尚未|没有|并未|未曾|未增长|未下降|未提升|未提高|未能|未获|未达|并非|不会|否认|不能|无法|未实现|未完成|不存在|不支持|未发现|未证实|未批准|不意味着|不代表|未正式|不包含|未经批准|\b(?:not|never|no|without|denie[sd]|failed to|cannot|hasn't|isn't|wasn't|didn't)\b/i;
+const neg=/尚未|没有|并未|未曾|未增长|未下降|未提升|未提高|未能|未获|未达|并非|不会|否认|不能|无法|未实现|未完成|不存在|不支持|未发现|未证实|未批准|不意味着|不代表|未正式|不接受|不在.{0,6}范围|未找到|未取得|未通过|不包含|不包括|禁止|不允许|未见|不得|不含|不具备|未公布|未披露|未授权|未经批准|\b(?:not|never|no|unavailable|ineligible|fell short|failed|without|denie[sd]|failed to|cannot|hasn't|isn't|wasn't|didn't)\b/i;
 const restricted=/仅限(?:于)?[^，。；,.;\n]{1,20}|只覆盖[^，。；,.;]{1,18}|城市居民|城镇居民|农村居民|在校学生|受访(?:者|居民|学生|人群)|样本中|样本内|调查对象|受试者|参与调查|特定(?:实验|测试)|测试环境|实验条件|实验室条件|测试条件|未经审计|内部测试|小范围|部分受访|\b(?:urban residents|rural residents|respondents?|survey participants|restricted to|limited to|sampled|interviewees?|test environment|laboratory conditions|unaudited|only among)\b/i;
 const broad=/全国|全体|全民|所有|全部|全球|全平台|每个人|一切|普遍|人人|人均|整个|任何|\b(?:nationally|nationwide|all|every(?:one|body)?(?!\s+(?:day|week|month|year|hour|minute)\b)|worldwide|entire|general population|whole country)\b/i;
 const age=/(?:\d{1,3}\s*(?:至|到|[-–—~～]|to)\s*\d{1,3}\s*[- ]?(?:周?岁|years?(?:[- ]olds?)?)|\d{1,3}\s*岁(?:及以上|以上|以下|以内|以下人群)?|(?:aged?|ages?|under|over)\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?)/i;
@@ -69,15 +71,15 @@ const entity=/^(?:[\u4e00-\u9fff]{2,10}?(?:公司|集团|大学|研究院|研究
 const yearly=/(?<!\d)(?:19|20)\d{2}(?!\d|人|名|家|件|条|人次|本|份|元|吨)(?:年(?:\d{1,2}月(?:\d{1,2}日)?)?|\s*Q[1-4])?/i;
 const ownership=/拥有|持有|享有|取得.{0,8}著作权|独家.{1,4}权|独有|自有|获授权|已授权|已获批|独立开发|自主研发|取得.{0,6}专利|\b(?:owns?|owned|ownership|holds?|granted|approved|independently developed)\b/i;
 const association=/涉及|展示许可|非独家|许可使用|合作开发|共同研发|申请中|联合研发|正在申请|处于申请|尚未授权|关联|专利申请|参与开发|\b(?:involves?|licensed|licensing|included|jointly|pending|applied for|related to|co-developed|associated with)\b/i;
-const independent=/独立(?:的)?(?:证据|来源|报道|研究|调查|验证|证实|数据)|相互印证|独立核实|独立抽样|交叉验证|一致证实|分别证实|共同证实|\b(?:independent(?:ly)?|separately collected|corroborat(?:e|ed|es|ion))\b/i;
+const independent=/独立(?:的)?(?:证据|来源|报道|研究|调查|验证|证实|数据)|相互印证|独立核实|独立测量|独立采集|独立收集|独立抽样|交叉验证|一致证实|分别证实|共同证实|\b(?:independent(?:ly)?|separately collected|corroborat(?:e|ed|es|ion))\b/i;
 const cause=/必然使|证明|证实|能够延长|导致|引发|造成|促使|带来|使得|归因于|源于|因而|原因是|是.{1,12}的原因|提高了|降低了|\b(?:demonstrated|proved|made|causes?|caused|causation|led to|drives?|results? in|improve[sd]?|increase[sd]?|lower[sd]?|decrease[sd]?|responsible for|because)\b/i;
 const correlation=/越多|越少|观察到|相关|关联|关系|相关性|伴随|同时上升|\b(?:correlat\w*|association|associated|linked|links?)\b/i;
 const preference=/最喜欢|更?喜欢|偏好|最爱|首选|最常用|优先选择|更青睐|最受欢迎|\b(?:like[sd]?|prefer\w*|favo[u]?rites?|first choice|most popular|most often)\b/i;
 const frequency=[
-  /每个工作日|每个周末|每天|每日|天天|一天[一两三四五六七八九十\d]次|\b(?:daily|every day|each day|per day)\b/i,
-  /每周|周[一二三四五六日天]|每星期|每个星期|每礼拜|一周[一两三四五六七八九十\d]次|\b(?:weekly|every week|each week|per week)\b/i,
-  /每月|每个月|\b(?:monthly|every month|each month|per month)\b/i,
-  /每年|每年度|年费|\b(?:annually|every year|each year|per year)\b/i,
+  /每个工作日|每个周末|每天|每日|天天|一天[一两三四五六七八九十\d]次|\b(?:daily|nightly|every night|each night|every day|each day|per day|once a day)\b/i,
+  /每周(?![一二三四五六日天])|每星期|每个星期|每礼拜|一周[一两三四五六七八九十\d]次|\b(?:weekly|every week|each week|per week|once a week)\b/i,
+  /每月|每个月|\b(?:monthly|every month|each month|per month|once a month)\b/i,
+  /每年|每年度|年费|\b(?:annually|every year|each year|per year|once a year)\b/i,
   /经常|定期|常常|频繁|习惯性|\b(?:often|regularly|frequently|habitually)\b/i
 ];
 const partial=/其中|当中|包括|包含|其余|仅有|共有.{0,8}之中|\b(?:including|of which|of whom|among them|out of)\b/i;
@@ -85,9 +87,11 @@ const currencies=[['usd',/美元|美金|US\$|USD|\$/i],['eur',/欧元|EUR|€/i]
 const units=[['ms',/毫秒|milliseconds?\b|\bms\b/i],['sec',/秒|seconds?\b/i],['minute',/分钟|minutes?\b/i],['hours',/小时|hours?\b/i],['pp',/个百分点|percentage points?\b|\bpp\b/i],['%',/%|percent\b/i],
   ['people',/人|名|位|participants?|respondents?|people|persons?|users?|employees?|customers?/i],
   ['cases',/例|cases?\b/i],['items',/项|patents?|projects?/i],['instances',/个|家|台|本|份/i],
+  ['litres',/升|lit(?:er|re)s?\b/i],['gal',/加仑|gallons?\b/i],['tonnes',/吨|tonnes?\b/i],
+  ['cm',/厘米|centimet(?:er|re)s?\b|\bcm\b/i],['km',/千米|公里|kilomet(?:er|re)s?\b|\bkm\b/i],['miles',/英里|miles?\b/i],['m',/米|met(?:er|re)s?\b/i],
   ['kg',/公斤|千克|\bkg\b/i],['years',/岁|\byears? old\b/i]];
 const unitName=s=>[...currencies,...units].find(([,r])=>r.test(s))?.[0]||'';
-const amountPattern=/(?:USD|RMB|CNY|EUR|GBP|US\$|[$¥€£]|人民币|美元|欧元|英镑)?[ \t]{0,5}[+-]?\d+(?:,\d{3})*(?:\.\d+)?[ \t]{0,5}(?:万亿|亿|万|千|billion\b|million\b|thousand\b|trillion\b)?[ \t]{0,5}(?:milliseconds?\b|seconds?\b|minutes?\b|hours?\b|毫秒|秒|分钟|小时|个百分点|percentage points?\b|pp\b|percent\b|%|美元|人民币|欧元|英镑|人|名|项|位|例|个|家|台|本|份|公斤|千克|岁|元|年|月|日|kg\b|years? old\b|participants?\b|respondents?\b|people\b|persons?\b|users?\b|projects?\b|employees?\b|customers?\b|cases?\b|patents?\b|USD|EUR|GBP|CNY|RMB)?/gi;
+const amountPattern=/(?:USD|RMB|CNY|EUR|GBP|US\$|[$¥€£]|人民币|美元|欧元|英镑)?[ \t]{0,5}[+-]?\d+(?:,\d{3})*(?:\.\d+)?[ \t]{0,5}(?:万亿|亿|万|千(?!米|克)|billion\b|million\b|thousand\b|trillion\b)?[ \t]{0,5}(?:milliseconds?\b|seconds?\b|minutes?\b|hours?\b|毫秒|秒|分钟|小时|个百分点|percentage points?\b|pp\b|percent\b|%|美元|人民币|欧元|英镑|人|名|项|位|例|个|家|台|本|份|公斤|千克|岁|元|年|月|日|kg\b|升|吨|加仑|公里|千米|英里|厘米|米|kilomet(?:er|re)s?\b|centimet(?:er|re)s?\b|cm\b|lit(?:er|re)s?\b|gallons?\b|tonnes?\b|km\b|met(?:er|re)s?\b|miles?\b|years? old\b|participants?\b|respondents?\b|people\b|persons?\b|users?\b|projects?\b|employees?\b|customers?\b|cases?\b|patents?\b|USD|EUR|GBP|CNY|RMB)?/gi;
 const scales={'万亿':12,'亿':8,'万':4,'千':3,trillion:12,billion:9,million:6,thousand:3};
 function decimal(n,k) {
   const raw=n.replace(/[+,-]/g,'').split('.');
@@ -106,7 +110,7 @@ function amounts(raw) {
     if(/[年月日岁]$/.test(q)||/^(?:19|20)\d{2}$/.test(q))continue;
     const pos=m.index+m[0].indexOf(q);
     if(/^[+-]?\d{1,3}$/.test(q)&&(/^\s*(?:至|到|[-–—~]|to)\s*\d{1,3}\s*(?:岁|years? old)/i.test(s.slice(pos+q.length,pos+q.length+24))||/(?:ages?|aged|under|over|[-–—~])\s*$/i.test(s.slice(Math.max(0,pos-12),pos))))continue;
-    const scale=rx(q,/万亿|亿|万|千|billion|million|trillion|thousand/i).toLowerCase();
+    const scale=rx(q,/万亿|亿|万|千(?!米|克)|billion|million|trillion|thousand/i).toLowerCase();
     out.push({raw:raw.slice(pos,pos+q.length),pos,value:decimal(n,scales[scale]||0),unit:unitName(q),partial:partial.test(s.slice(Math.max(0,pos-19),pos).split(/[，,;；]/).at(-1))});
   }
   return out;
@@ -166,10 +170,17 @@ function rank(query,index) {
   }
   const candidates=[];
   for(const {r,hit,numeric,tag,score} of pool.values()){
-    if(!hit&&!tag)continue;
+    if(!hit&&!tag&&r.s!==query.s)continue;
+    // Two or three adjacent bigrams on a shared proper noun alone are weak.
+    if (!numeric&&!tag&&hit<=3&&query.s!==r.s&&isZh(query.s)&&isZh(r.s)
+      &&query.terms.size>=10&&r.terms.size>=9&&hit/Math.min(query.terms.size,r.terms.size)<.31)continue;
     if(hit<2&&!numeric&&!tag&&r.s!==query.s)continue;
-    if(!hit&&tag===1&&!numeric)continue;
-    if(hit<=1&&numeric===0&&tag===1&&query.kinds.length===1&&query.kinds[0]==='study')continue;
+    if(!hit&&tag===1&&!numeric&&query.s!==r.s)continue;
+    if(!tag&&!numeric&&hit<=4&&query.terms.size>=11&&r.terms.size>=10&&isZh(query.s)){
+      const common=[...query.terms].filter(k=>r.terms.has(k));
+      if(common.length && common.every((term,i)=>i===0||term[0]===common[i-1].at(-1)))continue;
+    }
+    if(r.s!==query.s&&hit<=1&&numeric===0&&tag===1&&query.kinds.length===1&&query.kinds[0]==='study')continue;
     let v=score/Math.sqrt(5+r.terms.size);
     if(r.age&&!sharedAge(query.age,r.age))v*=.58;
     if(query.age&&sharedAge(r.age,query.age))v*=1.7;
@@ -202,13 +213,13 @@ function basis(r){
   return r.s.replace(/[+-]?\d+(?:,\d{3})*(?:\.\d+)?/g,'#').replace(/[\s，。.,!]+/g,'');
 }
 function findConflict(q,main,ranks) {
-  if(main.nums.length!==1||!q.nums.length||!main.kinds.length)return;
+  if(main.nums.length!==1||!q.nums.length)return;
   const [a]=main.nums;
-  if(!a.unit)return;
+
   return ranks.find(r=>r!==main&&r.source!==main.source&&
     r.nums.length===1&&r.nums[0].unit===a.unit&&r.nums[0].value!==a.value&&
     r.year===main.year&&r.age===main.age&&rx(r.s,timing)===rx(main.s,timing)&&
-    (basis(r)===basis(main)||(main.kinds.some(k=>['attendance','sample','questionnaire'].includes(k)&&r.kinds.includes(k))&&[...r.terms].filter(token=>!number(token)&&!concept(token)&&main.terms.has(token)).length>=2)));
+    (basis(r)===basis(main)||(a.unit&&main.kinds.some(k=>['attendance','sample','questionnaire'].includes(k)&&r.kinds.includes(k))&&[...r.terms].filter(token=>!number(token)&&!concept(token)&&main.terms.has(token)).length>=2)));
 }
 function chooseNumber(row,y) {
   const nums=row.nums;
@@ -257,6 +268,19 @@ function issueFactory(record) {
     record.issues.push(issue);
   };
 }
+function preservesLimit(d,s,qualifier){
+  const size=s.match(/(?:fewer|more|less) than [\w-]+ [\w-]+/i)?.[0];
+  if(size&&norm(d).includes(norm(size)))return true;
+  const limit=(qualifier||s).match(/(?:仅限于?|只覆盖|限定于)([^，。,.;；\n]{2,24})/);
+  if(limit&&d.includes(limit[1]))return true;
+  const condition=s.match(/(?:在|^)([^，。]{2,10})(?:环境|条件)下/);
+  if(condition&&d.includes(condition[1]+'时'))return true;
+  if(/limited to|restricted to/i.test(s)&&/\bonly\b/i.test(d)){
+    const group=s.split(/(?:limited|restricted) to /i)[1]?.split(/[.,;]/)[0];
+    if(group&&norm(d).includes(norm(group)))return true;
+  }
+  return false;
+}
 function compare(q,ranks,index,lang,prev) {
   const t=(z,e)=>lang.startsWith('en')?e:z;
   const {text,start,end}=q;
@@ -302,6 +326,7 @@ function compare(q,ranks,index,lang,prev) {
   const s=main.text, qualifier=limiting?.text||'';
   const exact=plain(s)===plain(d);
   if(exact)return rec;
+
   const scoped=rx(qualifier,restricted)||rx(s,constraints)||rx(s,restricted);
   const group=main.age||main.group;
   const subset=child&&q.nums.find(y=>child.nums.some(x=>sameMeasure(x,y))&&!main.nums.some(x=>sameMeasure(x,y)));
@@ -312,14 +337,14 @@ function compare(q,ranks,index,lang,prev) {
     cite(child);
     const who=child.age||child.group;
     add('scope',who?t(subset.raw+' 对应“'+who+'”这一组，请核对适用人群。',subset.raw+' applies to the “'+who+'” group. Check who is covered.'):t('这个数值出现在分组说明中，请核对能否代表整体。','This number occurs in a subgroup description. Check the population.'),subset.raw);
-  } else if(!neg.test(d)&&((wide&&scoped&&!s.includes(wide))||
+  } else if(!neg.test(d)&&!preservesLimit(d,s,qualifier)&&((wide&&scoped&&!s.includes(wide))||
       (main.age&&!sharedAge(main.age,draftAge)&&!q.s.includes(main.age)&&!(main.nums.filter(n=>n.unit==='%').length>1&&q.nums.some(n=>sameMeasure(main.nums.find(a=>a.unit==='%'),n))))||
       (!draftAge&&q.group&&main.group&&q.group!==main.group&&q.nums.length)||
       (/仅限|只覆盖|restricted to|limited to/i.test(s+' '+qualifier)&&q.nums.length&&!restricted.test(d)&&!/(?:此次|这次|本次)调查中|in (?:this|the) survey/i.test(d)))){
     const basis=rx(qualifier,/(?:restricted|limited) to [^.,;\n]{1,45}/i)||rx(qualifier,restricted)||rx(s,constraints)||group||scoped;
     add('scope',t('原文写的是“'+basis+'”，请核对适用范围。','The source specifies “'+basis+'”. Check the population or conditions.'),wide||rx(d,age)||rx(d,audience)||q.nums[0]?.raw);
   }
-  if(constraints.test(s)&&!constraints.test(d)&&!restricted.test(d)&&!/(城市|农村|受访)/.test(d))
+  if(!preservesLimit(d,s,qualifier)&&constraints.test(s)&&!constraints.test(d)&&!restricted.test(d)&&!/(城市|农村|受访)/.test(d))
     add('scope',t('请保留原文的适用条件“'+rx(s,constraints)+'”。','Check the limiting condition “'+rx(s,constraints)+'”.'));
   const name=rx(d,entity),owner=rx(s,entity);
   if(name&&owner&&name!==owner&&!/^(?:该|本|据|截至|目前|上述|下属|旗下|全资)/.test(name)&&!s.includes(name)&&!d.includes(owner))
@@ -334,6 +359,25 @@ function compare(q,ranks,index,lang,prev) {
   if(oppositeNoise)add('scope',t('测试环境发生变化，指标可能不再适用。','Check the change in acoustic conditions.'),rx(d,/安静|静音|嘈杂|噪声|quiet|silent|noisy/i));
   if(!neg.test(s)&&/未增长|未下降|未提升|尚未完成|未提高|never|did not/i.test(d)&&!possibility.test(s))
     add('negation',t('稿件新增否定表述，请对照原句确认。','The draft introduces a negation. Check the passage.'),rx(d,neg));
+  if(prior&&/^\s*(?:in those|of those|these|those|其中|在此|这些)/i.test(s)&&
+      /单一|仅在|\b(?:single|one|only|limited to)\b/i.test(prior.text)&&/全国|全球|\b(?:across the country|nationwide|worldwide)\b/i.test(d)){
+    cite(prior);add('scope',t('上一句限定了调查范围，请核对样本。','Check the sampling restriction in the preceding sentence.'),rx(d,/全国|全球|across the country|nationwide|worldwide/i));
+  }
+  if(next&&q.nums.length===1&&main.nums.length===1&&sameMeasure(q.nums[0],main.nums[0])&&
+      !next.nums.some(x=>sameMeasure(q.nums[0],x))){
+    const setting=d.match(/(?:\b(?:in|at|under|on) (?:the )?(?:[a-z-]+ ){1,2}(?:mode|brightness|temperature|setting|speed|load|soil|power|pressure|resolution)\b|(?:在|处于)[^，。]{2,12}(?:模式|亮度|温度|压力|分辨率|速度))/i)?.[0];
+    if(setting&&next.s.includes(norm(setting))&&!main.s.includes(norm(setting))){
+      cite(next);add('scope',t('稿件里的条件出现在下一句，请核对它对应的数值。','The draft uses a condition from the next sentence. Check its measurement.'),setting);
+    }
+  }
+  if(!neg.test(d)&&next&&neg.test(next.text)&&/(?:does not include|不包括|不支持|未公布|未披露|未发布|未测量|not measured)/i.test(next.text)){
+    const blocked=next.text.split(/(?:does not include|不包括|不支持|未公布|未披露|未发布|未测量|not measured)/i);
+    const matches=(v)=>[...tokens(norm(v))].filter(k=>q.terms.has(k)&&!main.terms.has(k)).length;
+    const added=/(?:包括|支持|公布|发布|披露|测量|\b(?:includes?|reported|measured)\b)/i;
+    if(added.test(d)&&(matches(blocked[1])>=2||matches(blocked[0])>=2)){
+      cite(next);add('negation',t('下一句含有否定或例外，请核对具体对象。','The following sentence contains a denial or exception. Check which object it concerns.'),rx(d,added));
+    }
+  }
   const peers=Array.from(new Set([main,...ranks.slice(1,4),prior,next].filter(Boolean)));
   function cue(kind,re,opposite,z,en){
     if(opposite.test(d))return;
@@ -360,8 +404,19 @@ function compare(q,ranks,index,lang,prev) {
     const limited=peers.find(r=>/仅限|限制|restricted to|limited to|limits? .{0,50} to|volunteers|interviewed/i.test(r.s));
     if(limited&&!broad.test(limited.s)){cite(limited);add('scope',t('请核对材料对适用对象的限定。','Check the restrictions on who is covered.'),wide)}
   }
+  // A following sentence may report completions separately from intake.
+  const inputAction=/(?:接收|收到|送来|受理|收集|\b(?:took in|received|accepted|collected|submitted)\b)/i;
+  const resultAction=/(?:修复|修好|完成|通过|获批|售出|\b(?:repaired|fixed|completed|approved|sold|restored)\b)/i;
+  const continuation=next&&next.nums.length===1&&main.nums.length===1&&q.nums.length===1&&
+    inputAction.test(s)&&!resultAction.test(s)&&resultAction.test(next.text)&&resultAction.test(d)
+    &&/其中|这些|上述|该批|\b(?:of them|of those|of these)\b/i.test(next.text);
+  if(continuation)cite(next);
   if(!conflict){
     for(const y of q.nums){
+      if(continuation){
+        if(!sameMeasure(next.nums[0],y))add('number',t('请区分收到的总量和下一句写明的完成量。','Compare the intake with the completed count in the next sentence.'),y.raw);
+        continue;
+      }
       if(wrongSubset&&subset===y)continue;
       const calc=derived(q,peers,y);
       if(calc){
@@ -399,15 +454,20 @@ function compare(q,ranks,index,lang,prev) {
   if(achieved.test(d)&&/announced|公告|宣布/i.test(s)&&new Set(s.match(new RegExp(month,'ig'))).size>1&&rx(d,month)===rx(s,month))
     add('time',t('请区分公告日与计划实现日期。','Check the announcement date against the planned event date.'),rx(d,month));
   const m1=rx(s,month),m2=rx(d,month);
-  if(m1&&m2&&m1.toLowerCase()!==m2.toLowerCase()&&!norm(d).includes(m1.toLowerCase()))
+  if(m1&&m2&&!norm(s).includes(m2.toLowerCase())&&!norm(d).includes(m1.toLowerCase()))
     add('time',t('请核对原文提及的月份 '+m1+'。','The source mentions '+m1+'. Check the month.'),m2);
+  if(m2&&/\b(?:re)?open(?:s|ing|ed)?\b/i.test(d)){
+    const target=s.match(new RegExp('\\b(?:re)?open(?:s|ing|ed)? (?:on |in )?('+month.source+')','i'))?.[1];
+    if(target&&norm(target)!==norm(m2)&&!norm(d).includes(norm(target)))
+      add('time',t('请核对原文中的开放时间“'+target+'”。','Check the opening month “'+target+'”.'),m2);
+  }
   const sourceYears=uniq(Array.from(s.matchAll(new RegExp(yearly,'ig')),m=>m[0]));
   if(q.year&&sourceYears.length&&!sourceYears.some(x=>x.startsWith(q.year)||q.year.startsWith(x)))
     add('time',t('原文时间为 '+sourceYears.slice(0,3).join('、')+'，请核对数据所属时期。','The source refers to '+sourceYears.slice(0,3).join(', ')+'. Check the date or reporting period.'),rx(d,yearly));
   for(const re of frequency){
     const annual=/每年|每年度|annually|per year/i.test(d)&&/每月|weekly|monthly/i.test(s)&&q.nums.some(n=>n.unit==='hours');
     if(re.test(d)&&(annual||(!re.test(s)&&!peers.some(r=>re.test(r.s)&&r.nums.length&&q.nums.some(y=>sameMeasure(r.nums[0],y)))))){
-      add('frequency',t('材料没有说明“'+rx(d,re)+'”这一频率，请核对观察期和发生频率。','The source does not establish the frequency “'+rx(d,re)+'”. Check the reporting window.'),rx(d,re));
+      add('frequency',t('匹配片段未说明“'+rx(d,re)+'”这一频率，请核对观察期和发生频率。','The passage does not establish the frequency “'+rx(d,re)+'”. Check the reporting window.'),rx(d,re));
       break;
     }
   }
@@ -423,7 +483,15 @@ function compare(q,ranks,index,lang,prev) {
   if(possibility.test(s)&&(!possibility.test(d)||(achieved.test(d)&&!achieved.test(s)&&!neg.test(d)))){
     add('forecast',t('原文保留了“'+rx(s,possibility)+'”，请核对是否把预期写成了事实。','The source includes “'+rx(s,possibility)+'”. Check whether a possibility or plan became a fact.'),rx(d,achieved));
   }
-  if(neg.test(s)&&!neg.test(d)&&!(correlation.test(d)&&/因果|causal/i.test(s))&&!(/不代表|cannot generalize|not representative/i.test(s)&&restricted.test(d))&&
+  // A negative clause about a different object need not negate this claim.
+  const pieces=s.split(/[，；;]|\b(?:but|whereas|however)\b/i);
+  const shared=part=>[...tokens(norm(part))].filter(k=>q.terms.has(k)&&!number(k)).length;
+  const separate=pieces.length>1&&pieces.some(m=>neg.test(m)&&shared(m)<2)
+    &&pieces.some(m=>!neg.test(m)&&shared(m)>=3)&&!pieces.some(m=>neg.test(m)&&shared(m)>=2);
+  const explicitPermission=pieces.some(m=>!neg.test(m)&&shared(m)>=3&&/仍可|允许|可从|可以|仍能/.test(m))&&/可以|允许|能从|能够/.test(d);
+  const caveatOnly=/[，,；;](?:问卷|研究|报告|调查|本次调查)?(?:没有|并未|未曾|未)(?:询问|调查|采集|收集|统计|涉及|分析)/.test(s)&&!preference.test(d);
+  const equivalentNeg=(/\bnot (?:lifted|ended|removed)\b.{0,50}\b(?:closure|ban)\b/i.test(s)&&/\b(?:remains? closed|still closed|still banned)\b/i.test(d))||/\bno\b.{1,70}\bout of (?:service|order)\b/i.test(s)&&/\b(?:all|every)\b.{1,70}\b(?:in service|operational|in operation)\b/i.test(d);
+  if(neg.test(s)&&!separate&&!explicitPermission&&!caveatOnly&&!equivalentNeg&&!neg.test(d)&&!(correlation.test(d)&&/因果|causal/i.test(s))&&!(/不代表|cannot generalize|not representative/i.test(s)&&restricted.test(d))&&
     !rec.issues.some(v=>['causal','scope','forecast'].includes(v.kind))){
     add('negation',t('原文出现“'+rx(s,neg)+'”，请确认否定含义仍在。','Check whether the original negation “'+rx(s,neg)+'” still applies.'),rx(d,achieved));
   }
@@ -431,6 +499,14 @@ function compare(q,ranks,index,lang,prev) {
     if(rec.evidence.length>=2)break;
     if(r.source!==main.source&&q.nums.some(y=>r.nums.some(x=>sameMeasure(x,y)))&&
        (main.kinds.some(k=>r.kinds.includes(k))||[...r.terms].filter(w=>!number(w)&&q.terms.has(w)).length>=2))cite(r);
+  }
+  for(const change of semanticChanges(d,s,lang)){
+    if(change.kind==='attribution'&&name&&owner&&name!==owner)continue;
+    add(change.kind,change.reason,change.term);
+  }
+  if(!rec.issues.some(i=>['number','time','scope','unit','conflict'].includes(i.kind))){
+    const binding=checkBindings(d,s,lang);
+    if(binding)add(binding.kind,binding.reason,binding.term);
   }
   if(rec.issues.length&&!conflict&&!lead&&!limiting&&rec.evidence.length===1&&s.length<=250&&!rec.issues.some(v=>v.kind==='independence')&&isZh(s)===isZh(d)){
     rec.suggestion=s;

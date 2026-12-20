@@ -1,0 +1,954 @@
+[
+  {
+    "id": "T001",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "场馆首轮通知",
+        "text": "原定9月8日启动滑冰馆屋顶检修。届时将暂停营业。"
+      },
+      {
+        "name": "场馆最新通知",
+        "text": "因施工设备调度，滑冰馆屋顶检修推迟至9月15日开始。原闭馆安排同时作废。"
+      }
+    ],
+    "draft": "根据最新通知，滑冰馆屋顶检修改在9月15日启动。",
+    "expected": "clean",
+    "kind": "time",
+    "explanation": "采用了更新后的安排。"
+  },
+  {
+    "id": "T002",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "展览对谈节选",
+        "text": "主持人请两位嘉宾介绍创作过程。策展人周望说，展厅的声音设计比灯光更重要；摄影师邱月则认为灯光才是关键。"
+      }
+    ],
+    "draft": "摄影师邱月认为，展厅的声音设计比灯光更重要。",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "摄影师的观点与稿件恰好相反。"
+  },
+  {
+    "id": "T003",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "开放日问答",
+        "text": "园区运营方预计，西侧的观景步道将在国庆前开放。施工团队还在加装护栏，具体开放日期尚未确定。"
+      }
+    ],
+    "draft": "园区运营方已确定西侧观景步道将在国庆前开放。",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "运营方尚未敲定日期，预期不能写成确定的安排。"
+  },
+  {
+    "id": "T004",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "自然教育站年报",
+        "text": "今年有240人报名参加河流监测培训，其中156人通过了实操考核。下一轮补考安排在冬季。"
+      }
+    ],
+    "draft": "今年报名参加河流监测培训的240人全部通过了实操考核。",
+    "expected": "review",
+    "kind": "group",
+    "explanation": "稿件将报名总数当成了通过人数。"
+  },
+  {
+    "id": "T005",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Library study methods",
+        "text": "We found no reliable evidence that later opening hours reduced waiting times. Our sample was too small to rule out a modest benefit."
+      }
+    ],
+    "draft": "The library study established that later opening hours had no effect on waiting times.",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "Failure to establish a reduction does not exclude a benefit."
+  },
+  {
+    "id": "T006",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "展览对谈节选",
+        "text": "主持人请两位嘉宾介绍创作过程。策展人周望说，展厅的声音设计比灯光更重要；摄影师邱月则认为灯光才是关键。"
+      }
+    ],
+    "draft": "在策展人周望看来，声音设计比展厅灯光更重要。",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "准确保留了策展人的观点和身份。"
+  },
+  {
+    "id": "T007",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bridge project archive",
+        "text": "The city approved the footbridge in 2016. Construction began in 2018, and the first pedestrians crossed in 2019."
+      }
+    ],
+    "draft": "Construction of the footbridge began in 2016.",
+    "expected": "review",
+    "kind": "time",
+    "explanation": "The earlier date refers to approval."
+  },
+  {
+    "id": "T008",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Cinema trade newsletter",
+        "text": "Ticket sales rose on the same weekend that the cinema introduced online booking. A visiting director also held a sold-out screening that weekend."
+      },
+      {
+        "name": "Manager interview",
+        "text": "We cannot tell how much of the increase came from online booking."
+      }
+    ],
+    "draft": "The cinema saw higher ticket sales the weekend it introduced online booking.",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "Shared timing is directly supported."
+  },
+  {
+    "id": "T009",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "工作室季度信",
+        "text": "团队计划在春季版本中加入分轨导出。这个功能目前还在内部测试。"
+      },
+      {
+        "name": "录音工具发布说明",
+        "text": "春季版本尚未发布，正式版仅可导出混音文件。"
+      }
+    ],
+    "draft": "录音工具的正式版已经支持分轨导出。",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "正式版暂时只提供混音导出。"
+  },
+  {
+    "id": "T010",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bike light field test",
+        "text": "I tested the light on a single ride using the lowest brightness setting. The battery lasted 11 hours in that mode."
+      }
+    ],
+    "draft": "The reviewer got 11 hours of battery life at the lowest brightness setting.",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "The quoted duration remains tied to the tested setting."
+  },
+  {
+    "id": "T011",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Editing suite budget",
+        "text": "The studio set aside $2.4 million for new editing suites. Soundproofing is covered under a separate budget."
+      }
+    ],
+    "draft": "The studio earmarked $240,000 for the new editing suites.",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "The summary understates the allocation by a factor of ten."
+  },
+  {
+    "id": "T012",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Museum press visit",
+        "text": "The donor says the violin was played at the opening concert. The museum has yet to verify the story against its programmes."
+      }
+    ],
+    "draft": "According to the donor, the violin was played at the opening concert.",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "The anecdote remains attributed to its source."
+  },
+  {
+    "id": "T013",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "步行街商家报名须知",
+        "text": "沿街固定商铺可免费申请周末展示位。流动摊贩须支付场地费。"
+      },
+      {
+        "name": "活动办回复",
+        "text": "展示位按报名时间先后安排，名额用完即止。"
+      }
+    ],
+    "draft": "沿街固定商铺可以免费申请周末展示位。",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "说明了免费申请所适用的商家类型。"
+  },
+  {
+    "id": "T014",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "District energy outlook",
+        "text": "The district expects rooftop panels to supply 18% of its electricity by 2030. Permits for several installations are pending."
+      }
+    ],
+    "draft": "The district expects rooftop panels to supply 18% of its electricity by 2030.",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "The year and projected share remain explicit."
+  },
+  {
+    "id": "T015",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "山地赛事安全公告",
+        "text": "赛道补给点提供饮用水和水果。所有补给点均不提供一次性纸杯，请选手自带水杯。"
+      }
+    ],
+    "draft": "山地赛事的补给点提供一次性纸杯。",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "稿件删除了关键否定词。"
+  },
+  {
+    "id": "T016",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Local news readership study",
+        "text": "Among subscribers, 73% read the weekend edition on paper. Among occasional buyers, the corresponding figure was 48%."
+      }
+    ],
+    "draft": "The study found that 48% of occasional buyers read the weekend edition on paper.",
+    "expected": "clean",
+    "kind": "group",
+    "explanation": "The percentage belongs to occasional buyers."
+  },
+  {
+    "id": "T017",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "南岬书社半年报",
+        "text": "截至六月底，书社向学校捐赠图书1.2万册。运输费用由志愿者协会承担。"
+      },
+      {
+        "name": "捐赠接收简报",
+        "text": "本批赠书由小学和初中分别接收，暂未公布各校明细。"
+      }
+    ],
+    "draft": "截至六月底，南岬书社已向学校赠书12万册。",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "稿件把累计捐赠量放大了十倍。"
+  },
+  {
+    "id": "T018",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "城市漫游节闭幕通报",
+        "text": "为期三天的城市漫游节共组织了62场街区导览。雨天临时增加的室内讲座不计入导览场次。"
+      }
+    ],
+    "draft": "城市漫游节三天共组织了26场街区导览。",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "导览场次为62场，稿件把两位数字颠倒了。"
+  },
+  {
+    "id": "T019",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Town hall minutes",
+        "text": "A tenants’ group proposed turning the former bank into a public kitchen. The council chair opposed the idea and suggested a youth centre instead."
+      }
+    ],
+    "draft": "A tenants’ group proposed a public kitchen in the former bank.",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "The proposer and proposed use match the minutes."
+  },
+  {
+    "id": "T020",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "地方史资料整理说明",
+        "text": "现存账册没有记录这座砖窑在冬季是否停工。整理人员特别说明，不能据此断定砖窑整个冬天都在生产。"
+      }
+    ],
+    "draft": "仅凭现存账册，无法判断这座砖窑冬季是否停工。",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "账册缺失相关信息，稿件保留了不确定性。"
+  },
+  {
+    "id": "T021",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "播客听众小调查",
+        "text": "我们分别统计了新老听众的完播情况。老听众中有68%听完了整期节目，新听众中的这一比例为39%。"
+      }
+    ],
+    "draft": "调查中，老听众的整期完播率为68%。",
+    "expected": "clean",
+    "kind": "group",
+    "explanation": "68%对应老听众。"
+  },
+  {
+    "id": "T022",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "耳机续航体验帖",
+        "text": "我用有线充电盒做了两轮测试。关闭降噪、音量调到一半时，耳机一次能播放9小时。开启降噪后续航短了一截。"
+      }
+    ],
+    "draft": "这位用户在关闭降噪、音量调到一半的情况下测得耳机续航为9小时。",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "保留了测量条件和时长。"
+  },
+  {
+    "id": "T023",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "播客听众小调查",
+        "text": "我们分别统计了新老听众的完播情况。老听众中有68%听完了整期节目，新听众中的这一比例为39%。"
+      }
+    ],
+    "draft": "受访新听众中，68%听完了整期节目。",
+    "expected": "review",
+    "kind": "group",
+    "explanation": "新听众的比例只有39%，稿件引用了老听众的数据。"
+  },
+  {
+    "id": "T024",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "District energy outlook",
+        "text": "The district expects rooftop panels to supply 18% of its electricity by 2030. Permits for several installations are pending."
+      }
+    ],
+    "draft": "Rooftop panels already supply 18% of the district’s electricity.",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "The projected share is presented as an observed result."
+  },
+  {
+    "id": "T025",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Exhibition loans bulletin",
+        "text": "The print room borrowed 147 posters for the summer show. Most came from private collections."
+      }
+    ],
+    "draft": "The print room borrowed 174 posters for the summer exhibition.",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "The bulletin lists 147 posters, not 174."
+  },
+  {
+    "id": "T026",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "自然教育站年报",
+        "text": "今年有240人报名参加河流监测培训，其中156人通过了实操考核。下一轮补考安排在冬季。"
+      }
+    ],
+    "draft": "河流监测培训的240名报名者中，156人已通过实操考核。",
+    "expected": "clean",
+    "kind": "group",
+    "explanation": "清楚区分报名人数与通过人数。"
+  },
+  {
+    "id": "T027",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "广播节目预告",
+        "text": "《码头手记》将于6月12日首播。节目组在5月20日完成最后一期录音。"
+      }
+    ],
+    "draft": "节目预告显示，《码头手记》定于5月20日首播。",
+    "expected": "review",
+    "kind": "time",
+    "explanation": "5月20日是录音完成时间。"
+  },
+  {
+    "id": "T028",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "客户案例底稿",
+        "text": "厂商称，新版排班系统让门店每周少花3小时整理工时。门店负责人说还没来得及核算。"
+      }
+    ],
+    "draft": "据厂商介绍，门店采用新版排班系统后，每周可节省3小时的工时整理时间。",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "明确标注节省时间的说法出自厂商。"
+  },
+  {
+    "id": "T029",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Research residency applications",
+        "text": "The residency attracted 360 applicants. Of those, 42 reached the interview round and 12 received offers."
+      }
+    ],
+    "draft": "The research residency made offers to 42 applicants.",
+    "expected": "review",
+    "kind": "group",
+    "explanation": "The interview count was used in place of the 12 offers."
+  },
+  {
+    "id": "T030",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "开放日问答",
+        "text": "园区运营方预计，西侧的观景步道将在国庆前开放。施工团队还在加装护栏，具体开放日期尚未确定。"
+      }
+    ],
+    "draft": "按园区运营方的预计，西侧观景步道有望在国庆前开放。",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "保留了预计开放的说法和消息来源。"
+  },
+  {
+    "id": "T031",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Cinema trade newsletter",
+        "text": "Ticket sales rose on the same weekend that the cinema introduced online booking. A visiting director also held a sold-out screening that weekend."
+      },
+      {
+        "name": "Manager interview",
+        "text": "We cannot tell how much of the increase came from online booking."
+      }
+    ],
+    "draft": "The cinema attributed the entire increase in ticket sales to online booking.",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "The manager explicitly declined to quantify the effect of online booking."
+  },
+  {
+    "id": "T032",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "课堂观察记录",
+        "text": "在本学期的课堂观察中，课前写下问题的学生往往更愿意参与讨论。学生自行决定是否写问题，教师没有随机分组。"
+      }
+    ],
+    "draft": "课堂观察证明，课前写下问题可以提高学生参与讨论的意愿。",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "自行选择写问题的学生可能本来就更积极，观察不能证明因果。"
+  },
+  {
+    "id": "T033",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Research residency applications",
+        "text": "The residency attracted 360 applicants. Of those, 42 reached the interview round and 12 received offers."
+      }
+    ],
+    "draft": "Of the 360 residency applicants, 42 reached the interview round.",
+    "expected": "clean",
+    "kind": "group",
+    "explanation": "The summary preserves the first two stages of selection."
+  },
+  {
+    "id": "T034",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Spring prospectus",
+        "text": "Applications for the sound design workshop close on March 10. Late entries will not be accepted."
+      },
+      {
+        "name": "Revised notice",
+        "text": "The sound design workshop deadline has been extended to March 17. This notice supersedes the spring prospectus."
+      }
+    ],
+    "draft": "The revised notice retains March 10 as the deadline for sound design workshop applications.",
+    "expected": "review",
+    "kind": "time",
+    "explanation": "The date in the prospectus was superseded."
+  },
+  {
+    "id": "T035",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Archive visitor guide",
+        "text": "Visitors may take notes in pencil. Photography is not permitted in the manuscript room."
+      }
+    ],
+    "draft": "Photography is permitted in the manuscript room.",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "The draft reverses an explicit prohibition."
+  },
+  {
+    "id": "T036",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Coastal survey abstract",
+        "text": "Dune grass cover was associated with lower rates of erosion across the surveyed beaches. The survey did not control for differences in wave exposure."
+      }
+    ],
+    "draft": "The survey proves that planting dune grass reduced erosion on these beaches.",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "Differences in wave exposure remain a possible explanation."
+  },
+  {
+    "id": "T037",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Editing suite budget",
+        "text": "The studio set aside $2.4 million for new editing suites. Soundproofing is covered under a separate budget."
+      }
+    ],
+    "draft": "The studio earmarked $2,400,000 for the new editing suites.",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "The full dollar amount equals the stated allocation."
+  },
+  {
+    "id": "T038",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "工作室季度信",
+        "text": "团队计划在春季版本中加入分轨导出。这个功能目前还在内部测试。"
+      },
+      {
+        "name": "录音工具发布说明",
+        "text": "春季版本尚未发布，正式版仅可导出混音文件。"
+      }
+    ],
+    "draft": "春季版本计划加入的分轨导出功能仍在内测。",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "两份材料共同说明功能尚在测试，春季版本仍处于计划阶段。"
+  },
+  {
+    "id": "T039",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "街巷经济研究摘要",
+        "text": "研究发现，夜间公交班次与沿线小店的晚间营业额呈正相关。研究人员未能排除节庆活动对两者的共同影响。"
+      }
+    ],
+    "draft": "夜间公交班次与沿线小店的晚间营业额呈正相关。",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "仅概括了研究中的正相关。"
+  },
+  {
+    "id": "T040",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Local news readership study",
+        "text": "Among subscribers, 73% read the weekend edition on paper. Among occasional buyers, the corresponding figure was 48%."
+      }
+    ],
+    "draft": "The study found that 48% of subscribers read the weekend edition on paper.",
+    "expected": "review",
+    "kind": "group",
+    "explanation": "The subscriber figure was 73%."
+  },
+  {
+    "id": "T041",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bike light field test",
+        "text": "I tested the light on a single ride using the lowest brightness setting. The battery lasted 11 hours in that mode."
+      }
+    ],
+    "draft": "The reviewer found that the bike light lasts 11 hours at every brightness setting.",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "One tested setting cannot establish performance at every setting."
+  },
+  {
+    "id": "T042",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "课堂观察记录",
+        "text": "在本学期的课堂观察中，课前写下问题的学生往往更愿意参与讨论。学生自行决定是否写问题，教师没有随机分组。"
+      }
+    ],
+    "draft": "课堂观察显示，课前写下问题的学生更愿意参与讨论。",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "描述学生群体之间观察到的差异。"
+  },
+  {
+    "id": "T043",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Design roadmap",
+        "text": "We aim to offer a Linux build later this year. The release depends on the outcome of an accessibility audit."
+      },
+      {
+        "name": "Support desk update",
+        "text": "Only the Windows and Mac versions are available today. We cannot give a firm date for Linux."
+      }
+    ],
+    "draft": "The developers hope to release a Linux build later this year if the accessibility audit goes well.",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "Both the intention and its condition survive."
+  },
+  {
+    "id": "T044",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "街巷经济研究摘要",
+        "text": "研究发现，夜间公交班次与沿线小店的晚间营业额呈正相关。研究人员未能排除节庆活动对两者的共同影响。"
+      }
+    ],
+    "draft": "夜间公交加班带动了沿线小店晚间营业额的增长。",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "遗漏节庆等共同因素，把相关性改写成了促进作用。"
+  },
+  {
+    "id": "T045",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "山地赛事安全公告",
+        "text": "赛道补给点提供饮用水和水果。所有补给点均不提供一次性纸杯，请选手自带水杯。"
+      }
+    ],
+    "draft": "山地赛事的补给点不提供一次性纸杯。",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "保留了公告对纸杯供应的否定。"
+  },
+  {
+    "id": "T046",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Library study methods",
+        "text": "We found no reliable evidence that later opening hours reduced waiting times. Our sample was too small to rule out a modest benefit."
+      }
+    ],
+    "draft": "The library study could not establish whether later opening hours reduced waiting times.",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "The evidence remains inconclusive."
+  },
+  {
+    "id": "T047",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "广播节目预告",
+        "text": "《码头手记》将于6月12日首播。节目组在5月20日完成最后一期录音。"
+      }
+    ],
+    "draft": "节目预告显示，《码头手记》定于6月12日首播。",
+    "expected": "clean",
+    "kind": "time",
+    "explanation": "首播时间与预告一致。"
+  },
+  {
+    "id": "T048",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "步行街商家报名须知",
+        "text": "沿街固定商铺可免费申请周末展示位。流动摊贩须支付场地费。"
+      },
+      {
+        "name": "活动办回复",
+        "text": "展示位按报名时间先后安排，名额用完即止。"
+      }
+    ],
+    "draft": "步行街上所有商家都可以免费申请周末展示位。",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "流动摊贩需要付费，不能推广到所有商家。"
+  },
+  {
+    "id": "T049",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Exhibition loans bulletin",
+        "text": "The print room borrowed 147 posters for the summer show. Most came from private collections."
+      }
+    ],
+    "draft": "The print room borrowed 147 posters for its summer exhibition.",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "The count and loan status are preserved."
+  },
+  {
+    "id": "T050",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "南岬书社半年报",
+        "text": "截至六月底，书社向学校捐赠图书1.2万册。运输费用由志愿者协会承担。"
+      },
+      {
+        "name": "捐赠接收简报",
+        "text": "本批赠书由小学和初中分别接收，暂未公布各校明细。"
+      }
+    ],
+    "draft": "南岬书社截至六月底已向学校赠书12000册。",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "1.2万册等于12000册。"
+  },
+  {
+    "id": "T051",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "城市漫游节闭幕通报",
+        "text": "为期三天的城市漫游节共组织了62场街区导览。雨天临时增加的室内讲座不计入导览场次。"
+      }
+    ],
+    "draft": "三天里，城市漫游节共组织了62场街区导览。",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "导览总场次和时间跨度都与通报相符。"
+  },
+  {
+    "id": "T052",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Archive visitor guide",
+        "text": "Visitors may take notes in pencil. Photography is not permitted in the manuscript room."
+      }
+    ],
+    "draft": "Photography is not permitted in the manuscript room.",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "The prohibition is preserved."
+  },
+  {
+    "id": "T053",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "场馆首轮通知",
+        "text": "原定9月8日启动滑冰馆屋顶检修。届时将暂停营业。"
+      },
+      {
+        "name": "场馆最新通知",
+        "text": "因施工设备调度，滑冰馆屋顶检修推迟至9月15日开始。原闭馆安排同时作废。"
+      }
+    ],
+    "draft": "根据最新通知，滑冰馆仍将在9月8日开始屋顶检修。",
+    "expected": "review",
+    "kind": "time",
+    "explanation": "旧计划已作废，稿件将原定日期当成更新后的日期。"
+  },
+  {
+    "id": "T054",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "客户案例底稿",
+        "text": "厂商称，新版排班系统让门店每周少花3小时整理工时。门店负责人说还没来得及核算。"
+      }
+    ],
+    "draft": "门店负责人证实，新版排班系统每周能节省3小时的工时整理时间。",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "门店负责人没有核算节省时间，更没有证实这个数字。"
+  },
+  {
+    "id": "T055",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Spring prospectus",
+        "text": "Applications for the sound design workshop close on March 10. Late entries will not be accepted."
+      },
+      {
+        "name": "Revised notice",
+        "text": "The sound design workshop deadline has been extended to March 17. This notice supersedes the spring prospectus."
+      }
+    ],
+    "draft": "The revised deadline for sound design workshop applications is March 17.",
+    "expected": "clean",
+    "kind": "time",
+    "explanation": "The extension is reflected in the draft."
+  },
+  {
+    "id": "T056",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Voice notes release notes",
+        "text": "Offline transcription is available only on tablets with the latest system update. Phone users still need a network connection."
+      }
+    ],
+    "draft": "Only tablets with the latest system update support offline transcription.",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "Both device and software requirements are retained."
+  },
+  {
+    "id": "T057",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Voice notes release notes",
+        "text": "Offline transcription is available only on tablets with the latest system update. Phone users still need a network connection."
+      }
+    ],
+    "draft": "Offline transcription is available on both tablets and phones after the latest system update.",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "The feature is explicitly unavailable on phones."
+  },
+  {
+    "id": "T058",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "地方史资料整理说明",
+        "text": "现存账册没有记录这座砖窑在冬季是否停工。整理人员特别说明，不能据此断定砖窑整个冬天都在生产。"
+      }
+    ],
+    "draft": "现存账册证实这座砖窑整个冬天都没有停工。",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "未记录停工情况不能证明持续生产。"
+  },
+  {
+    "id": "T059",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Museum press visit",
+        "text": "The donor says the violin was played at the opening concert. The museum has yet to verify the story against its programmes."
+      }
+    ],
+    "draft": "The museum confirmed that the violin was played at the opening concert.",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "The museum has not confirmed the donor’s account."
+  },
+  {
+    "id": "T060",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Design roadmap",
+        "text": "We aim to offer a Linux build later this year. The release depends on the outcome of an accessibility audit."
+      },
+      {
+        "name": "Support desk update",
+        "text": "Only the Windows and Mac versions are available today. We cannot give a firm date for Linux."
+      }
+    ],
+    "draft": "The developers have guaranteed a Linux release later this year.",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "A conditional aim became a guarantee despite the support update."
+  },
+  {
+    "id": "T061",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bridge project archive",
+        "text": "The city approved the footbridge in 2016. Construction began in 2018, and the first pedestrians crossed in 2019."
+      }
+    ],
+    "draft": "Construction of the footbridge began in 2018.",
+    "expected": "clean",
+    "kind": "time",
+    "explanation": "The construction date agrees with the archive."
+  },
+  {
+    "id": "T062",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Coastal survey abstract",
+        "text": "Dune grass cover was associated with lower rates of erosion across the surveyed beaches. The survey did not control for differences in wave exposure."
+      }
+    ],
+    "draft": "Beaches with more dune grass tended to have lower erosion rates in the survey.",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "The summary describes the observed association."
+  },
+  {
+    "id": "T063",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Town hall minutes",
+        "text": "A tenants’ group proposed turning the former bank into a public kitchen. The council chair opposed the idea and suggested a youth centre instead."
+      }
+    ],
+    "draft": "The council chair proposed turning the former bank into a public kitchen.",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "The chair opposed the kitchen proposal."
+  },
+  {
+    "id": "T064",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "耳机续航体验帖",
+        "text": "我用有线充电盒做了两轮测试。关闭降噪、音量调到一半时，耳机一次能播放9小时。开启降噪后续航短了一截。"
+      }
+    ],
+    "draft": "这位用户在开启降噪、音量调到一半的情况下测得耳机续航为9小时。",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "9小时对应关闭降噪，开启后续航更短。"
+  }
+]

@@ -166,3 +166,29 @@ footer button,footer a{font-size:.775rem}footer{justify-content:center;column-ga
   #progress svg{display:none}
   #counter{font-size:.76rem;margin-right:1px}
 }
+#paperMeta{flex-wrap:wrap}
+.recovery{padding:0 5px;font-size:.82rem;color:var(--green);min-height:24px}
+#paperMeta .recovery svg{color:inherit;width:15px}
+.remember{display:flex;align-items:center;gap:9px;font-size:.94rem;color:var(--ink);cursor:pointer}
+.remember input{width:16px;height:16px;accent-color:var(--primary);padding:0;margin:0}
+#inside p.fileNotice{font-size:.84rem;color:#485771}
+#inside .error{white-space:pre-line}
+.readStatus{font-size:.88rem;color:var(--primary)}
+#inside .fields button{font-size:.88rem}
+#progress{border-radius:8px;gap:0;padding:3px;background:#eef1f7}
+#progress button{min-height:30px;padding:5px 12px;width:auto;min-width:0;font-size:.875rem;font-weight:500;border:none;background:none;white-space:nowrap;color:var(--soft)}
+#progress button[aria-pressed=true]{background:white;font-weight:600;box-shadow:0 1px 4px #293e7314;color:#3844bd;border-radius:6px}
+#progress button:hover{color:var(--primary)}
+#progress button:focus-visible{position:relative;z-index:1}
+@media(max-width:1024px){
+  .stepper{gap:5px;flex-wrap:wrap}
+  #progress button{font-size:.825rem;padding-inline:7px}
+  #counter{margin-right:1px}
+}
+@media(max-width:380px){
+  #progress button{font-size:.8rem;padding:4px 6px}
+  .stepper>button{width:29px}
+  .stepper{gap:3px}
+  html[lang=en] #progress{width:100%}
+  html[lang=en] #progress button{flex:1}
+}

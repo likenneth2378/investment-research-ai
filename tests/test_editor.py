@@ -202,3 +202,32 @@ def test_hosted_mode_never_generates_private_html(mode):
     app = AppTest.from_function(panel, args=("en", mode)).run()
     assert not app.exception and not app.multiselect and not app.get("download_button")
     assert "python run_local.py" in app.caption[0].value
+
+
+def test_pdf_reader_is_lazy_and_same_origin_only_in_web_build():
+    html = build(web=True)
+    assert html.count(SLOT) == 1
+    assert "const getPdfReader = ()=>import('./pdf-reader.mjs');" in html
+    assert "const getPdfReader = null;" in build()
+    (policy,) = [
+        attrs["content"]
+        for tag, attrs in Bundle(html).tags
+        if tag == "meta" and attrs.get("http-equiv") == "Content-Security-Policy"
+    ]
+    assert {
+        "script-src 'self' 'unsafe-inline'",
+        "worker-src 'self'",
+        "connect-src 'none'",
+        "form-action 'none'",
+    } <= {rule.strip() for rule in policy.split(";")}
+
+
+def test_static_site_rejects_changed_pdf_bundle_before_writing(tmp_path):
+    from reviewer.build import build_site
+
+    bundle = tmp_path / "pdfjs.tgz"
+    dest = tmp_path / "dist"
+    bundle.write_bytes(b"wrong package")
+    with pytest.raises(ValueError, match="pinned pdfjs-dist"):
+        build_site(bundle, dest)
+    assert not dest.exists()

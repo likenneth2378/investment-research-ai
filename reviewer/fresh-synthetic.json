@@ -1,0 +1,1394 @@
+[
+  {
+    "id": "F001",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "夜航班线简报.txt",
+        "text": "今年松渡码头暑期夜航共开出268班，运送乘客近两万人次。去年暑期夜航为186班。"
+      }
+    ],
+    "draft": "松渡码头今年暑期的夜航班次为268班。",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "区分本期和上个暑期的班次数。"
+  },
+  {
+    "id": "F002",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Mural conservation notes.md",
+        "text": "The artist described the mural as a tribute to local dockworkers. The gallery curator rejected that reading and saw the work as a protest against port expansion."
+      }
+    ],
+    "draft": "The artist said the mural honored local dockworkers.",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "The artist and the curator offered different readings."
+  },
+  {
+    "id": "F003",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "民宿协会秋季展望.txt",
+        "text": "协会预计，秋季山居民宿的入住率将超过八成，最终数据要等到入冬后才能汇总。"
+      }
+    ],
+    "draft": "协会预测，山居民宿秋季入住率有望超过八成。",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "入住率属于预测，数据尚未汇总。"
+  },
+  {
+    "id": "F004",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Indoor gardening study.txt",
+        "text": "In a cross-sectional survey, people with more houseplants reported higher job satisfaction. The study could not establish cause and effect."
+      }
+    ],
+    "draft": "Survey participants with more houseplants reported greater job satisfaction.",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "The cross-sectional design did not establish causality."
+  },
+  {
+    "id": "F005",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "高山观测站值班周报.txt",
+        "text": "本周观测站日均积雪深度由上周的21厘米降至17厘米，积雪最厚的地点仍在北坡。"
+      }
+    ],
+    "draft": "观测站日均积雪深度本周比上周下降了4厘米。",
+    "expected": "clean",
+    "kind": "trend",
+    "explanation": "本周日均深度减少4厘米。"
+  },
+  {
+    "id": "F006",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Migrant birds field report.txt",
+        "text": "Researchers found a correlation between brighter nighttime lighting and earlier singing in migrant birds. Noise levels also varied between sites."
+      }
+    ],
+    "draft": "Brighter lighting at night was associated with earlier singing in the birds studied.",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "A correlation across sites does not establish a causal effect."
+  },
+  {
+    "id": "F007",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Translation workshop listing.txt",
+        "text": "This year the foundation set aside £35,000 for its workshop series."
+      },
+      {
+        "name": "Regional translation prizes.txt",
+        "text": "The prize fund awards £3,500 to the winning translator and £750 to each of two runners-up."
+      }
+    ],
+    "draft": "The winning translator receives £35,000.",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "The winner receives £3,500, one tenth of the inflated figure."
+  },
+  {
+    "id": "F008",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "社区改造采访摘录.txt",
+        "text": "一位沿街商户认为，步行街改造后周末客流明显增加。街道办尚未公布人流统计。"
+      }
+    ],
+    "draft": "受访商户认为，改造后步行街的周末客流明显增加。",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "客流变化源于商户观察，街道办尚未公布统计。"
+  },
+  {
+    "id": "F009",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "藏品修复月报.md",
+        "text": "这个月修复组收到72件藏品，完成其中49件的修复，余下的仍在进行脱盐处理。"
+      },
+      {
+        "name": "上月展陈回顾.txt",
+        "text": "上月新展共展出72件馆藏陶器，另有少量木雕。"
+      }
+    ],
+    "draft": "这个月送来的藏品中，有49件已完成修复。",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "收件量和完成量不同。"
+  },
+  {
+    "id": "F010",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "青少年剧场年度研究.txt",
+        "text": "为了解复购习惯，研究者只纳入了过去三年连续购票的家庭，发现其中七成会购买亲子套票。"
+      }
+    ],
+    "draft": "青少年剧场所有购票家庭中，七成会购买亲子套票。",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "连续购票家庭不足以代表所有购票家庭。"
+  },
+  {
+    "id": "F011",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Translation workshop listing.txt",
+        "text": "This year the foundation set aside £35,000 for its workshop series."
+      },
+      {
+        "name": "Regional translation prizes.txt",
+        "text": "The prize fund awards £3,500 to the winning translator and £750 to each of two runners-up."
+      }
+    ],
+    "draft": "Each runner-up in the translation competition receives £750.",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "The winner receives £3,500, one tenth of the inflated figure."
+  },
+  {
+    "id": "F012",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "港区运营季报.md",
+        "text": "本季内河港集装箱吞吐量同比增长9%，环比下降3%。"
+      },
+      {
+        "name": "货运铁路季报.md",
+        "text": "铁路专用线本季货运量环比增长9%。"
+      }
+    ],
+    "draft": "内河港本季集装箱吞吐量比上年同期增长9%。",
+    "expected": "clean",
+    "kind": "trend",
+    "explanation": "同比和环比采用不同基期，环比实际下降。"
+  },
+  {
+    "id": "F013",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "读者来信选编.md",
+        "text": "专栏作者认为，减少片头介绍或许能让更多听众听完整期节目。编辑部还没有试过这种调整。"
+      }
+    ],
+    "draft": "专栏作者推测，缩短片头可能提高整期节目的听完率。",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "作者表达设想，编辑部尚未实施。"
+  },
+  {
+    "id": "F014",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Tram network update.txt",
+        "text": "The tram network recorded a 6% year-over-year increase in ridership in May."
+      },
+      {
+        "name": "Bus routes monthly update.txt",
+        "text": "In May, ridership on the airport bus was up 6% from April but down 2% from May last year."
+      }
+    ],
+    "draft": "Airport bus ridership rose 6% year over year in May.",
+    "expected": "review",
+    "kind": "trend",
+    "explanation": "The annual comparison shows a decline."
+  },
+  {
+    "id": "F015",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "地方戏档案馆答复.txt",
+        "text": "档案馆没有找到首演当晚的录像，只保存了彩排时拍摄的影像。"
+      }
+    ],
+    "draft": "档案馆留存的影像来自彩排，未找到首演当晚的录像。",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "彩排录像和首演录像不同，馆方未找到首演录像。"
+  },
+  {
+    "id": "F016",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "移动端更新日志.txt",
+        "text": "新版移动端支持离线播放缓存素材，新增字幕字色选择器。"
+      },
+      {
+        "name": "剪辑平台帮助文档.md",
+        "text": "桌面版支持在断网时导出字幕。移动版必须联网才能完成同一操作。"
+      }
+    ],
+    "draft": "用户离线时仍可通过桌面版导出字幕。",
+    "expected": "clean",
+    "kind": "condition",
+    "explanation": "断网导出仅明确支持桌面版。"
+  },
+  {
+    "id": "F017",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "School orchestra outlook.txt",
+        "text": "The orchestra director expects ticket sales to reach 900 by opening night. So far, 620 tickets have been sold."
+      }
+    ],
+    "draft": "The orchestra director forecasts sales of 900 tickets by opening night.",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "The sales forecast exceeds the number actually sold."
+  },
+  {
+    "id": "F018",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bilingual classrooms report.md",
+        "text": "Researchers observed six first-grade classrooms in a single district. In those classrooms, about a quarter of lessons involved two languages."
+      }
+    ],
+    "draft": "Around a quarter of lessons in the six first-grade classrooms studied involved two languages.",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "The study did not cover the whole country."
+  },
+  {
+    "id": "F019",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Online course analytics.md",
+        "text": "Course completion rose from 40% in the first cohort to 48% in the second cohort."
+      }
+    ],
+    "draft": "The course completion rate rose by eight percentage points between cohorts.",
+    "expected": "clean",
+    "kind": "trend",
+    "explanation": "A relative increase of 20% corresponds to eight percentage points here."
+  },
+  {
+    "id": "F020",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Design diary.txt",
+        "text": "The designer thinks a textured dial might help users adjust the timer in low light. Trials with users will begin next month."
+      }
+    ],
+    "draft": "User trials have shown that a textured dial makes the timer easier to adjust in low light.",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "A design hypothesis is presented as a completed trial result."
+  },
+  {
+    "id": "F021",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "城际列车改签须知.txt",
+        "text": "只有在发车前两小时以上办理的首次改签才免手续费，临近发车时按票价的5%收费。"
+      }
+    ],
+    "draft": "旅客在发车前三小时首次改签可免手续费。",
+    "expected": "clean",
+    "kind": "condition",
+    "explanation": "首次免费改签需满足提前时间限制。"
+  },
+  {
+    "id": "F022",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Sound archive index.md",
+        "text": "The restored audio edition includes the panel discussion. It does not include the audience questions."
+      }
+    ],
+    "draft": "Listeners to the restored audio edition hear the panel discussion but miss the audience questions.",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "The audience segment is explicitly excluded."
+  },
+  {
+    "id": "F023",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "河谷林地论文摘要.txt",
+        "text": "林地样方中，地衣覆盖率越高，土壤湿度往往也越高。现有数据无法判断两者之间的因果方向。"
+      }
+    ],
+    "draft": "在受测林地样方中，地衣覆盖率与土壤湿度呈正相关。",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "数据未确定地衣与湿度之间的因果方向。"
+  },
+  {
+    "id": "F024",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "地方戏档案馆答复.txt",
+        "text": "档案馆没有找到首演当晚的录像，只保存了彩排时拍摄的影像。"
+      }
+    ],
+    "draft": "档案馆已找到首演当晚的录像。",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "彩排录像和首演录像不同，馆方未找到首演录像。"
+  },
+  {
+    "id": "F025",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "北礁海图史料说明.txt",
+        "text": "地方志把这份手绘海图的作者记为船医顾远，后来的航海日志整理者则主张海图出自大副陆川。"
+      }
+    ],
+    "draft": "据地方志记载，这份手绘海图出自船医顾远。",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "两份史料对作者的判断不同，地方志指向顾远。"
+  },
+  {
+    "id": "F026",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Repair café bulletin.txt",
+        "text": "The repair café took in 83 broken items on Saturday. Volunteers fixed 57 of them before closing."
+      }
+    ],
+    "draft": "Volunteers repaired 83 items at the café on Saturday.",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "The intake total includes items that were not repaired."
+  },
+  {
+    "id": "F027",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Small press association poll.txt",
+        "text": "Only publishers with fewer than ten employees were eligible for the poll, and 34% of respondents offered audio editions."
+      }
+    ],
+    "draft": "The poll found that 34% of large publishers offered audio editions.",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "Large publishers were ineligible for the poll."
+  },
+  {
+    "id": "F028",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "学徒留任跟踪报告.txt",
+        "text": "去年学徒留任率为50%，今年为60%。两年均在入职满一年时统计。"
+      }
+    ],
+    "draft": "今年学徒留任率较去年提高了10个百分点。",
+    "expected": "clean",
+    "kind": "trend",
+    "explanation": "从50%至60%是提高10个百分点，相对增长20%。"
+  },
+  {
+    "id": "F029",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Tram network update.txt",
+        "text": "The tram network recorded a 6% year-over-year increase in ridership in May."
+      },
+      {
+        "name": "Bus routes monthly update.txt",
+        "text": "In May, ridership on the airport bus was up 6% from April but down 2% from May last year."
+      }
+    ],
+    "draft": "Airport bus ridership in May rose 6% from the previous month.",
+    "expected": "clean",
+    "kind": "trend",
+    "explanation": "The annual comparison shows a decline."
+  },
+  {
+    "id": "F030",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "保冷箱试验记录.md",
+        "text": "室温为22℃且全程不开盖时，保冷箱内温度可连续12小时保持在8℃以下。"
+      }
+    ],
+    "draft": "在22℃室温下即使频繁开盖，箱内温度也可在12小时内维持在8℃以下。",
+    "expected": "review",
+    "kind": "condition",
+    "explanation": "观察条件是全程不开盖。"
+  },
+  {
+    "id": "F031",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "青少年剧场年度研究.txt",
+        "text": "为了解复购习惯，研究者只纳入了过去三年连续购票的家庭，发现其中七成会购买亲子套票。"
+      }
+    ],
+    "draft": "在连续三年购票的受访家庭中，七成会选亲子套票。",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "连续购票家庭不足以代表所有购票家庭。"
+  },
+  {
+    "id": "F032",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "实验设备更新答疑.txt",
+        "text": "学院拟于明年增设两间声学实验室，目前仍在等待经费审批。"
+      }
+    ],
+    "draft": "学院计划明年增设两间声学实验室，所需经费尚待批准。",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "计划待批，不能写成经费获批。"
+  },
+  {
+    "id": "F033",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bike share research brief.txt",
+        "text": "The survey covered annual pass holders only. Of those surveyed, 46% used the bikes to commute to work."
+      }
+    ],
+    "draft": "Among annual pass holders surveyed, 46% used the bikes for commuting to work.",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "Only annual pass holders were surveyed."
+  },
+  {
+    "id": "F034",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Orchard irrigation trial.txt",
+        "text": "In clay soil, the new irrigation schedule cut water use by 14%. In sandy soil, water use was unchanged."
+      }
+    ],
+    "draft": "The new schedule reduced water use by 14% in clay soil.",
+    "expected": "clean",
+    "kind": "condition",
+    "explanation": "The reduction occurred in clay soil alone."
+  },
+  {
+    "id": "F035",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Small press association poll.txt",
+        "text": "Only publishers with fewer than ten employees were eligible for the poll, and 34% of respondents offered audio editions."
+      }
+    ],
+    "draft": "Of the publishers surveyed, all with fewer than ten employees, 34% offered audio editions.",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "Large publishers were ineligible for the poll."
+  },
+  {
+    "id": "F036",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "工位调查摘要.md",
+        "text": "这次问卷只发给了新园区的夜班技术员。受访者中，58%希望增设休息室。"
+      }
+    ],
+    "draft": "新园区全体员工中，58%希望增设休息室。",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "调查对象局限于夜班技术员。"
+  },
+  {
+    "id": "F037",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "工位调查摘要.md",
+        "text": "这次问卷只发给了新园区的夜班技术员。受访者中，58%希望增设休息室。"
+      }
+    ],
+    "draft": "接受调查的新园区夜班技术员中，58%希望增设休息室。",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "调查对象局限于夜班技术员。"
+  },
+  {
+    "id": "F038",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Seed bank catalogue.md",
+        "text": "The seed bank holds 218 varieties of barley and 128 varieties of rye."
+      }
+    ],
+    "draft": "The collection includes 128 varieties of rye.",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "The larger figure refers to barley."
+  },
+  {
+    "id": "F039",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "古桥养护通告.txt",
+        "text": "周末施工期间车辆禁止通行，行人仍可从古桥东侧步道通过。"
+      }
+    ],
+    "draft": "周末施工时，行人也禁止通过古桥东侧步道。",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "施工禁行针对车辆，行人有可用步道。"
+  },
+  {
+    "id": "F040",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bilingual classrooms report.md",
+        "text": "Researchers observed six first-grade classrooms in a single district. In those classrooms, about a quarter of lessons involved two languages."
+      }
+    ],
+    "draft": "Across the country, a quarter of first-grade lessons involved two languages.",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "The study did not cover the whole country."
+  },
+  {
+    "id": "F041",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Repair café bulletin.txt",
+        "text": "The repair café took in 83 broken items on Saturday. Volunteers fixed 57 of them before closing."
+      }
+    ],
+    "draft": "Volunteers repaired 57 items at the café on Saturday.",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "The intake total includes items that were not repaired."
+  },
+  {
+    "id": "F042",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Mural conservation notes.md",
+        "text": "The artist described the mural as a tribute to local dockworkers. The gallery curator rejected that reading and saw the work as a protest against port expansion."
+      }
+    ],
+    "draft": "The gallery curator described the mural as a tribute to local dockworkers.",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "The artist and the curator offered different readings."
+  },
+  {
+    "id": "F043",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Community website retrospective.md",
+        "text": "Donations went up after the homepage redesign, which coincided with the launch of a fundraising campaign. The team could not isolate the effect of either change."
+      }
+    ],
+    "draft": "The homepage redesign alone caused donations to rise.",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "The team could not separate the effects of the two changes."
+  },
+  {
+    "id": "F044",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Reuse hub annual statement.txt",
+        "text": "The number of bottles returned to the reuse hub fell from 9,600 last year to 8,400 this year."
+      }
+    ],
+    "draft": "Bottle returns at the hub rose by 1,200 compared with last year.",
+    "expected": "review",
+    "kind": "trend",
+    "explanation": "The annual number fell by 1,200."
+  },
+  {
+    "id": "F045",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "夜航班线简报.txt",
+        "text": "今年松渡码头暑期夜航共开出268班，运送乘客近两万人次。去年暑期夜航为186班。"
+      }
+    ],
+    "draft": "松渡码头今年暑期共开出186班夜航。",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "区分本期和上个暑期的班次数。"
+  },
+  {
+    "id": "F046",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Design diary.txt",
+        "text": "The designer thinks a textured dial might help users adjust the timer in low light. Trials with users will begin next month."
+      }
+    ],
+    "draft": "The designer believes a textured dial could make the timer easier to adjust in low light.",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "A design hypothesis is presented as a completed trial result."
+  },
+  {
+    "id": "F047",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Museum loan agreement.txt",
+        "text": "The lender allows photographs for classroom use but does not allow commercial reproduction of the maps."
+      }
+    ],
+    "draft": "The lender permits commercial reproduction of the maps.",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "The agreement explicitly prohibits commercial use."
+  },
+  {
+    "id": "F048",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Indoor gardening study.txt",
+        "text": "In a cross-sectional survey, people with more houseplants reported higher job satisfaction. The study could not establish cause and effect."
+      }
+    ],
+    "draft": "The survey proved that having more houseplants improves job satisfaction.",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "The cross-sectional design did not establish causality."
+  },
+  {
+    "id": "F049",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "回收计划问答.md",
+        "text": "新版回收服务不接受破损的锂电池，完好电池可交由指定网点处理。"
+      }
+    ],
+    "draft": "指定网点回收完好电池，破损的锂电池不在服务范围内。",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "服务明确排除破损锂电池。"
+  },
+  {
+    "id": "F050",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Orchard irrigation trial.txt",
+        "text": "In clay soil, the new irrigation schedule cut water use by 14%. In sandy soil, water use was unchanged."
+      }
+    ],
+    "draft": "The new schedule reduced water use by 14% in sandy soil.",
+    "expected": "review",
+    "kind": "condition",
+    "explanation": "The reduction occurred in clay soil alone."
+  },
+  {
+    "id": "F051",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "播客平台用户分析.md",
+        "text": "使用章节跳转功能与更长的收听时长存在相关性，分析未控制节目本身的长度。"
+      }
+    ],
+    "draft": "平台证实，使用章节跳转功能直接延长了用户的收听时间。",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "相关性无法单独支持功能产生直接效果。"
+  },
+  {
+    "id": "F052",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Canal authority notice.txt",
+        "text": "The authority has not lifted the overnight closure of the lower lock. Daytime traffic resumed on Friday."
+      }
+    ],
+    "draft": "The authority has lifted the overnight closure of the lower lock.",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "Daytime reopening leaves the overnight closure in place."
+  },
+  {
+    "id": "F053",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "木版画回顾展导览.txt",
+        "text": "南苑本次回顾展呈现木版画原作64幅，另展出画家手稿19页。"
+      }
+    ],
+    "draft": "南苑回顾展展出了46幅木版画原作。",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "木版画数量是64幅，调换数字会改变数量。"
+  },
+  {
+    "id": "F054",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Reuse hub annual statement.txt",
+        "text": "The number of bottles returned to the reuse hub fell from 9,600 last year to 8,400 this year."
+      }
+    ],
+    "draft": "The hub received 1,200 fewer bottles than last year.",
+    "expected": "clean",
+    "kind": "trend",
+    "explanation": "The annual number fell by 1,200."
+  },
+  {
+    "id": "F055",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "木版画回顾展导览.txt",
+        "text": "南苑本次回顾展呈现木版画原作64幅，另展出画家手稿19页。"
+      }
+    ],
+    "draft": "南苑回顾展展出了64幅木版画原作。",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "木版画数量是64幅，调换数字会改变数量。"
+  },
+  {
+    "id": "F056",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bike share research brief.txt",
+        "text": "The survey covered annual pass holders only. Of those surveyed, 46% used the bikes to commute to work."
+      }
+    ],
+    "draft": "Of all bike share users, 46% used the bikes to commute to work.",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "Only annual pass holders were surveyed."
+  },
+  {
+    "id": "F057",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "播客平台用户分析.md",
+        "text": "使用章节跳转功能与更长的收听时长存在相关性，分析未控制节目本身的长度。"
+      }
+    ],
+    "draft": "平台发现，使用章节跳转功能与较长的收听时长相关。",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "相关性无法单独支持功能产生直接效果。"
+  },
+  {
+    "id": "F058",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Hillside land use hearing.txt",
+        "text": "At the hearing, residents called for a ban on new holiday rentals. The planning board recommended a licensing scheme instead."
+      }
+    ],
+    "draft": "Residents at the hearing asked for a ban on new holiday rentals.",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "Residents proposed the ban and the board favored licensing."
+  },
+  {
+    "id": "F059",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Portable light data sheet.txt",
+        "text": "The lamp runs for 18 hours in eco mode. At maximum brightness the same battery lasts four hours."
+      }
+    ],
+    "draft": "The lamp runs for 18 hours at maximum brightness.",
+    "expected": "review",
+    "kind": "condition",
+    "explanation": "Runtime depends on the brightness setting."
+  },
+  {
+    "id": "F060",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "藏品修复月报.md",
+        "text": "这个月修复组收到72件藏品，完成其中49件的修复，余下的仍在进行脱盐处理。"
+      },
+      {
+        "name": "上月展陈回顾.txt",
+        "text": "上月新展共展出72件馆藏陶器，另有少量木雕。"
+      }
+    ],
+    "draft": "本月送来的72件藏品均已修复完毕。",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "收件量和完成量不同。"
+  },
+  {
+    "id": "F061",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "星帆盒子新品发布会.md",
+        "text": "厂商宣称，新版投影盒的散热噪声已降低一半。现场没有演示噪声测试。"
+      }
+    ],
+    "draft": "据厂商介绍，新版投影盒的散热噪声已降低一半。",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "数据来自厂商声明，发布会未做现场测试。"
+  },
+  {
+    "id": "F062",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "回收计划问答.md",
+        "text": "新版回收服务不接受破损的锂电池，完好电池可交由指定网点处理。"
+      }
+    ],
+    "draft": "新版回收服务也接受破损的锂电池。",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "服务明确排除破损锂电池。"
+  },
+  {
+    "id": "F063",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Delivery pilot interview.txt",
+        "text": "A courier told the local paper that the new routing app saved her an hour per shift. The operator has not measured time savings."
+      }
+    ],
+    "draft": "A courier said the routing app saved her one hour per shift.",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "The hour was self-reported by one courier."
+  },
+  {
+    "id": "F064",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Museum loan agreement.txt",
+        "text": "The lender allows photographs for classroom use but does not allow commercial reproduction of the maps."
+      }
+    ],
+    "draft": "The lender permits teachers to photograph the maps for classroom use.",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "The agreement explicitly prohibits commercial use."
+  },
+  {
+    "id": "F065",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "高山观测站值班周报.txt",
+        "text": "本周观测站日均积雪深度由上周的21厘米降至17厘米，积雪最厚的地点仍在北坡。"
+      }
+    ],
+    "draft": "观测站日均积雪深度本周比上周增加了4厘米。",
+    "expected": "review",
+    "kind": "trend",
+    "explanation": "本周日均深度减少4厘米。"
+  },
+  {
+    "id": "F066",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Coastal ferry proposal.md",
+        "text": "The transit agency plans to launch weekend ferries next summer if the harbor permit comes through. The application is still pending."
+      }
+    ],
+    "draft": "The agency plans a weekend ferry service next summer, subject to a harbor permit.",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "The permit remains pending."
+  },
+  {
+    "id": "F067",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "保冷箱试验记录.md",
+        "text": "室温为22℃且全程不开盖时，保冷箱内温度可连续12小时保持在8℃以下。"
+      }
+    ],
+    "draft": "室温22℃、全程不开盖时，保冷箱能让箱内温度在12小时内维持在8℃以下。",
+    "expected": "clean",
+    "kind": "condition",
+    "explanation": "观察条件是全程不开盖。"
+  },
+  {
+    "id": "F068",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Coastal ferry proposal.md",
+        "text": "The transit agency plans to launch weekend ferries next summer if the harbor permit comes through. The application is still pending."
+      }
+    ],
+    "draft": "The agency has secured a harbor permit for next summer’s weekend ferry service.",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "The permit remains pending."
+  },
+  {
+    "id": "F069",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Portable light data sheet.txt",
+        "text": "The lamp runs for 18 hours in eco mode. At maximum brightness the same battery lasts four hours."
+      }
+    ],
+    "draft": "In eco mode, a charge powers the lamp for 18 hours.",
+    "expected": "clean",
+    "kind": "condition",
+    "explanation": "Runtime depends on the brightness setting."
+  },
+  {
+    "id": "F070",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "读者来信选编.md",
+        "text": "专栏作者认为，减少片头介绍或许能让更多听众听完整期节目。编辑部还没有试过这种调整。"
+      }
+    ],
+    "draft": "编辑部缩短片头后，整期节目的听完率已经提高。",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "作者表达设想，编辑部尚未实施。"
+  },
+  {
+    "id": "F071",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "北礁海图史料说明.txt",
+        "text": "地方志把这份手绘海图的作者记为船医顾远，后来的航海日志整理者则主张海图出自大副陆川。"
+      }
+    ],
+    "draft": "地方志记载这份手绘海图是大副陆川绘制的。",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "两份史料对作者的判断不同，地方志指向顾远。"
+  },
+  {
+    "id": "F072",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "School orchestra outlook.txt",
+        "text": "The orchestra director expects ticket sales to reach 900 by opening night. So far, 620 tickets have been sold."
+      }
+    ],
+    "draft": "The school orchestra has already sold 900 tickets.",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "The sales forecast exceeds the number actually sold."
+  },
+  {
+    "id": "F073",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "城市菜园观察笔记.txt",
+        "text": "本次观察发现，参加社区种植的居民自报邻里交往更频繁。研究没有排除原本就爱社交的人更愿意参加的可能。"
+      }
+    ],
+    "draft": "研究证实，社区种植使居民的邻里交往变得更频繁。",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "观察结果受参与者自我选择影响，无法确认因果。"
+  },
+  {
+    "id": "F074",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "社区改造采访摘录.txt",
+        "text": "一位沿街商户认为，步行街改造后周末客流明显增加。街道办尚未公布人流统计。"
+      }
+    ],
+    "draft": "街道办公布的统计显示，改造后步行街的周末客流明显增加。",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "客流变化源于商户观察，街道办尚未公布统计。"
+  },
+  {
+    "id": "F075",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Subtitling service terms.md",
+        "text": "Students can export videos without a watermark only while their campus subscription is active."
+      },
+      {
+        "name": "Alumni access guide.txt",
+        "text": "Former students can view their past projects after their campus subscription expires."
+      }
+    ],
+    "draft": "Students with an active campus subscription can export videos without a watermark.",
+    "expected": "clean",
+    "kind": "condition",
+    "explanation": "The entitlement ends when the campus subscription expires."
+  },
+  {
+    "id": "F076",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "港区运营季报.md",
+        "text": "本季内河港集装箱吞吐量同比增长9%，环比下降3%。"
+      },
+      {
+        "name": "货运铁路季报.md",
+        "text": "铁路专用线本季货运量环比增长9%。"
+      }
+    ],
+    "draft": "内河港本季集装箱吞吐量比上一季度增长9%。",
+    "expected": "review",
+    "kind": "trend",
+    "explanation": "同比和环比采用不同基期，环比实际下降。"
+  },
+  {
+    "id": "F077",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "城际列车改签须知.txt",
+        "text": "只有在发车前两小时以上办理的首次改签才免手续费，临近发车时按票价的5%收费。"
+      }
+    ],
+    "draft": "旅客在发车前半小时首次改签也可免手续费。",
+    "expected": "review",
+    "kind": "condition",
+    "explanation": "首次免费改签需满足提前时间限制。"
+  },
+  {
+    "id": "F078",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Community website retrospective.md",
+        "text": "Donations went up after the homepage redesign, which coincided with the launch of a fundraising campaign. The team could not isolate the effect of either change."
+      }
+    ],
+    "draft": "Donations rose after the homepage redesign and the launch of a fundraising campaign.",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "The team could not separate the effects of the two changes."
+  },
+  {
+    "id": "F079",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "学徒留任跟踪报告.txt",
+        "text": "去年学徒留任率为50%，今年为60%。两年均在入职满一年时统计。"
+      }
+    ],
+    "draft": "今年学徒留任率较去年相对增长了10%。",
+    "expected": "review",
+    "kind": "trend",
+    "explanation": "从50%至60%是提高10个百分点，相对增长20%。"
+  },
+  {
+    "id": "F080",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "民宿协会秋季展望.txt",
+        "text": "协会预计，秋季山居民宿的入住率将超过八成，最终数据要等到入冬后才能汇总。"
+      }
+    ],
+    "draft": "协会公布的最终数据显示，山居民宿秋季入住率已超过八成。",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "入住率属于预测，数据尚未汇总。"
+  },
+  {
+    "id": "F081",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Canal authority notice.txt",
+        "text": "The authority has not lifted the overnight closure of the lower lock. Daytime traffic resumed on Friday."
+      }
+    ],
+    "draft": "The lower lock remains closed overnight.",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "Daytime reopening leaves the overnight closure in place."
+  },
+  {
+    "id": "F082",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Subtitling service terms.md",
+        "text": "Students can export videos without a watermark only while their campus subscription is active."
+      },
+      {
+        "name": "Alumni access guide.txt",
+        "text": "Former students can view their past projects after their campus subscription expires."
+      }
+    ],
+    "draft": "Students can still export videos without a watermark after their campus subscription expires.",
+    "expected": "review",
+    "kind": "condition",
+    "explanation": "The entitlement ends when the campus subscription expires."
+  },
+  {
+    "id": "F083",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "实验设备更新答疑.txt",
+        "text": "学院拟于明年增设两间声学实验室，目前仍在等待经费审批。"
+      }
+    ],
+    "draft": "学院已获批明年增设两间声学实验室的经费。",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "计划待批，不能写成经费获批。"
+  },
+  {
+    "id": "F084",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Seed bank catalogue.md",
+        "text": "The seed bank holds 218 varieties of barley and 128 varieties of rye."
+      }
+    ],
+    "draft": "The seed bank holds 218 varieties of rye.",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "The larger figure refers to barley."
+  },
+  {
+    "id": "F085",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Hillside land use hearing.txt",
+        "text": "At the hearing, residents called for a ban on new holiday rentals. The planning board recommended a licensing scheme instead."
+      }
+    ],
+    "draft": "The planning board recommended a ban on new holiday rentals.",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "Residents proposed the ban and the board favored licensing."
+  },
+  {
+    "id": "F086",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "星帆盒子新品发布会.md",
+        "text": "厂商宣称，新版投影盒的散热噪声已降低一半。现场没有演示噪声测试。"
+      }
+    ],
+    "draft": "现场测试证实，新版投影盒的散热噪声已降低一半。",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "数据来自厂商声明，发布会未做现场测试。"
+  },
+  {
+    "id": "F087",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "城市菜园观察笔记.txt",
+        "text": "本次观察发现，参加社区种植的居民自报邻里交往更频繁。研究没有排除原本就爱社交的人更愿意参加的可能。"
+      }
+    ],
+    "draft": "参与社区种植的居民报告了更频繁的邻里交往。",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "观察结果受参与者自我选择影响，无法确认因果。"
+  },
+  {
+    "id": "F088",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "河谷林地论文摘要.txt",
+        "text": "林地样方中，地衣覆盖率越高，土壤湿度往往也越高。现有数据无法判断两者之间的因果方向。"
+      }
+    ],
+    "draft": "论文证实，提高地衣覆盖率会使林地土壤更加湿润。",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "数据未确定地衣与湿度之间的因果方向。"
+  },
+  {
+    "id": "F089",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Online course analytics.md",
+        "text": "Course completion rose from 40% in the first cohort to 48% in the second cohort."
+      }
+    ],
+    "draft": "The course completion rate rose by 20 percentage points between cohorts.",
+    "expected": "review",
+    "kind": "trend",
+    "explanation": "A relative increase of 20% corresponds to eight percentage points here."
+  },
+  {
+    "id": "F090",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "滨湖湿地春季记录.txt",
+        "text": "调查队仅在东岸的三块样地布设相机，整个春季共记录到16种鸟类。"
+      }
+    ],
+    "draft": "今春覆盖滨湖湿地全境的相机调查共记录到16种鸟类。",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "观测点仅在东岸，未覆盖全境。"
+  },
+  {
+    "id": "F091",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "滨湖湿地春季记录.txt",
+        "text": "调查队仅在东岸的三块样地布设相机，整个春季共记录到16种鸟类。"
+      }
+    ],
+    "draft": "调查队在东岸三块样地的相机今春拍到了16种鸟类。",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "观测点仅在东岸，未覆盖全境。"
+  },
+  {
+    "id": "F092",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Sound archive index.md",
+        "text": "The restored audio edition includes the panel discussion. It does not include the audience questions."
+      }
+    ],
+    "draft": "The restored audio edition includes the audience questions.",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "The audience segment is explicitly excluded."
+  },
+  {
+    "id": "F093",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "移动端更新日志.txt",
+        "text": "新版移动端支持离线播放缓存素材，新增字幕字色选择器。"
+      },
+      {
+        "name": "剪辑平台帮助文档.md",
+        "text": "桌面版支持在断网时导出字幕。移动版必须联网才能完成同一操作。"
+      }
+    ],
+    "draft": "用户离线时仍可通过移动版导出字幕。",
+    "expected": "review",
+    "kind": "condition",
+    "explanation": "断网导出仅明确支持桌面版。"
+  },
+  {
+    "id": "F094",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Delivery pilot interview.txt",
+        "text": "A courier told the local paper that the new routing app saved her an hour per shift. The operator has not measured time savings."
+      }
+    ],
+    "draft": "The operator measured a saving of one hour per shift from the routing app.",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "The hour was self-reported by one courier."
+  },
+  {
+    "id": "F095",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "古桥养护通告.txt",
+        "text": "周末施工期间车辆禁止通行，行人仍可从古桥东侧步道通过。"
+      }
+    ],
+    "draft": "周末施工时，行人可以走古桥东侧步道。",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "施工禁行针对车辆，行人有可用步道。"
+  },
+  {
+    "id": "F096",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Migrant birds field report.txt",
+        "text": "Researchers found a correlation between brighter nighttime lighting and earlier singing in migrant birds. Noise levels also varied between sites."
+      }
+    ],
+    "draft": "Researchers proved that brighter nighttime lighting causes migrant birds to sing earlier.",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "A correlation across sites does not establish a causal effect."
+  }
+]

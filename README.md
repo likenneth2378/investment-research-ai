@@ -1,23 +1,23 @@
 # Trace · 溯证
 
-**[在线核对一篇稿件 · Try Trace](https://trace-evidence-reader.likenn2378.chatgpt.site)**　[English screenshot](docs/trace-review-en.jpg) · [中文指南](docs/guide-zh.md) · [评测结果](docs/evaluation.md)
+**[在线核对一篇稿件 · Try Trace](https://trace-evidence-reader.likenn2378.chatgpt.site)**　[PDF 核对示例](docs/trace-pdf-review.jpg) · [English screenshot](docs/trace-review-en.jpg) · [中文指南](docs/guide-zh.md) · [评测结果](docs/evaluation.md)
 
 原文只调查了**城市居民**，摘要却写成了**全国**。数字没变，结论变了。
 
-点开示例，选中「全国」「每周」或「已经」，对照原文再改稿。也可以直接粘贴自己的文章和参考材料。无需安装，无需 API Key。
+点一下「全国」，就能看到它漏掉的调查范围。选「核对新稿」，粘贴自己的稿件，打开 PDF 或文本材料，即可逐句对照。无需安装或 API Key。
 
 [![Trace 审稿界面。点击稿件中的“全国”，右侧显示调查仅限城市居民的原文、文件名和行号。](docs/trace-review.jpg)](https://trace-evidence-reader.likenn2378.chatgpt.site)
 
-**Check a draft against its sources.** Select a highlighted phrase, read the passage in context, then revise or keep the sentence. Switch to **English** in the top bar. Try a survey, a product test or a company's patent disclosure.
+**Check a draft against its sources.** Switch to **English**. Select a highlight to see the passage and page or line number. Choose **Every sentence** to review unmarked text too. Revise, keep or export your work.
 
-The browser reviewer uses local rules. It can miss changes and flag valid paraphrases. It makes no model calls or web searches. Export before refreshing. For offline use, [download Trace.html](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/Trace.html) and open it in a browser.
+The browser compares text locally, without model calls or web searches. It [missed 31 of 52 misleading rewrites](docs/evaluation.md) in a small paired test. Check important claims yourself. Refresh recovery is optional and keeps one plain-text draft and its sources in this tab. For offline text review, [download Trace.html](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/Trace.html) and open it in a browser.
 
 ## Choose a workspace
 
 | I want to… | Start here |
 | --- | --- |
-| Check a summary, article or script against up to ten sources | [Browser reviewer](https://trace-evidence-reader.likenn2378.chatgpt.site) · paste text or open UTF-8 TXT / Markdown |
-| Read PDF, Word or slides, save notes, compare documents and check public evidence | [Full local workspace](#full-local-workspace) · optional AI and search |
+| Check a summary, article or script against up to ten sources | [Browser reviewer](https://trace-evidence-reader.likenn2378.chatgpt.site) · paste text or open PDF references, UTF-8 TXT or Markdown |
+| Manage projects with PDF, Word or slides, save notes, compare documents and check public evidence | [Full local workspace](#full-local-workspace) · optional AI and search |
 | Revisit an investment memo or export a diligence PDF | [Original investment workflow](#original-investment-workflow) |
 
 ## Full local workspace
@@ -92,12 +92,13 @@ Choose **Classic investment workspace** in the sidebar to keep Snapshot, Researc
 
 ## Development
 
-The public reviewer is a single file. Edit [reviewer/](reviewer/), then run the commands below from the repository root. Python builds the bundle and Node.js runs the developer tests. Neither is needed to open the finished file.
+The [browser reviewer](reviewer/) has two builds. The self-contained HTML works offline with text. The hosted site loads PDF.js from the same origin when you select a PDF. See [build instructions and storage rules](reviewer/README.md). Run checks from the repository root.
 
 ```bash
 python reviewer/build.py
 node --test reviewer/*.test.mjs
-node reviewer/evaluate.mjs heldout
+node reviewer/evaluate.mjs challenge
+node reviewer/evaluate.mjs validation
 ```
 
 See [evaluation and failure cases](docs/evaluation.md) for the frozen benchmark. For the full workspace, run these checks in the local environment.
@@ -111,7 +112,7 @@ ruff format --check .
 python benchmark.py
 ```
 
-The tests run offline with synthetic fixtures. The [benchmark protocol](docs/audit.md) separates local parsing from model latency. The optional `python smoke_public.py` fetches three fixed public examples and never uses an API key.
+The tests run offline with synthetic fixtures and short public excerpts. The [benchmark protocol](docs/audit.md) separates local parsing from model latency. The optional `python smoke_public.py` fetches three fixed public examples and never uses an API key.
 
 | Path | Responsibility |
 | --- | --- |

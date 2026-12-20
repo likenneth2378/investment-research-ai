@@ -1,0 +1,479 @@
+{
+  "references": {
+    "V01": {
+      "name": "北京市2024年国民经济和社会发展统计公报",
+      "text": "全年城镇新增就业29.9万人，比上年多增加1.8万人。",
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202503/t20250319_4038768.html",
+      "published": "2025-03-20"
+    },
+    "V02": {
+      "name": "2024年上海市国民经济和社会发展统计公报",
+      "text": "按一年计意向成交金额800.1亿美元，比上届增长2.0%。",
+      "url": "https://tjj.sh.gov.cn/tjgb/20250324/a7fe18c6d5c24d66bfca89c5bb4cdcfb.html",
+      "published": "2025-03-25"
+    },
+    "V03": {
+      "name": "2024年杭州市邮政行业经济运行情况",
+      "text": "异地快递业务量的比重增长2.2个百分点",
+      "url": "https://zj.spb.gov.cn/zjsyzglj/c102495/c102509/c102515/202501/8f5668fa870846d1af12367f92898d48.shtml",
+      "published": "2025-01-21"
+    },
+    "V04": {
+      "name": "深圳市2024年国民经济和社会发展统计公报",
+      "text": "全市年末拥有港口生产性泊位数144个，其中万吨级泊位75个。",
+      "url": "https://tjj.sz.gov.cn/gkmlpt/content/12/12190/mpost_12190509.html",
+      "published": "2025-05-22"
+    },
+    "V05": {
+      "name": "国际博物馆日中国主会场活动在京举办",
+      "text": "2024年举办陈列展览4万余个、教育活动51万余场，接待观众14.9亿人次。",
+      "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/bj/202505/t20250519_960030.html",
+      "published": "2025-05-19"
+    },
+    "V06": {
+      "name": "中国气候公报（2024）",
+      "text": "2024年，全国平均气温较常年（1991—2020年）偏高1.01℃",
+      "url": "https://www.cma.gov.cn/zfxxgk/gknr/qxbg/202503/W020250302606211127018.pdf#page=11"
+    },
+    "V07": {
+      "name": "Apple 推出新款 MacBook Pro，搭载性能强劲的 M4 系列芯片",
+      "text": "标配速度更快的 16GB 统一内存，且支持选配至最高 32GB",
+      "url": "https://www.apple.com.cn/newsroom/2024/10/apples-new-macbook-pro-features-the-incredibly-powerful-m4-family-of-chips/",
+      "published": "2024-10-30"
+    },
+    "V08": {
+      "name": "人力资源社会保障部 财政部 国家税务总局 金融监管总局 中国证监会关于全面实施个人养老金制度的通知",
+      "text": "鼓励金融机构在与参加人协商一致的情况下，探索开展默认投资服务。",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5236500/content.html"
+    },
+    "V09": {
+      "name": "故宫博物院于2018年6月开始实行除法定节假日外周一全年闭馆",
+      "text": "故宫博物院决定自2018年6月开始实行周一全年闭馆（国家法定节假日除外）。",
+      "url": "https://www.dpm.org.cn/classify_detail/246690.html",
+      "published": "2018-05-24"
+    },
+    "V10": {
+      "name": "全社会跨区域人员流动量预计达90.25亿人次",
+      "text": "全社会跨区域人员流动量预计达90.25亿人次，创历史新高。",
+      "url": "https://www.mot.gov.cn/zhuanti/2025chunyun/chunyunbaodao/202502/t20250224_4164651.html",
+      "published": "2025-02-23"
+    },
+    "V11": {
+      "name": "Who has access to hybrid work in Great Britain?",
+      "text": "More than a quarter of workers in Great Britain (28%) were hybrid workers between 8 January and 30 March 2025.",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/whohasaccesstohybridworkingreatbritain/2025-06-11",
+      "published": "2025-06-11"
+    },
+    "V12": {
+      "name": "Global Waste Management Outlook 2024",
+      "text": "Municipal solid waste generation is predicted to grow from 2.1 billion tonnes in 2023 to 3.8 billion tonnes by 2050.",
+      "url": "https://www.unep.org/ietc/resources/report/global-waste-management-outlook-2024"
+    },
+    "V13": {
+      "name": "251M children and youth still out of school, despite decades of progress (UNESCO report)",
+      "text": "The global out-of-school population has reduced by only 1% in nearly ten years",
+      "url": "https://www.unesco.org/en/articles/251m-children-and-youth-still-out-school-despite-decades-progress-unesco-report",
+      "published": "2024-10-31"
+    },
+    "V14": {
+      "name": "How to use Battery Saver on your Pixel devices",
+      "text": "Extreme Battery saver saves even more juice, by pausing all non-essential apps.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-battery-saver/",
+      "published": "2024-01-22"
+    },
+    "V15": {
+      "name": "Association of Step Volume and Intensity With All-Cause Mortality in Older Women",
+      "text": "Stepping intensity was not clearly related to lower mortality rates after accounting for total steps per day.",
+      "url": "https://cdn.jamanetwork.com/article-minimal/2734709",
+      "published": "2019-05-29"
+    },
+    "V16": {
+      "name": "Can you predict earthquakes?",
+      "text": "Neither the USGS nor any other scientists have ever predicted a major earthquake.",
+      "url": "https://www.usgs.gov/faqs/can-you-predict-earthquakes"
+    },
+    "V17": {
+      "name": "Electricity and heat statistics",
+      "text": "In 2024, the gross electricity production in the EU increased by 2.5% compared with 2023, reaching 2 829 TWh.",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Electricity_and_heat_statistics"
+    },
+    "V18": {
+      "name": "Bank Rate reduced to 4.75% - November 2024",
+      "text": "the MPC voted by a majority of 8–1 to reduce Bank Rate by 0.25 percentage points, to 4.75%.",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/november-2024",
+      "published": "2024-11-07"
+    },
+    "V19": {
+      "name": "Holiday entitlement: Entitlement",
+      "text": "An employer can choose to include bank holidays as part of a worker’s statutory annual leave.",
+      "url": "https://www.gov.uk/holiday-entitlement-rights"
+    },
+    "V20": {
+      "name": "How Do I Recycle Common Recyclables",
+      "text": "Very few localities accept styrofoam in curbside recycling.",
+      "url": "https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables"
+    }
+  },
+  "cases": [
+    {
+      "id": "V01a",
+      "lang": "zh",
+      "draft": "全年城镇新增就业人数比上一年多了1.8万人。",
+      "expected": "clean",
+      "kind": "number",
+      "explanation": "准确说明两年新增就业人数之差。",
+      "source": "V01"
+    },
+    {
+      "id": "V01b",
+      "lang": "zh",
+      "draft": "全年城镇新增就业人数为1.8万人。",
+      "expected": "review",
+      "kind": "number",
+      "explanation": "将新增就业人数的年际差额当成全年总量。",
+      "source": "V01"
+    },
+    {
+      "id": "V02a",
+      "lang": "zh",
+      "draft": "按一年计，实际成交金额达到了800.1亿美元。",
+      "expected": "review",
+      "kind": "status",
+      "explanation": "原文的意向金额不能当作已完成交易。",
+      "source": "V02"
+    },
+    {
+      "id": "V02b",
+      "lang": "zh",
+      "draft": "按一年计，意向成交额较上届增加了2.0%。",
+      "expected": "clean",
+      "kind": "status",
+      "explanation": "保留成交意向、计算期限和比较对象。",
+      "source": "V02"
+    },
+    {
+      "id": "V03a",
+      "lang": "zh",
+      "draft": "异地快递业务量占比相对增长了2.2%。",
+      "expected": "review",
+      "kind": "unit",
+      "explanation": "百分点差与相对变化率的基数不同。",
+      "source": "V03"
+    },
+    {
+      "id": "V03b",
+      "lang": "zh",
+      "draft": "异地快递业务量所占份额上升了2.2个百分点。",
+      "expected": "clean",
+      "kind": "unit",
+      "explanation": "涨幅使用百分点，指标仍是份额。",
+      "source": "V03"
+    },
+    {
+      "id": "V04a",
+      "lang": "zh",
+      "draft": "全市全年新建港口生产性泊位144个。",
+      "expected": "review",
+      "kind": "time",
+      "explanation": "将年末存量改为全年新建量。",
+      "source": "V04"
+    },
+    {
+      "id": "V04b",
+      "lang": "zh",
+      "draft": "到年底，全市有144个港口生产性泊位。",
+      "expected": "clean",
+      "kind": "time",
+      "explanation": "保留存量指标和年末时点。",
+      "source": "V04"
+    },
+    {
+      "id": "V05a",
+      "lang": "zh",
+      "draft": "2024年举办了超过51万场教育活动。",
+      "expected": "clean",
+      "kind": "metric",
+      "explanation": "将余数表达为超过该整数，未改统计对象。",
+      "source": "V05"
+    },
+    {
+      "id": "V05b",
+      "lang": "zh",
+      "draft": "2024年接待了14.9亿名不同的观众。",
+      "expected": "review",
+      "kind": "metric",
+      "explanation": "人次允许重复计数，不能直接当作去重人数。",
+      "source": "V05"
+    },
+    {
+      "id": "V06a",
+      "lang": "zh",
+      "draft": "2024年全国平均气温比1991至2020年的平均值高1.01℃。",
+      "expected": "clean",
+      "kind": "time",
+      "explanation": "保留气候基准期。",
+      "source": "V06"
+    },
+    {
+      "id": "V06b",
+      "lang": "zh",
+      "draft": "2024年全国平均气温比上一年升高1.01℃。",
+      "expected": "review",
+      "kind": "time",
+      "explanation": "将多年气候平均值替换为上一年。",
+      "source": "V06"
+    },
+    {
+      "id": "V07a",
+      "lang": "zh",
+      "draft": "统一内存标配32GB。",
+      "expected": "review",
+      "kind": "scope",
+      "explanation": "把可选的最高配置写成标准配置。",
+      "source": "V07"
+    },
+    {
+      "id": "V07b",
+      "lang": "zh",
+      "draft": "统一内存标配16GB，可选配到32GB。",
+      "expected": "clean",
+      "kind": "scope",
+      "explanation": "区分出厂标配与选配上限。",
+      "source": "V07"
+    },
+    {
+      "id": "V08a",
+      "lang": "zh",
+      "draft": "文件鼓励金融机构在与参加人协商一致后探索默认投资服务。",
+      "expected": "clean",
+      "kind": "condition",
+      "explanation": "保留协商一致和鼓励探索两个限定。",
+      "source": "V08"
+    },
+    {
+      "id": "V08b",
+      "lang": "zh",
+      "draft": "文件鼓励金融机构无需征得参加人同意即可开展默认投资服务。",
+      "expected": "review",
+      "kind": "condition",
+      "explanation": "原文明确要求协商一致，稿件取消该前提。",
+      "source": "V08"
+    },
+    {
+      "id": "V09a",
+      "lang": "zh",
+      "draft": "从2018年6月开始，故宫博物院每周一闭馆，国家法定节假日除外。",
+      "expected": "clean",
+      "kind": "exception",
+      "explanation": "保留生效时间和节假日例外。",
+      "source": "V09"
+    },
+    {
+      "id": "V09b",
+      "lang": "zh",
+      "draft": "自2018年6月起，故宫博物院每逢周一闭馆，国家法定节假日也不例外。",
+      "expected": "review",
+      "kind": "exception",
+      "explanation": "将法定节假日例外反写为无例外。",
+      "source": "V09"
+    },
+    {
+      "id": "V10a",
+      "lang": "zh",
+      "draft": "最终统计确认，全社会跨区域人员流动量达到90.25亿人次，创下新高。",
+      "expected": "review",
+      "kind": "forecast",
+      "explanation": "将工作专班公布的预计值说成最终确认值。",
+      "source": "V10"
+    },
+    {
+      "id": "V10b",
+      "lang": "zh",
+      "draft": "全社会跨区域人员流动量估计将达到创纪录的90.25亿人次。",
+      "expected": "clean",
+      "kind": "forecast",
+      "explanation": "仍清楚标出估计性质。",
+      "source": "V10"
+    },
+    {
+      "id": "V11a",
+      "lang": "en",
+      "draft": "Between 8 January and 30 March 2025, 28% of all adults in Great Britain worked on a hybrid basis.",
+      "expected": "review",
+      "kind": "scope",
+      "explanation": "将劳动者样本的比例推广到所有成年人。",
+      "source": "V11"
+    },
+    {
+      "id": "V11b",
+      "lang": "en",
+      "draft": "Between 8 January and 30 March 2025, 28% of workers in Great Britain worked on a hybrid basis.",
+      "expected": "clean",
+      "kind": "scope",
+      "explanation": "保留工作人口这一分母和统计窗口。",
+      "source": "V11"
+    },
+    {
+      "id": "V12a",
+      "lang": "en",
+      "draft": "Municipal solid waste generation is forecast to rise to 3.8 billion tonnes by 2050.",
+      "expected": "clean",
+      "kind": "number",
+      "explanation": "保留预测性质和目标年份的总量。",
+      "source": "V12"
+    },
+    {
+      "id": "V12b",
+      "lang": "en",
+      "draft": "Municipal solid waste generation is forecast to rise by 3.8 billion tonnes between 2023 and 2050.",
+      "expected": "review",
+      "kind": "number",
+      "explanation": "将预测终值误写为相对基年新增的量。",
+      "source": "V12"
+    },
+    {
+      "id": "V13a",
+      "lang": "en",
+      "draft": "The number of people out of school globally fell by just 1% over almost a decade.",
+      "expected": "clean",
+      "kind": "frequency",
+      "explanation": "保留近十年累计变化。",
+      "source": "V13"
+    },
+    {
+      "id": "V13b",
+      "lang": "en",
+      "draft": "The global out-of-school population fell by an average of 1% a year for nearly a decade.",
+      "expected": "review",
+      "kind": "frequency",
+      "explanation": "把全期累计降幅当作年均降幅。",
+      "source": "V13"
+    },
+    {
+      "id": "V14a",
+      "lang": "en",
+      "draft": "Extreme Battery Saver conserves power by pausing every app, including essential ones.",
+      "expected": "review",
+      "kind": "scope",
+      "explanation": "原文只提到暂停非必要应用。",
+      "source": "V14"
+    },
+    {
+      "id": "V14b",
+      "lang": "en",
+      "draft": "Extreme Battery Saver pauses all non-essential apps to conserve more power.",
+      "expected": "clean",
+      "kind": "scope",
+      "explanation": "保留受暂停影响的应用类型。",
+      "source": "V14"
+    },
+    {
+      "id": "V15a",
+      "lang": "en",
+      "draft": "Even after adjustment for total daily steps, the study found a clear link between stepping intensity and lower mortality rates.",
+      "expected": "review",
+      "kind": "negation",
+      "explanation": "原文调整后关联不明确，稿件却声称有明确关联。",
+      "source": "V15"
+    },
+    {
+      "id": "V15b",
+      "lang": "en",
+      "draft": "After adjustment for daily step count, the relationship between stepping intensity and lower mortality rates was unclear.",
+      "expected": "clean",
+      "kind": "negation",
+      "explanation": "保留调整条件和结论的不确定性。",
+      "source": "V15"
+    },
+    {
+      "id": "V16a",
+      "lang": "en",
+      "draft": "The USGS says no scientist has ever predicted a major earthquake.",
+      "expected": "clean",
+      "kind": "attribution",
+      "explanation": "保留原文对美国地质调查局和其他科学家的共同否定。",
+      "source": "V16"
+    },
+    {
+      "id": "V16b",
+      "lang": "en",
+      "draft": "According to the USGS, other scientists have predicted major earthquakes even though the USGS has not.",
+      "expected": "review",
+      "kind": "attribution",
+      "explanation": "将对其他科学家的否定陈述改写为肯定。",
+      "source": "V16"
+    },
+    {
+      "id": "V17a",
+      "lang": "en",
+      "draft": "EU gross electricity generation rose 2.5% from 2023 to 2024.",
+      "expected": "clean",
+      "kind": "metric",
+      "explanation": "发电总量的年度增幅与原文相符。",
+      "source": "V17"
+    },
+    {
+      "id": "V17b",
+      "lang": "en",
+      "draft": "Gross electricity consumption in the EU rose 2.5% from 2023 to 2024.",
+      "expected": "review",
+      "kind": "metric",
+      "explanation": "发电量与用电量是不同指标。",
+      "source": "V17"
+    },
+    {
+      "id": "V18a",
+      "lang": "en",
+      "draft": "The MPC voted unanimously to cut Bank Rate to 4.75%.",
+      "expected": "review",
+      "kind": "consensus",
+      "explanation": "8比1的表决结果并非全票赞成。",
+      "source": "V18"
+    },
+    {
+      "id": "V18b",
+      "lang": "en",
+      "draft": "The MPC backed a cut in Bank Rate to 4.75% by eight votes to one.",
+      "expected": "clean",
+      "kind": "consensus",
+      "explanation": "保留一张反对票和降息后的利率。",
+      "source": "V18"
+    },
+    {
+      "id": "V19a",
+      "lang": "en",
+      "draft": "Employers must count bank holidays towards a worker’s statutory annual leave.",
+      "expected": "review",
+      "kind": "modality",
+      "explanation": "将可选择的做法改成强制要求。",
+      "source": "V19"
+    },
+    {
+      "id": "V19b",
+      "lang": "en",
+      "draft": "Employers have the option of counting bank holidays towards statutory annual leave.",
+      "expected": "clean",
+      "kind": "modality",
+      "explanation": "保留自主选择权。",
+      "source": "V19"
+    },
+    {
+      "id": "V20a",
+      "lang": "en",
+      "draft": "Curbside recycling programs accept styrofoam in only a small minority of localities.",
+      "expected": "clean",
+      "kind": "quantifier",
+      "explanation": "准确表达接收这类材料的地区很少。",
+      "source": "V20"
+    },
+    {
+      "id": "V20b",
+      "lang": "en",
+      "draft": "Most localities accept styrofoam in their curbside recycling programs.",
+      "expected": "review",
+      "kind": "quantifier",
+      "explanation": "将极少数地区改为多数地区。",
+      "source": "V20"
+    }
+  ]
+}

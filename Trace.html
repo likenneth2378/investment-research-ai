@@ -175,6 +175,32 @@ footer button,footer a{font-size:.775rem}footer{justify-content:center;column-ga
   #progress svg{display:none}
   #counter{font-size:.76rem;margin-right:1px}
 }
+#paperMeta{flex-wrap:wrap}
+.recovery{padding:0 5px;font-size:.82rem;color:var(--green);min-height:24px}
+#paperMeta .recovery svg{color:inherit;width:15px}
+.remember{display:flex;align-items:center;gap:9px;font-size:.94rem;color:var(--ink);cursor:pointer}
+.remember input{width:16px;height:16px;accent-color:var(--primary);padding:0;margin:0}
+#inside p.fileNotice{font-size:.84rem;color:#485771}
+#inside .error{white-space:pre-line}
+.readStatus{font-size:.88rem;color:var(--primary)}
+#inside .fields button{font-size:.88rem}
+#progress{border-radius:8px;gap:0;padding:3px;background:#eef1f7}
+#progress button{min-height:30px;padding:5px 12px;width:auto;min-width:0;font-size:.875rem;font-weight:500;border:none;background:none;white-space:nowrap;color:var(--soft)}
+#progress button[aria-pressed=true]{background:white;font-weight:600;box-shadow:0 1px 4px #293e7314;color:#3844bd;border-radius:6px}
+#progress button:hover{color:var(--primary)}
+#progress button:focus-visible{position:relative;z-index:1}
+@media(max-width:1024px){
+  .stepper{gap:5px;flex-wrap:wrap}
+  #progress button{font-size:.825rem;padding-inline:7px}
+  #counter{margin-right:1px}
+}
+@media(max-width:380px){
+  #progress button{font-size:.8rem;padding:4px 6px}
+  .stepper>button{width:29px}
+  .stepper{gap:3px}
+  html[lang=en] #progress{width:100%}
+  html[lang=en] #progress button{flex:1}
+}
 </style>
 </head>
 <body>
@@ -209,7 +235,375 @@ footer button,footer a{font-size:.775rem}footer{justify-content:center;column-ga
 <noscript>请启用 JavaScript。 Enable JavaScript to compare your text.</noscript>
 <script id="preload" type="application/json">null</script>
 <script type="module">
-const inspectDraft = (()=>{
+const checkBindings = (()=>{
+/*
+ * Check a figure against competing slots in one sentence. Require a unique
+ * match for both the printed figure and a separate contextual cue. The first
+ * clause often supplies a shared subject, so a missing cue is not a mismatch.
+ */
+const splitSlots = /(，|,(?!\d{3}(?!\d))|[;；]|\b(?:and|whereas|while|but|versus|compared with|compared to)\b)/iu;
+const periodCue = /(?:19|20)\d\d年|第?[一二三四1-4]季度|(?:星期|周|礼拜)[一二三四五六日天]|(?:\d{1,2}|[一二三四五六七八九十]{1,2})月|今年|去年|上年|本年|前年|本周|上周|本月|上月|\b(?:19\d\d|20\d\d|q[1-4]|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)\b/giu;
+const figures = /\d+(?:,\d{3})*(?:\.\d+)?(?:\s*(?:%|percent\b|年|月|日|(?:万亿|千|万|亿)?(?:人次|人|件|份|项|元|家|次|名|场|台|部|辆|门|本)|万亿|万|亿|千))?/giu;
+const partCue = /其中|之中|当中|包括|有[\d.,]+.{0,3}属于|\b(?:of which|of whom|of these|including|among them|out of)\b/i;
+const overallCue = /总计|一共|总共|合计|总数|总量|共有|\b(?:in total|total of|overall|altogether)\b/i;
+const groupCue = /全部|全体|所有|总体|\b(?:all|overall|entire|every)\b/i;
+const stopWords = new Set('the and with from among these those some only over this that were are been about had has also other more than which into they their out them for its first last both our his her who most one total'.split(' '));
+
+// Cues are ordered by specificity. In particular, "repaired" should take
+// precedence over the name of the workshop that collected all the bikes.
+const events = [
+  /开始|启动|开通|开工|\b(?:began|begins?|started|starts?|commenced)\b/i,
+  /开放|开业|开幕|开馆|\b(?:opens?|opening|opened)\b/i,
+  /收到|受理|收取|接收|\b(?:received|accepted)\b/i,
+  /批准|获批|通过|审批|\b(?:approved|passed)\b/i,
+  /拒收|拒绝|否决|驳回|\b(?:refused|denied|rejected)\b/i,
+  /成立|创办|设立|\b(?:founded|established)\b/i,
+  /上线|上市|推出|\b(?:launched|released)\b/i,
+  /确认|核实|\b(?:confirmed|verified)\b/i,
+  /签署|签订|\bsigned\b/i,
+  /提交|递交|申请了|\b(?:submitted|applied)\b/i,
+  /完成|完工|竣工|\b(?:finished|completed)\b/i,
+  /发布|宣布|公布|\b(?:published|announced)\b/i,
+  /(?:修复|修好|维修)(?!组|队|班|部门|中心|机构|师|人员)|\b(?:restored|repaired|fixed)\b/i,
+  /招生|招录|招收|录取|新入学|\b(?:admitted|new entrants)\b/i,
+  /在读|在校生|在校学生|\b(?:student body|currently enrolled)\b/i,
+  /毕业|结业|\b(?:graduates?|graduated)\b/i,
+  /(?:登记|注册|报名)(?!表|单|费|处|材料|文件)|\b(?:registered|signed up)\b/i,
+  /到场|参会|出席|\b(?:attended|attendance)\b/i,
+  /交付|送达|\bdelivered\b/i,
+  /售出|卖出|销售|\bsold\b/i,
+  /生产|制造|\b(?:produced|manufactured)\b/i,
+];
+
+// Compare reporting bases independently of the reporting period. A rate
+// can describe the same month but use a different month as its baseline.
+const realTerms=/扣除(?:物价|价格|通胀)(?:变动|变化|上涨)?(?:因素|影响)?(?:之?后)?|剔除(?:物价|价格|通胀)(?:因素|影响)?(?:之?后)?|按不变价(?:格)?(?:计算)?|经通胀调整后?|\b(?:adjusted for inflation|in constant prices|in real terms|inflation[- ]adjusted)\b/i;
+const monthNames='january february march april may june july august september october november december'.split(' ');
+function reportingBasis(text,dates){
+  const nominal=/名义|按现价|\b(?:nominal|current prices)\b/i.test(text);
+  const real=realTerms.test(text)||/实际(?:增长|增速|下降|减少|收入)|\breal (?:growth|increase|decline|income)\b/i.test(text);
+  const annual=/同比|比(?:上年|去年)(?:同期|同月)?|\b(?:year[- ](?:over|on)[- ]year|yoy|a year (?:earlier|ago)|same .{1,12} last year|from \w+ last year)\b/i.test(text);
+  let sequential=/环比|(?:比|较|相比)上(?:一|个)?(?:个月|月|周|季(?:度)?|期)|\b(?:(?:quarter|month|week)[- ](?:over|on)[- ](?:quarter|month|week)|mom|qoq|from (?:the )?(?:previous|last) (?:month|quarter|week))\b/i.test(text);
+  if(!annual&&dates.length===2){
+    const [now,base]=dates.map(d=>monthNames.indexOf(d[0]));
+    if(base>=0&&now===(base+1)%12&&/\bfrom\b/i.test(text))sequential=true;
+  }
+  return {
+    prices:nominal===real?null:nominal?'nominal':'real',
+    basis:annual===sequential?null:annual?'annual':'sequential',
+  };
+}
+
+function roleWords(text){
+  const words=new Set();
+  for(const m of text.toLowerCase().matchAll(/[a-z]{3,}|[\p{Script=Han}]+/gu)){
+    const w=m[0];
+    if(stopWords.has(w))continue;
+    if(/^[a-z]/.test(w))words.add(w.replace(/s$/,''));
+    else for(let i=1;i<w.length;i++)words.add(w.slice(i-1,i+1));
+  }
+  return words;
+}
+
+// Attach a short leading date to the measurements it modifies. Do not
+// merge event clauses (e.g. "construction in 2020, completion in 2022").
+function clauses(text){
+  const parts=[];
+  const pieces=text.split(splitSlots);
+  for(let i=0;i<pieces.length;i+=2){
+    const part=pieces[i];
+    if(!part.trim())continue;
+    const dateOnly=/^(?:in|on|as of|during|截至|在|于)?$/i.test(part.replace(periodCue,'').trim())&&
+      part.match(periodCue)?.length===1;
+    const adjustmentOnly=part.replace(realTerms,'').trim()==='';
+    if((dateOnly||adjustmentOnly)&&/^[,，]$/.test(pieces[i+1])){
+      parts.push(part+pieces[i+1]+pieces[i+2]);
+      i+=2;
+    }else parts.push(part);
+  }
+  return parts;
+}
+
+// Local heads supplement parallel clauses with an elided verb, as in
+// "sold 10 albums and 20 posters". Ambiguous phrases are left unmatched.
+function nounHead(left,right){
+  const en=right.match(/^\s+(?:[a-z]{3,} of )?([a-z]{3,})\s*$/i)?.[1]?.toLowerCase();
+  if(en&&!stopWords.has(en))return en.replace(/s$/,'');
+  return left.match(/([\p{Script=Han}]{2})\s*(?:为|为止|共计|达|达到|有|约为)\s*$/u)?.[1];
+}
+
+function slot(raw){
+  const text=raw.trim().replace(/[。！？.!?]$/u,'');
+  const normalized=text.replace(/[０-９％．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+  const dates=[...normalized.toLowerCase().matchAll(periodCue)];
+  const values=[...normalized.matchAll(figures)].filter(n=>!dates.some(d=>n.index>=d.index&&n.index<d.index+d[0].length));
+  const timeline=values.length===0;
+  const fields=timeline?dates:values;
+  if(fields.length!==1)return null;
+  const [n]=fields;
+  const term=text.slice(n.index,n.index+n[0].length);
+  const key=timeline?n[0].replace(/年$/,''):n[0].replaceAll(',','').match(/^\d+(?:\.\d+)?/)[0];
+  const periods=new Set(timeline?[]:dates.map(d=>d[0]));
+  const actions=new Set(events.flatMap((re,i)=>re.test(text)?[i]:[]));
+  const basis=reportingBasis(text,dates);
+  const names=new Set([...text.matchAll(/\b[A-Z][a-z]{2,}\b/g)].map(m=>m[0]).filter(w=>!stopWords.has(w.toLowerCase())));
+  const words=roleWords(normalized.replace(periodCue,' ').replace(figures,' '));
+  const head=timeline?null:nounHead(text.slice(0,n.index),text.slice(n.index+n[0].length));
+  return {text,key,term,timeline,periods,actions,names,words,head,...basis};
+}
+
+function intersects(a,b){
+  for(const x of a)if(b.has(x))return true;
+  return false;
+}
+function uniqueCue(asked,other,own){
+  for(const cue of asked)if(other.has(cue)&&!own.has(cue))return true;
+  return false;
+}
+
+function compareSlots(q,own,other){
+  if(q.timeline!==other.timeline||other.key===q.key)return;
+  for(const field of ['prices','basis']){
+    if(q[field]&&own[field]&&other[field]&&own[field]!==other[field]){
+      if(q[field]===other[field])return field==='prices'?'number':'time';
+      return;
+    }
+  }
+  if(q.periods.size&&own.periods.size&&other.periods.size){
+    if(uniqueCue(q.periods,own.periods,other.periods))return;
+    if(uniqueCue(q.periods,other.periods,own.periods))return 'time';
+  }
+  const kind=q.timeline?'time':'number';
+  if(q.actions.size&&own.actions.size&&other.actions.size){
+    if(uniqueCue(q.actions,own.actions,other.actions))return;
+    if(uniqueCue(q.actions,other.actions,own.actions))return kind;
+  }
+  if(own.names.size&&other.names.size){
+    if(uniqueCue(q.names,own.names,other.names))return;
+    if(uniqueCue(q.names,other.names,own.names)&&
+       [...own.names].some(w=>!other.names.has(w)))return 'scope';
+  }
+  if(own.head&&other.head&&own.head!==other.head&&!partCue.test(own.text)&&
+     q.head===other.head&&!q.words.has(own.head))return kind;
+  if(uniqueCue(q.words,own.words,other.words))return;
+  if(groupCue.test(q.text)&&groupCue.test(other.text)&&!groupCue.test(own.text))return 'scope';
+  if(!uniqueCue(q.words,other.words,own.words))return;
+  if(partCue.test(own.text))return overallCue.test(q.text)?'number':null;
+  // Further labels must belong to a parallel pair. A bare shared subject
+  // alone is weak evidence when the second slot is an elliptical sentence.
+  if(intersects(own.words,other.words)&&[...own.words].some(w=>!other.words.has(w)))return kind;
+}
+
+// Two labels followed by two figures in the same order. Skip longer lists,
+// competing labels in the draft, repeated figures and mixed units. Use
+// original source spans for the hint rather than synthesizing a quotation.
+function orderedPair(draft,source,lang){
+  const marker=source.match(/分别|\brespectively\b/i);
+  if(!marker||source.length>240||draft.length>240)return;
+  const chinese=marker[0]==='分别';
+  const before=source.slice(0,marker.index);
+  const values=[...(chinese?source.slice(marker.index):before).matchAll(figures)]
+    .filter(m=>!/[年月日]$/u.test(m[0]));
+  if(values.length!==2)return;
+  const [a,b]=values;
+  const strip=m=>m[0].replace(/[\d.,\s]/g,'');
+  if(strip(a)&&strip(b)&&strip(a)!==strip(b))return;
+  const prefix=chinese?before:before.slice(0,a.index);
+  const delimiter=chinese?/、|和|及|与/g:/\band\b/gi;
+  const breaks=[...prefix.matchAll(delimiter)];
+  if(breaks.length!==1)return;
+  const [split]=breaks;
+  const left=prefix.slice(0,split.index).trimEnd().split(/[，,；;]/).at(-1);
+  const right=prefix.slice(split.index+split[0].length).trimStart().split(/[，,；;]/)[0];
+  const words=s=>chinese?Array.from(s):s.split(/\s+/);
+  const labels=[left,right].map((phrase,i)=>{
+    const units=words(phrase);
+    const min=chinese?2:1;
+    for(let n=Math.min(units.length,chinese?10:4);n>=min;n--){
+      const label=(i?units.slice(0,n):units.slice(-n)).join(chinese?'':' ');
+      if(label.length<2||!phrase.includes(label)||!draft.includes(label)||(i?left:right).includes(label))continue;
+      return label;
+    }
+  });
+  const count=s=>s.match(/\d+(?:,\d{3})*(?:\.\d+)?/)[0].replaceAll(',','')
+    .replace(/^(0+)(?=\d)/,'').replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+  if(labels.filter(Boolean).length!==1||count(a[0])===count(b[0]))return;
+  const i=labels[0]?0:1;
+  const figuresInDraft=[...draft.matchAll(figures)].filter(m=>!/[年月日]$/u.test(m[0]));
+  if(figuresInDraft.length!==1||count(figuresInDraft[0][0])!==count(values[1-i][0]))return;
+  const term=figuresInDraft[0][0];
+  const reason=lang.startsWith('en')
+    ?'The order of the source list pairs “'+labels[i]+'” with “'+values[i][0]+'”. Check “'+term+'”.'
+    :'按原文的列举顺序，“'+labels[i]+'”对应“'+values[i][0]+'”。请核对“'+term+'”。';
+  return {kind:'number',reason,term};
+}
+
+function checkBindings(draft,source,lang='zh'){
+  if(typeof draft!=='string'||typeof source!=='string'||draft.length>1200||source.length>1200||draft===source||
+     !/[\d０-９]/u.test(source)||!/[\d０-９]/u.test(draft))return null;
+  const pair=orderedPair(draft,source,lang);
+  if(pair)return pair;
+  const parts=clauses(source);
+  if(parts.length<2||parts.length>12)return null;
+  const refs=parts.map(slot).filter(Boolean);
+  if(refs.length<2)return null;
+  for(const part of clauses(draft)){
+    const q=slot(part);
+    if(!q)continue;
+    const matches=refs.filter(r=>r.timeline===q.timeline&&r.key===q.key);
+    if(matches.length!==1)continue;
+    const [own]=matches;
+    if(own.text===q.text)continue;
+    const competing=refs.map(r=>({r,kind:compareSlots(q,own,r)})).filter(e=>e.kind);
+    if(competing.length!==1)continue;
+    const [{kind,r}]=competing;
+    if(r.text.length>90)continue;
+    const reason=lang.startsWith('en')
+      ?'Check “'+q.term+'” against “'+r.text+'”. The passage gives separate figures or dates.'
+      :'同一句原文中还有“'+r.text+'”，请核对“'+q.term+'”对应的对象或时间。';
+    return {kind,reason,term:q.term};
+  }
+  return null;
+}
+
+return checkBindings;
+})();
+const semanticChanges = (()=>{
+// Local comparisons of two already aligned passages. Only flag a specific
+// change in meaning. The retrieval layer decides which passage to inspect.
+function speaker(text) {
+  const zh = text.match(/^(?:据)?([\p{Script=Han}A-Za-z]{2,16}?)(?:曾|则|公开)?(?:确认|表示|声称|宣布|指出|认为|透露|称)[，,：: ]/u);
+  if (zh) return zh[1];
+  return text.match(/^(?:The |According to (?:the )?)?([a-z][\w'-]*(?: [a-z][\w'-]*){0,3}) (?:described|recommended|sa(?:id|ys?)|state[ds]|confirm(?:ed|s)|claim(?:ed|s)|announce[ds]|argue[ds]|believe[sd]|report(?:ed|s))\b/i)?.[1];
+}
+const explicitCause=/直接提高|直接降低|直接减少|直接增加|导致|造成|引发|促成|归因于|带动|使得|得益于|源于|证明|证实|\b(?:caused|causes|led to|because of|resulted in|proved|due to|driven by|(?:directly )?reduced|thanks to)\b/i;
+const correlate=/相关|关联|同期|与此同时|同时|伴随|在.+期间|随之|\b(?:association|associated|linked|correlated|correlation|alongside|coincided|on (?:days|weeks) with|during the same|more likely|among)\b/i;
+const owning=/拥有|归其所有|自有|取得.{0,10}(?:所有权|版权|著作权)|买下|独享|独家享有|\b(?:owns?|owned|acquired ownership|bought|exclusive rights)\b/i;
+const license=/租用|租赁|承租|租借|借用|借展|获准使用|授权使用|保管|托管|代理发行|非独家|\b(?:lease[ds]?|rent(?:s|ed)?|borrow(?:ed|s)?|on loan|safekeeping|custody|licensed to|licence to|permitted to use)\b/i;
+const sample=/仅(?:在|有|限|对|包含|涵盖|覆盖)|限于|只(?:纳入|选取|包括|涉及|调查|覆盖|针对)|受访|样本|受试|抽样|其中的|\b(?:surveyed|sampled|respondents|participants|restricted to|limited to|of those interviewed|in our sample)\b/i;
+const universal=/所有|全体|全境|全市|全省|全国|人人|普遍|均可|全球|全部|\b(?:across the country|all|everyone|everybody|universally|nationwide|worldwide|general population)\b/i;
+const conjecture=/可能|或许|有望|初步|预计|或将|推测|有待|似乎|\b(?:suggests?|suggesting|might|could|may(?!\s+\d)|potentially|preliminary|conceivably|possible|possibly|estimated|estimates?)\b/i;
+const absolute=/确定|保证|毫无疑问|必然|一定会|肯定|证实|事实证明|已经|已完成|\b(?:proves?|proved|certain(?:ly)?|definitely|confirmed|will|guarantee[sd]?|always|inevitably|already)\b/i;
+const relationPairs = [
+  [/中位(?:数|值)?|\bmedian\b/i,/平均|\b(?:average|(?:arithmetic )?mean)\b/i,'中位数和平均值','the median and mean'],
+  [/同比|\byear[- ]on[- ]year\b|\byoy\b/i,/环比|\b(?:month|quarter)[- ]on[- ](?:month|quarter)\b|\b(?:mom|qoq)\b/i,'同比和环比','year-over-year and sequential change'],
+  [/实际价格|不变价|扣除物价|经通胀调整|\b(?:real terms|inflation.adjusted|constant prices)\b/i,/名义|现价|\b(?:nominal|current prices)\b/i,'不变价和现价','constant and current prices'],
+  [/累计|截至.{0,12}共|\b(?:cumulative|to date|since inception)\b/i,/单月|当季|本季度新增|\b(?:that month alone|new this quarter)\b/i,'累计值和本期值','cumulative and period totals'],
+  [/降至|降到|下降|下滑|减少|降低|回落|缩减|\b(?:fell|declined|dropped|decreased|reduced|lower)\b/i,/上升|增长|增加|提高|上涨|提升|\b(?:rose|grew|increased|gained|higher)\b/i,'增长和下降','the direction of change'],
+  [/每千人|每千名|\bper (?:1,?000|thousand)\b/i,/每万人|每万名|\bper 10,?000\b/i,'每千人和每万人','the denominator'],
+  [/至少|不少于|不低于|及以上|\b(?:at least|no fewer than|no less than)\b/i,/最多|至多|不超过|及以下|不高于|\b(?:at most|up to|no more than)\b/i,'下限和上限','the lower and upper bounds']
+];
+const datePatterns = [
+  /(?:\d{1,2}月)?\d{1,2}[日号]/g,
+  /(?:第?[一二三四1234]季度|\bQ[1-4]\b)/ig,
+  /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\b/ig,
+  /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/ig,
+  /(?:星期|周)[一二三四五六日天]/g
+];
+function changeOfDate(source,draft) {
+  for(const re of datePatterns){
+    const before=source.match(re), after=draft.match(re);
+    if(before?.length!==1||after?.length!==1)continue;
+    const a=before[0].toLowerCase().replace('号','日'),b=after[0].toLowerCase().replace('号','日');
+    if(a!==b && !a.endsWith('月'+b) && !b.endsWith('月'+a))return [before[0],after[0]];
+  }
+}
+const exclusions=/不接受|不包括|不含|不涵盖|不提供|不允许|不得|禁止|未包括|并无|\b(?:excludes?|excluded|prohibited|forbidden|unavailable|ineligible|does not (?:include|allow)|not available)\b/i;
+const inclusions=/接受|包括|包含|涵盖|提供|允许|可以|\b(?:includes?|included|allowed|permitted|available|eligible)\b/i;
+const no=/没(?:有)?|并未|尚未|并非|未能|不会|不能|未曾|无权|没有|\b(?:not|no|never|without|cannot|didn't|don't|hasn't|wasn't)\b/i;
+
+function semanticChanges(d,s,lang){
+  const issues=[];
+  const t=(z,e)=>lang==='en'?e:z;
+  const flag=(kind,re,z,e)=>{
+    const term=typeof re==='string'?re:d.match(re)?.[0];
+    if(term)issues.push({kind,term,reason:t(z,e)});
+  };
+  const [a,b]=[speaker(s),speaker(d)];
+  const sharedRole=a&&b&&/[\p{Script=Han}]{2}$/u.test(a)&&a.slice(-2)===b.slice(-2)&&/^(?:受访|一名|一位|某|该|一位受访)/.test(a+b);
+  if(a&&b&&!sharedRole&&!a.toLowerCase().includes(b.toLowerCase())&&!b.toLowerCase().includes(a.toLowerCase())&&!/^(?:they|he|she|it|他|她|该公司|该机构)$/i.test(b))
+    flag('attribution',b,'这句话在原文中由“'+a+'”提出，请核对说话人。','The source attributes this statement to “'+a+'”. Check the speaker.');
+  if(license.test(s)&&!license.test(d)&&!no.test(d)&&!owning.test(s.split(license)[0]))
+    flag('ownership',owning,'原文说的是“'+s.match(license)[0]+'”，请另行核实所有权。','The passage mentions “'+s.match(license)[0]+'”. Check the ownership separately.');
+  if(correlate.test(s)&&(!explicitCause.test(s)||no.test(s))&&!no.test(d)&&!conjecture.test(d))
+    flag('causal',explicitCause,'原文描述了两件事之间的联系，请核对是否有因果证据。','The passage describes a relationship. Check for evidence of causation.');
+  if(conjecture.test(s)&&!conjecture.test(d)&&!no.test(d)&&!absolute.test(s))
+    flag('forecast',absolute,'原文保留了“'+s.match(conjecture)[0]+'”这一限定，请核对确定程度。','The passage qualifies the claim with “'+s.match(conjecture)[0]+'”. Check the certainty.');
+  if(/(?:仅|限于|only |limited to ).{0,25}(?:小型|小微|小于|少于|小企业|fewer than|under \d|small )/i.test(s))
+    flag('scope',/大型|大中型|\b(?:large|big|major)\b/i,'原文限制了样本规模，请核对主体。','Check the size restriction on the original sample.');
+  if(/成年人|儿童|老年人|学生|受访者|\b(?:adults|children|women|students|respondents)\b/i.test(s)&&!/(?:成年人|儿童|老年人|学生|受访者|\b(?:adults|children|women|students|respondents)\b)/i.test(d))
+    flag('scope',/总人口|所有人|全体居民|\b(?:(?:world.s|national|global|total|entire) population|worldwide population)\b/i,'请核对特定人群的数据能否代表总人口。','Check whether a subgroup statistic applies to the entire population.');
+  if(sample.test(s)&&!universal.test(s)&&!sample.test(d)&&!no.test(d))
+    flag('scope',universal,'材料限定了样本或对象，请确认能否推广。','The passage refers to a sample. Check whether it generalizes.');
+  const exception=s.split(/[，；;]|\b(?:but|while|whereas)\b/i);
+  const retained=exception.find(a=>!exclusions.test(a)&&inclusions.test(d)&&
+    /仍可|可以|可从|允许|\b(?:can|may|allows?|permitted)\b/i.test(a));
+  if(exclusions.test(s)&&retained&&exclusions.test(d)&&!(no.test(d))&&retained.slice(0,2).length===2&&d.includes(retained.slice(0,2)))
+    flag('negation',exclusions,'请区分原文中受限制和被允许的对象。','Check which group is subject to the restriction.');
+  if(exclusions.test(s)&&!retained&&!exclusions.test(d)&&!no.test(d))
+    flag('negation',inclusions,'原文有“'+s.match(exclusions)[0]+'”，请核对是否排除了这一项。','The passage says “'+s.match(exclusions)[0]+'”. Check the exclusion.');
+  if(inclusions.test(s)&&!no.test(s)&&!exclusions.test(s))
+    flag('negation',exclusions,'稿件增加了排除条件，请核对适用范围。','The draft introduces an exclusion. Check the policy.');
+  for(const [u,v,z,e] of relationPairs){
+    if(u.test(s)===v.test(s)||u.test(d)===v.test(d)||u.test(s)===u.test(d))continue;
+    if(z==='增长和下降'&&(!/\d/.test(s)||!(/\d/.test(d))||no.test(s)||no.test(d)))continue;
+    flag('metric',u.test(d)?u:v,'请区分'+z+'。','Check '+e+'.');
+    break;
+  }
+  if(!exclusions.test(s)&&!no.test(s)&&/\b(?:and|including|plus)\s+(?:the\s+)?/i.test(s)){
+    const object=d.match(/\bexclud(?:es?|ing)\s+(?:the\s+)?([^.,;!?]{3,64})/i)?.[1];
+    if(object&&s.toLowerCase().includes(object.toLowerCase()))
+      flag('negation',/\bexclud(?:es?|ing)/i,'原文把该对象列在统计范围内，请核对排除依据。','The source lists this item in the population. Check the exclusion.');
+  }
+  if(/仅在|仅限|只有|only (?:while|when|if)/i.test(s)&&/(?:有效期|有效时|active|valid)/i.test(s)&&/(?:到期|过期|失效|expire[sd]?|after expiry)/i.test(d))
+    flag('scope',/到期|过期|失效|expire[sd]?|after expiry/i,'请核对权限是否仅在有效期内适用。','Check whether access is conditional on an active subscription.');
+  const when=changeOfDate(s,d);
+  if(when)flag('time',when[1],'原文提到“'+when[0]+'”，请核对日期。','The passage mentions “'+when[0]+'”. Check the date.');
+  const boundary=s.match(/(?:不超过|至少|不低于|最多|至多|不少于|at least |at most |up to |no more than )\s*(\d+(?:\.\d+)?)(?![\d.])/i);
+  if(boundary&&d.match(/(?:恰好|正好|刚好|exactly )\s*(\d+(?:\.\d+)?)(?![\d.])/i)?.[1]===boundary[1])
+    flag('metric',/不符合|不满足|不合格|不足|不达标|无法入选|不予接受|\b(?:fails?|ineligible|too (?:short|long)|does not qualify)\b/i,'请核对边界值。原文的“'+boundary[0]+'”包含相等的情况。','The boundary “'+boundary[0]+'” is inclusive. Check the eligibility rule.');
+  const amount=boundShift(s,d);
+  if(amount&&!issues.some(i=>i.kind==='metric'))
+    flag('metric',amount,'请核对数字前后的限定词。原文给出的是范围或近似值。','The original figure has a bound or approximation. Check the qualifier.');
+  return issues;
+}
+
+// Compare bounds only when a single number can be aligned unambiguously.
+const limits = [
+  /最多(?:可)?(?:容纳|接待|提供|允许|包括|生产|处理|申请|有)?|上限为?|不超过|至多|最高(?:可达|补贴|不超过)?|少于|不足|低于|\b(?:up to|at most|fewer than|less than|under|no more than)\s*/i,
+  /至少|不少于|多于|超过|逾|高于|\b(?:at least|more than|over|no less than)\s*/i,
+  /约为?|大约|将近|接近|近|左右|\b(?:around|about|approximately|roughly|nearly|almost)\s*/i
+];
+function boundShift(source,draft) {
+  const number=/(?<!\d)(?!\d{4}年)\d+(?:[.,]\d+)*/g;
+  const a=[...source.matchAll(number)], b=[...draft.matchAll(number)];
+  if(a.length>40||b.length>40)return;
+  if(a.length>1||b.length>1){
+    for(const match of a){
+      const term=match[0];
+      if(a.filter(m=>m[0]===term).length!==1||!b.some(m=>m[0]===term))continue;
+      const before=source.slice(Math.max(0,match.index-12),match.index);
+      if(/(?:不超过|最多|至多|最高可达|上限为?|at most |up to |capped at )\s*$/i.test(before)&&!limits[0].test(draft))return term;
+    }
+    return;
+  }
+  if(a.length!==1||b.length!==1||a[0][0]!==b[0][0])return;
+  function test(text,match){
+    const before=text.slice(Math.max(0,match.index-24),match.index);
+    const pos=limits.findIndex(re=>new RegExp('(?:'+re.source+')\\s*$','i').test(before));
+    return pos>=0 ? pos : /^(?:%|人|份|位|名|元|家|件|个|万|亿)?(?:左右|上下)/.test(text.slice(match.index+match[0].length))?2:-1;
+  }
+  const original=test(source,a[0]),current=test(draft,b[0]);
+  if(original<0||current===original||limits[original].test(draft)||/^(?:岁|年)/.test(source.slice(a[0].index+a[0][0].length)))return;
+  if(current===-1&&/符合|时长要求|申请条件|资格|eligible|eligibility|qualif|requirements?/i.test(draft))return;
+  return b[0][0];
+}
+
+return semanticChanges;
+})();
+const review = (()=>{
+
+
 /**
  * Browser-local evidence retrieval. Statement offsets are UTF-16 offsets, exactly
  * as for String.slice. All scores are private retrieval weights, never verdicts.
@@ -262,11 +656,11 @@ const metrics=[
   ['study',/研究|调查|survey|research|stud(y|ies)/i],
   ['rate',/比例|百分比|\brate\b|proportion|share/i]
 ];
-const attr=/[各该本]?(?:公司|企业|集团|机构|管理层|高管|董事会|员工代表|团队|项目方|研究人员|作者|厂商|校方|实验室|发言人|负责人|受访者|研究者|专家|品牌方|投资方|官方|教授|学者|研究院)(?:曾|方面|公开|自己)?(?:称|自称|宣称|声称|表明|表示|指出|介绍|认为|预计|透露|披露|宣布)|据.{0,15}?(?:报道|消息|披露|透露|说法|表示|称)|据悉|声称|自称|宣称|坦言|\b(?:according to|reportedly|claim(?:s|ed)?|said|say(?:s)?|believe[sd]?|assert(?:s|ed)?|announce(?:s|d)?|reported that)\b/i;
-const attrAlt=/表示|声称|认为|称|披露|指出|宣布|报道|转述|据|提到|提及|写道|报告显示|报告中|所述|预计|介绍|采访|透露|消息|来自|\b(?:reports?|reported|suggested|notes?|mentions?|states?|believes?|said|says?|claims?|according|announced|disclosed|expects?|estimates?)\b/i;
-const possibility=/或将|有望|预计|预估|计划|目标|预定|拟于|拟在|拟将|预测|可能|尚在规划|希望|打算|准备|力争|或许|意向|将于|\b(?:may|might|could|would|plans?|intends?|proposed|estimates?|predict(?:s|ed)?|will|targets?|expects?|forecasts?|expected|planned|estimated|projected|potential(?:ly)?|possible|possibly|intend(?:s|ed)?|aims?|hopes?|likely)\b/i;
+const attr=/[各该本]?(?:主办方|参展商|运营方|供应商|当事人|校长|市长|总裁|公司|企业|集团|机构|管理层|高管|董事会|员工代表|团队|项目方|研究人员|作者|厂商|校方|实验室|发言人|负责人|受访者|研究者|专家|品牌方|投资方|官方|教授|学者|研究院)(?:曾|方面|公开|自己)?(?:称|自称|宣称|声称|表明|表示|指出|介绍|认为|预计|透露|披露|宣布)|据.{0,15}?(?:报道|消息|披露|透露|说法|表示|称)|据悉|声称|自称|宣称|坦言|\b(?:according to|reportedly|claim(?:s|ed)?|said|say(?:s)?|believe[sd]?|assert(?:s|ed)?|announce(?:s|d)?|reported that)\b/i;
+const attrAlt=/推测|估计|主张|声称|表示|声称|认为|称|披露|指出|宣布|报道|转述|据|提到|提及|写道|报告显示|报告中|所述|预计|介绍|采访|透露|消息|来自|\b(?:reports?|reported|suggested|notes?|mentions?|states?|believes?|said|says?|claims?|according|announced|disclosed|expects?|estimates?)\b/i;
+const possibility=/或将|有望|预计|预估|计划|目标|预定|拟于|拟在|拟将|预测|可能|有意向|或可|或有|据估计|尚在规划|希望|打算|准备|力争|或许|意向|将于|\b(?:may(?!\s+\d|\s+(?:to|through|and)\s+)|due to (?:open|reopen|begin|start)|scheduled to|set to|suggests?|might|could|would|plans?|intends?|proposed|estimates?|predict(?:s|ed)?|will|targets?|expects?|forecasts?|expected|planned|estimated|projected|potential(?:ly)?|possible|possibly|intend(?:s|ed)?|aims?|hopes?|likely)\b/i;
 const achieved=/已(?:经|正式|确定|达成|实现|完成|达到|达|推出|发布|取得|成为)|实现了|实际(?:值|收入|完成)|确认完成|正式发布|\b(?:already|guaranteed|opened|earned|achieved|realized|completed|launched|fulfilled|reached|has become)\b/i;
-const neg=/尚未|没有|并未|未曾|未增长|未下降|未提升|未提高|未能|未获|未达|并非|不会|否认|不能|无法|未实现|未完成|不存在|不支持|未发现|未证实|未批准|不意味着|不代表|未正式|不包含|未经批准|\b(?:not|never|no|without|denie[sd]|failed to|cannot|hasn't|isn't|wasn't|didn't)\b/i;
+const neg=/尚未|没有|并未|未曾|未增长|未下降|未提升|未提高|未能|未获|未达|并非|不会|否认|不能|无法|未实现|未完成|不存在|不支持|未发现|未证实|未批准|不意味着|不代表|未正式|不接受|不在.{0,6}范围|未找到|未取得|未通过|不包含|不包括|禁止|不允许|未见|不得|不含|不具备|未公布|未披露|未授权|未经批准|\b(?:not|never|no|unavailable|ineligible|fell short|failed|without|denie[sd]|failed to|cannot|hasn't|isn't|wasn't|didn't)\b/i;
 const restricted=/仅限(?:于)?[^，。；,.;\n]{1,20}|只覆盖[^，。；,.;]{1,18}|城市居民|城镇居民|农村居民|在校学生|受访(?:者|居民|学生|人群)|样本中|样本内|调查对象|受试者|参与调查|特定(?:实验|测试)|测试环境|实验条件|实验室条件|测试条件|未经审计|内部测试|小范围|部分受访|\b(?:urban residents|rural residents|respondents?|survey participants|restricted to|limited to|sampled|interviewees?|test environment|laboratory conditions|unaudited|only among)\b/i;
 const broad=/全国|全体|全民|所有|全部|全球|全平台|每个人|一切|普遍|人人|人均|整个|任何|\b(?:nationally|nationwide|all|every(?:one|body)?(?!\s+(?:day|week|month|year|hour|minute)\b)|worldwide|entire|general population|whole country)\b/i;
 const age=/(?:\d{1,3}\s*(?:至|到|[-–—~～]|to)\s*\d{1,3}\s*[- ]?(?:周?岁|years?(?:[- ]olds?)?)|\d{1,3}\s*岁(?:及以上|以上|以下|以内|以下人群)?|(?:aged?|ages?|under|over)\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?)/i;
@@ -281,15 +675,15 @@ const entity=/^(?:[\u4e00-\u9fff]{2,10}?(?:公司|集团|大学|研究院|研究
 const yearly=/(?<!\d)(?:19|20)\d{2}(?!\d|人|名|家|件|条|人次|本|份|元|吨)(?:年(?:\d{1,2}月(?:\d{1,2}日)?)?|\s*Q[1-4])?/i;
 const ownership=/拥有|持有|享有|取得.{0,8}著作权|独家.{1,4}权|独有|自有|获授权|已授权|已获批|独立开发|自主研发|取得.{0,6}专利|\b(?:owns?|owned|ownership|holds?|granted|approved|independently developed)\b/i;
 const association=/涉及|展示许可|非独家|许可使用|合作开发|共同研发|申请中|联合研发|正在申请|处于申请|尚未授权|关联|专利申请|参与开发|\b(?:involves?|licensed|licensing|included|jointly|pending|applied for|related to|co-developed|associated with)\b/i;
-const independent=/独立(?:的)?(?:证据|来源|报道|研究|调查|验证|证实|数据)|相互印证|独立核实|独立抽样|交叉验证|一致证实|分别证实|共同证实|\b(?:independent(?:ly)?|separately collected|corroborat(?:e|ed|es|ion))\b/i;
+const independent=/独立(?:的)?(?:证据|来源|报道|研究|调查|验证|证实|数据)|相互印证|独立核实|独立测量|独立采集|独立收集|独立抽样|交叉验证|一致证实|分别证实|共同证实|\b(?:independent(?:ly)?|separately collected|corroborat(?:e|ed|es|ion))\b/i;
 const cause=/必然使|证明|证实|能够延长|导致|引发|造成|促使|带来|使得|归因于|源于|因而|原因是|是.{1,12}的原因|提高了|降低了|\b(?:demonstrated|proved|made|causes?|caused|causation|led to|drives?|results? in|improve[sd]?|increase[sd]?|lower[sd]?|decrease[sd]?|responsible for|because)\b/i;
 const correlation=/越多|越少|观察到|相关|关联|关系|相关性|伴随|同时上升|\b(?:correlat\w*|association|associated|linked|links?)\b/i;
 const preference=/最喜欢|更?喜欢|偏好|最爱|首选|最常用|优先选择|更青睐|最受欢迎|\b(?:like[sd]?|prefer\w*|favo[u]?rites?|first choice|most popular|most often)\b/i;
 const frequency=[
-  /每个工作日|每个周末|每天|每日|天天|一天[一两三四五六七八九十\d]次|\b(?:daily|every day|each day|per day)\b/i,
-  /每周|周[一二三四五六日天]|每星期|每个星期|每礼拜|一周[一两三四五六七八九十\d]次|\b(?:weekly|every week|each week|per week)\b/i,
-  /每月|每个月|\b(?:monthly|every month|each month|per month)\b/i,
-  /每年|每年度|年费|\b(?:annually|every year|each year|per year)\b/i,
+  /每个工作日|每个周末|每天|每日|天天|一天[一两三四五六七八九十\d]次|\b(?:daily|nightly|every night|each night|every day|each day|per day|once a day)\b/i,
+  /每周(?![一二三四五六日天])|每星期|每个星期|每礼拜|一周[一两三四五六七八九十\d]次|\b(?:weekly|every week|each week|per week|once a week)\b/i,
+  /每月|每个月|\b(?:monthly|every month|each month|per month|once a month)\b/i,
+  /每年|每年度|年费|\b(?:annually|every year|each year|per year|once a year)\b/i,
   /经常|定期|常常|频繁|习惯性|\b(?:often|regularly|frequently|habitually)\b/i
 ];
 const partial=/其中|当中|包括|包含|其余|仅有|共有.{0,8}之中|\b(?:including|of which|of whom|among them|out of)\b/i;
@@ -297,9 +691,11 @@ const currencies=[['usd',/美元|美金|US\$|USD|\$/i],['eur',/欧元|EUR|€/i]
 const units=[['ms',/毫秒|milliseconds?\b|\bms\b/i],['sec',/秒|seconds?\b/i],['minute',/分钟|minutes?\b/i],['hours',/小时|hours?\b/i],['pp',/个百分点|percentage points?\b|\bpp\b/i],['%',/%|percent\b/i],
   ['people',/人|名|位|participants?|respondents?|people|persons?|users?|employees?|customers?/i],
   ['cases',/例|cases?\b/i],['items',/项|patents?|projects?/i],['instances',/个|家|台|本|份/i],
+  ['litres',/升|lit(?:er|re)s?\b/i],['gal',/加仑|gallons?\b/i],['tonnes',/吨|tonnes?\b/i],
+  ['cm',/厘米|centimet(?:er|re)s?\b|\bcm\b/i],['km',/千米|公里|kilomet(?:er|re)s?\b|\bkm\b/i],['miles',/英里|miles?\b/i],['m',/米|met(?:er|re)s?\b/i],
   ['kg',/公斤|千克|\bkg\b/i],['years',/岁|\byears? old\b/i]];
 const unitName=s=>[...currencies,...units].find(([,r])=>r.test(s))?.[0]||'';
-const amountPattern=/(?:USD|RMB|CNY|EUR|GBP|US\$|[$¥€£]|人民币|美元|欧元|英镑)?[ \t]{0,5}[+-]?\d+(?:,\d{3})*(?:\.\d+)?[ \t]{0,5}(?:万亿|亿|万|千|billion\b|million\b|thousand\b|trillion\b)?[ \t]{0,5}(?:milliseconds?\b|seconds?\b|minutes?\b|hours?\b|毫秒|秒|分钟|小时|个百分点|percentage points?\b|pp\b|percent\b|%|美元|人民币|欧元|英镑|人|名|项|位|例|个|家|台|本|份|公斤|千克|岁|元|年|月|日|kg\b|years? old\b|participants?\b|respondents?\b|people\b|persons?\b|users?\b|projects?\b|employees?\b|customers?\b|cases?\b|patents?\b|USD|EUR|GBP|CNY|RMB)?/gi;
+const amountPattern=/(?:USD|RMB|CNY|EUR|GBP|US\$|[$¥€£]|人民币|美元|欧元|英镑)?[ \t]{0,5}[+-]?\d+(?:,\d{3})*(?:\.\d+)?[ \t]{0,5}(?:万亿|亿|万|千(?!米|克)|billion\b|million\b|thousand\b|trillion\b)?[ \t]{0,5}(?:milliseconds?\b|seconds?\b|minutes?\b|hours?\b|毫秒|秒|分钟|小时|个百分点|percentage points?\b|pp\b|percent\b|%|美元|人民币|欧元|英镑|人|名|项|位|例|个|家|台|本|份|公斤|千克|岁|元|年|月|日|kg\b|升|吨|加仑|公里|千米|英里|厘米|米|kilomet(?:er|re)s?\b|centimet(?:er|re)s?\b|cm\b|lit(?:er|re)s?\b|gallons?\b|tonnes?\b|km\b|met(?:er|re)s?\b|miles?\b|years? old\b|participants?\b|respondents?\b|people\b|persons?\b|users?\b|projects?\b|employees?\b|customers?\b|cases?\b|patents?\b|USD|EUR|GBP|CNY|RMB)?/gi;
 const scales={'万亿':12,'亿':8,'万':4,'千':3,trillion:12,billion:9,million:6,thousand:3};
 function decimal(n,k) {
   const raw=n.replace(/[+,-]/g,'').split('.');
@@ -318,7 +714,7 @@ function amounts(raw) {
     if(/[年月日岁]$/.test(q)||/^(?:19|20)\d{2}$/.test(q))continue;
     const pos=m.index+m[0].indexOf(q);
     if(/^[+-]?\d{1,3}$/.test(q)&&(/^\s*(?:至|到|[-–—~]|to)\s*\d{1,3}\s*(?:岁|years? old)/i.test(s.slice(pos+q.length,pos+q.length+24))||/(?:ages?|aged|under|over|[-–—~])\s*$/i.test(s.slice(Math.max(0,pos-12),pos))))continue;
-    const scale=rx(q,/万亿|亿|万|千|billion|million|trillion|thousand/i).toLowerCase();
+    const scale=rx(q,/万亿|亿|万|千(?!米|克)|billion|million|trillion|thousand/i).toLowerCase();
     out.push({raw:raw.slice(pos,pos+q.length),pos,value:decimal(n,scales[scale]||0),unit:unitName(q),partial:partial.test(s.slice(Math.max(0,pos-19),pos).split(/[，,;；]/).at(-1))});
   }
   return out;
@@ -378,10 +774,17 @@ function rank(query,index) {
   }
   const candidates=[];
   for(const {r,hit,numeric,tag,score} of pool.values()){
-    if(!hit&&!tag)continue;
+    if(!hit&&!tag&&r.s!==query.s)continue;
+    // Two or three adjacent bigrams on a shared proper noun alone are weak.
+    if (!numeric&&!tag&&hit<=3&&query.s!==r.s&&isZh(query.s)&&isZh(r.s)
+      &&query.terms.size>=10&&r.terms.size>=9&&hit/Math.min(query.terms.size,r.terms.size)<.31)continue;
     if(hit<2&&!numeric&&!tag&&r.s!==query.s)continue;
-    if(!hit&&tag===1&&!numeric)continue;
-    if(hit<=1&&numeric===0&&tag===1&&query.kinds.length===1&&query.kinds[0]==='study')continue;
+    if(!hit&&tag===1&&!numeric&&query.s!==r.s)continue;
+    if(!tag&&!numeric&&hit<=4&&query.terms.size>=11&&r.terms.size>=10&&isZh(query.s)){
+      const common=[...query.terms].filter(k=>r.terms.has(k));
+      if(common.length && common.every((term,i)=>i===0||term[0]===common[i-1].at(-1)))continue;
+    }
+    if(r.s!==query.s&&hit<=1&&numeric===0&&tag===1&&query.kinds.length===1&&query.kinds[0]==='study')continue;
     let v=score/Math.sqrt(5+r.terms.size);
     if(r.age&&!sharedAge(query.age,r.age))v*=.58;
     if(query.age&&sharedAge(r.age,query.age))v*=1.7;
@@ -414,13 +817,13 @@ function basis(r){
   return r.s.replace(/[+-]?\d+(?:,\d{3})*(?:\.\d+)?/g,'#').replace(/[\s，。.,!]+/g,'');
 }
 function findConflict(q,main,ranks) {
-  if(main.nums.length!==1||!q.nums.length||!main.kinds.length)return;
+  if(main.nums.length!==1||!q.nums.length)return;
   const [a]=main.nums;
-  if(!a.unit)return;
+
   return ranks.find(r=>r!==main&&r.source!==main.source&&
     r.nums.length===1&&r.nums[0].unit===a.unit&&r.nums[0].value!==a.value&&
     r.year===main.year&&r.age===main.age&&rx(r.s,timing)===rx(main.s,timing)&&
-    (basis(r)===basis(main)||(main.kinds.some(k=>['attendance','sample','questionnaire'].includes(k)&&r.kinds.includes(k))&&[...r.terms].filter(token=>!number(token)&&!concept(token)&&main.terms.has(token)).length>=2)));
+    (basis(r)===basis(main)||(a.unit&&main.kinds.some(k=>['attendance','sample','questionnaire'].includes(k)&&r.kinds.includes(k))&&[...r.terms].filter(token=>!number(token)&&!concept(token)&&main.terms.has(token)).length>=2)));
 }
 function chooseNumber(row,y) {
   const nums=row.nums;
@@ -469,6 +872,19 @@ function issueFactory(record) {
     record.issues.push(issue);
   };
 }
+function preservesLimit(d,s,qualifier){
+  const size=s.match(/(?:fewer|more|less) than [\w-]+ [\w-]+/i)?.[0];
+  if(size&&norm(d).includes(norm(size)))return true;
+  const limit=(qualifier||s).match(/(?:仅限于?|只覆盖|限定于)([^，。,.;；\n]{2,24})/);
+  if(limit&&d.includes(limit[1]))return true;
+  const condition=s.match(/(?:在|^)([^，。]{2,10})(?:环境|条件)下/);
+  if(condition&&d.includes(condition[1]+'时'))return true;
+  if(/limited to|restricted to/i.test(s)&&/\bonly\b/i.test(d)){
+    const group=s.split(/(?:limited|restricted) to /i)[1]?.split(/[.,;]/)[0];
+    if(group&&norm(d).includes(norm(group)))return true;
+  }
+  return false;
+}
 function compare(q,ranks,index,lang,prev) {
   const t=(z,e)=>lang.startsWith('en')?e:z;
   const {text,start,end}=q;
@@ -514,6 +930,7 @@ function compare(q,ranks,index,lang,prev) {
   const s=main.text, qualifier=limiting?.text||'';
   const exact=plain(s)===plain(d);
   if(exact)return rec;
+
   const scoped=rx(qualifier,restricted)||rx(s,constraints)||rx(s,restricted);
   const group=main.age||main.group;
   const subset=child&&q.nums.find(y=>child.nums.some(x=>sameMeasure(x,y))&&!main.nums.some(x=>sameMeasure(x,y)));
@@ -524,14 +941,14 @@ function compare(q,ranks,index,lang,prev) {
     cite(child);
     const who=child.age||child.group;
     add('scope',who?t(subset.raw+' 对应“'+who+'”这一组，请核对适用人群。',subset.raw+' applies to the “'+who+'” group. Check who is covered.'):t('这个数值出现在分组说明中，请核对能否代表整体。','This number occurs in a subgroup description. Check the population.'),subset.raw);
-  } else if(!neg.test(d)&&((wide&&scoped&&!s.includes(wide))||
+  } else if(!neg.test(d)&&!preservesLimit(d,s,qualifier)&&((wide&&scoped&&!s.includes(wide))||
       (main.age&&!sharedAge(main.age,draftAge)&&!q.s.includes(main.age)&&!(main.nums.filter(n=>n.unit==='%').length>1&&q.nums.some(n=>sameMeasure(main.nums.find(a=>a.unit==='%'),n))))||
       (!draftAge&&q.group&&main.group&&q.group!==main.group&&q.nums.length)||
       (/仅限|只覆盖|restricted to|limited to/i.test(s+' '+qualifier)&&q.nums.length&&!restricted.test(d)&&!/(?:此次|这次|本次)调查中|in (?:this|the) survey/i.test(d)))){
     const basis=rx(qualifier,/(?:restricted|limited) to [^.,;\n]{1,45}/i)||rx(qualifier,restricted)||rx(s,constraints)||group||scoped;
     add('scope',t('原文写的是“'+basis+'”，请核对适用范围。','The source specifies “'+basis+'”. Check the population or conditions.'),wide||rx(d,age)||rx(d,audience)||q.nums[0]?.raw);
   }
-  if(constraints.test(s)&&!constraints.test(d)&&!restricted.test(d)&&!/(城市|农村|受访)/.test(d))
+  if(!preservesLimit(d,s,qualifier)&&constraints.test(s)&&!constraints.test(d)&&!restricted.test(d)&&!/(城市|农村|受访)/.test(d))
     add('scope',t('请保留原文的适用条件“'+rx(s,constraints)+'”。','Check the limiting condition “'+rx(s,constraints)+'”.'));
   const name=rx(d,entity),owner=rx(s,entity);
   if(name&&owner&&name!==owner&&!/^(?:该|本|据|截至|目前|上述|下属|旗下|全资)/.test(name)&&!s.includes(name)&&!d.includes(owner))
@@ -546,6 +963,25 @@ function compare(q,ranks,index,lang,prev) {
   if(oppositeNoise)add('scope',t('测试环境发生变化，指标可能不再适用。','Check the change in acoustic conditions.'),rx(d,/安静|静音|嘈杂|噪声|quiet|silent|noisy/i));
   if(!neg.test(s)&&/未增长|未下降|未提升|尚未完成|未提高|never|did not/i.test(d)&&!possibility.test(s))
     add('negation',t('稿件新增否定表述，请对照原句确认。','The draft introduces a negation. Check the passage.'),rx(d,neg));
+  if(prior&&/^\s*(?:in those|of those|these|those|其中|在此|这些)/i.test(s)&&
+      /单一|仅在|\b(?:single|one|only|limited to)\b/i.test(prior.text)&&/全国|全球|\b(?:across the country|nationwide|worldwide)\b/i.test(d)){
+    cite(prior);add('scope',t('上一句限定了调查范围，请核对样本。','Check the sampling restriction in the preceding sentence.'),rx(d,/全国|全球|across the country|nationwide|worldwide/i));
+  }
+  if(next&&q.nums.length===1&&main.nums.length===1&&sameMeasure(q.nums[0],main.nums[0])&&
+      !next.nums.some(x=>sameMeasure(q.nums[0],x))){
+    const setting=d.match(/(?:\b(?:in|at|under|on) (?:the )?(?:[a-z-]+ ){1,2}(?:mode|brightness|temperature|setting|speed|load|soil|power|pressure|resolution)\b|(?:在|处于)[^，。]{2,12}(?:模式|亮度|温度|压力|分辨率|速度))/i)?.[0];
+    if(setting&&next.s.includes(norm(setting))&&!main.s.includes(norm(setting))){
+      cite(next);add('scope',t('稿件里的条件出现在下一句，请核对它对应的数值。','The draft uses a condition from the next sentence. Check its measurement.'),setting);
+    }
+  }
+  if(!neg.test(d)&&next&&neg.test(next.text)&&/(?:does not include|不包括|不支持|未公布|未披露|未发布|未测量|not measured)/i.test(next.text)){
+    const blocked=next.text.split(/(?:does not include|不包括|不支持|未公布|未披露|未发布|未测量|not measured)/i);
+    const matches=(v)=>[...tokens(norm(v))].filter(k=>q.terms.has(k)&&!main.terms.has(k)).length;
+    const added=/(?:包括|支持|公布|发布|披露|测量|\b(?:includes?|reported|measured)\b)/i;
+    if(added.test(d)&&(matches(blocked[1])>=2||matches(blocked[0])>=2)){
+      cite(next);add('negation',t('下一句含有否定或例外，请核对具体对象。','The following sentence contains a denial or exception. Check which object it concerns.'),rx(d,added));
+    }
+  }
   const peers=Array.from(new Set([main,...ranks.slice(1,4),prior,next].filter(Boolean)));
   function cue(kind,re,opposite,z,en){
     if(opposite.test(d))return;
@@ -572,8 +1008,19 @@ function compare(q,ranks,index,lang,prev) {
     const limited=peers.find(r=>/仅限|限制|restricted to|limited to|limits? .{0,50} to|volunteers|interviewed/i.test(r.s));
     if(limited&&!broad.test(limited.s)){cite(limited);add('scope',t('请核对材料对适用对象的限定。','Check the restrictions on who is covered.'),wide)}
   }
+  // A following sentence may report completions separately from intake.
+  const inputAction=/(?:接收|收到|送来|受理|收集|\b(?:took in|received|accepted|collected|submitted)\b)/i;
+  const resultAction=/(?:修复|修好|完成|通过|获批|售出|\b(?:repaired|fixed|completed|approved|sold|restored)\b)/i;
+  const continuation=next&&next.nums.length===1&&main.nums.length===1&&q.nums.length===1&&
+    inputAction.test(s)&&!resultAction.test(s)&&resultAction.test(next.text)&&resultAction.test(d)
+    &&/其中|这些|上述|该批|\b(?:of them|of those|of these)\b/i.test(next.text);
+  if(continuation)cite(next);
   if(!conflict){
     for(const y of q.nums){
+      if(continuation){
+        if(!sameMeasure(next.nums[0],y))add('number',t('请区分收到的总量和下一句写明的完成量。','Compare the intake with the completed count in the next sentence.'),y.raw);
+        continue;
+      }
       if(wrongSubset&&subset===y)continue;
       const calc=derived(q,peers,y);
       if(calc){
@@ -611,15 +1058,20 @@ function compare(q,ranks,index,lang,prev) {
   if(achieved.test(d)&&/announced|公告|宣布/i.test(s)&&new Set(s.match(new RegExp(month,'ig'))).size>1&&rx(d,month)===rx(s,month))
     add('time',t('请区分公告日与计划实现日期。','Check the announcement date against the planned event date.'),rx(d,month));
   const m1=rx(s,month),m2=rx(d,month);
-  if(m1&&m2&&m1.toLowerCase()!==m2.toLowerCase()&&!norm(d).includes(m1.toLowerCase()))
+  if(m1&&m2&&!norm(s).includes(m2.toLowerCase())&&!norm(d).includes(m1.toLowerCase()))
     add('time',t('请核对原文提及的月份 '+m1+'。','The source mentions '+m1+'. Check the month.'),m2);
+  if(m2&&/\b(?:re)?open(?:s|ing|ed)?\b/i.test(d)){
+    const target=s.match(new RegExp('\\b(?:re)?open(?:s|ing|ed)? (?:on |in )?('+month.source+')','i'))?.[1];
+    if(target&&norm(target)!==norm(m2)&&!norm(d).includes(norm(target)))
+      add('time',t('请核对原文中的开放时间“'+target+'”。','Check the opening month “'+target+'”.'),m2);
+  }
   const sourceYears=uniq(Array.from(s.matchAll(new RegExp(yearly,'ig')),m=>m[0]));
   if(q.year&&sourceYears.length&&!sourceYears.some(x=>x.startsWith(q.year)||q.year.startsWith(x)))
     add('time',t('原文时间为 '+sourceYears.slice(0,3).join('、')+'，请核对数据所属时期。','The source refers to '+sourceYears.slice(0,3).join(', ')+'. Check the date or reporting period.'),rx(d,yearly));
   for(const re of frequency){
     const annual=/每年|每年度|annually|per year/i.test(d)&&/每月|weekly|monthly/i.test(s)&&q.nums.some(n=>n.unit==='hours');
     if(re.test(d)&&(annual||(!re.test(s)&&!peers.some(r=>re.test(r.s)&&r.nums.length&&q.nums.some(y=>sameMeasure(r.nums[0],y)))))){
-      add('frequency',t('材料没有说明“'+rx(d,re)+'”这一频率，请核对观察期和发生频率。','The source does not establish the frequency “'+rx(d,re)+'”. Check the reporting window.'),rx(d,re));
+      add('frequency',t('匹配片段未说明“'+rx(d,re)+'”这一频率，请核对观察期和发生频率。','The passage does not establish the frequency “'+rx(d,re)+'”. Check the reporting window.'),rx(d,re));
       break;
     }
   }
@@ -635,7 +1087,15 @@ function compare(q,ranks,index,lang,prev) {
   if(possibility.test(s)&&(!possibility.test(d)||(achieved.test(d)&&!achieved.test(s)&&!neg.test(d)))){
     add('forecast',t('原文保留了“'+rx(s,possibility)+'”，请核对是否把预期写成了事实。','The source includes “'+rx(s,possibility)+'”. Check whether a possibility or plan became a fact.'),rx(d,achieved));
   }
-  if(neg.test(s)&&!neg.test(d)&&!(correlation.test(d)&&/因果|causal/i.test(s))&&!(/不代表|cannot generalize|not representative/i.test(s)&&restricted.test(d))&&
+  // A negative clause about a different object need not negate this claim.
+  const pieces=s.split(/[，；;]|\b(?:but|whereas|however)\b/i);
+  const shared=part=>[...tokens(norm(part))].filter(k=>q.terms.has(k)&&!number(k)).length;
+  const separate=pieces.length>1&&pieces.some(m=>neg.test(m)&&shared(m)<2)
+    &&pieces.some(m=>!neg.test(m)&&shared(m)>=3)&&!pieces.some(m=>neg.test(m)&&shared(m)>=2);
+  const explicitPermission=pieces.some(m=>!neg.test(m)&&shared(m)>=3&&/仍可|允许|可从|可以|仍能/.test(m))&&/可以|允许|能从|能够/.test(d);
+  const caveatOnly=/[，,；;](?:问卷|研究|报告|调查|本次调查)?(?:没有|并未|未曾|未)(?:询问|调查|采集|收集|统计|涉及|分析)/.test(s)&&!preference.test(d);
+  const equivalentNeg=(/\bnot (?:lifted|ended|removed)\b.{0,50}\b(?:closure|ban)\b/i.test(s)&&/\b(?:remains? closed|still closed|still banned)\b/i.test(d))||/\bno\b.{1,70}\bout of (?:service|order)\b/i.test(s)&&/\b(?:all|every)\b.{1,70}\b(?:in service|operational|in operation)\b/i.test(d);
+  if(neg.test(s)&&!separate&&!explicitPermission&&!caveatOnly&&!equivalentNeg&&!neg.test(d)&&!(correlation.test(d)&&/因果|causal/i.test(s))&&!(/不代表|cannot generalize|not representative/i.test(s)&&restricted.test(d))&&
     !rec.issues.some(v=>['causal','scope','forecast'].includes(v.kind))){
     add('negation',t('原文出现“'+rx(s,neg)+'”，请确认否定含义仍在。','Check whether the original negation “'+rx(s,neg)+'” still applies.'),rx(d,achieved));
   }
@@ -643,6 +1103,14 @@ function compare(q,ranks,index,lang,prev) {
     if(rec.evidence.length>=2)break;
     if(r.source!==main.source&&q.nums.some(y=>r.nums.some(x=>sameMeasure(x,y)))&&
        (main.kinds.some(k=>r.kinds.includes(k))||[...r.terms].filter(w=>!number(w)&&q.terms.has(w)).length>=2))cite(r);
+  }
+  for(const change of semanticChanges(d,s,lang)){
+    if(change.kind==='attribution'&&name&&owner&&name!==owner)continue;
+    add(change.kind,change.reason,change.term);
+  }
+  if(!rec.issues.some(i=>['number','time','scope','unit','conflict'].includes(i.kind))){
+    const binding=checkBindings(d,s,lang);
+    if(binding)add(binding.kind,binding.reason,binding.term);
   }
   if(rec.issues.length&&!conflict&&!lead&&!limiting&&rec.evidence.length===1&&s.length<=250&&!rec.issues.some(v=>v.kind==='independence')&&isZh(s)===isZh(d)){
     rec.suggestion=s;
@@ -667,6 +1135,128 @@ function review(draft,sources,lang='zh') {
 
 return review;
 })();
+const inspectDraft = review;
+const createRecovery = (()=>{
+// The UI opts in per draft and supplies sessionStorage. This module never reads
+// global browser storage, merges records or persists engine results.
+function createRecovery(storage) {
+  const key = 'trace.reviewer.session.v1';
+  const lifetime = 12 * 60 * 60 * 1000;
+  const maxSize = 1_000_000; // UTF-16 units, including escaped text and metadata
+
+  function check(valid) {
+    if (!valid) throw new Error('Invalid recovery data');
+  }
+
+  // Accept only own data fields. Reject prototypes, accessors and custom
+  // serializers, including properties that JSON.stringify would otherwise skip.
+  function record(value, allowed) {
+    check(value !== null && typeof value === 'object');
+    const proto = Object.getPrototypeOf(value);
+    check(proto === Object.prototype || proto === null);
+    const fields = Reflect.ownKeys(value);
+    if (allowed) check(fields.length === allowed.length);
+    for (const field of fields) {
+      check(typeof field === 'string' && (!allowed || allowed.includes(field)));
+      const descriptor = Object.getOwnPropertyDescriptor(value, field);
+      check(descriptor.enumerable && Object.hasOwn(descriptor, 'value'));
+    }
+    return fields;
+  }
+
+  function array(values, length) {
+    check(Array.isArray(values) && values.length === length);
+    check(Object.getPrototypeOf(values) === Array.prototype);
+    check(Reflect.ownKeys(values).length === length + 1);
+    for (let i = 0; i < length; i++) {
+      const entry = Object.getOwnPropertyDescriptor(values, i);
+      check(entry && Object.hasOwn(entry, 'value'));
+    }
+  }
+
+  function validate(data) {
+    const mode=data!=null&&Object.hasOwn(data,'all');
+    record(data, ['lang', 'draft', 'title', 'sources', 'selected', 'done', ...(mode?['all']:[])]);
+    if(mode)check(typeof data.all==='boolean');
+    const {lang, draft, title, sources, selected, done} = data;
+    check(lang === 'zh' || lang === 'en');
+    check(typeof title === 'string' && title.length <= 256);
+    check(typeof draft === 'string' && draft.length <= 12000 && draft.trim());
+    // The caller checks actual sentence indices against the rebuilt review.
+    check(Number.isSafeInteger(selected) && selected >= 0 && selected < draft.length);
+    check(Array.isArray(sources) && sources.length > 0 && sources.length <= 10);
+    array(sources, sources.length);
+    let remaining = 60000;
+    for (const source of sources) {
+      const pdf = source != null && Object.hasOwn(source, 'pages');
+      const notices=pdf&&Object.hasOwn(source,'notices');
+      record(source, pdf ? ['name', 'text', 'pages', ...(notices?['notices']:[])] : ['name', 'text']);
+      if(notices){
+        check(Array.isArray(source.notices)&&source.notices.length<=3);
+        array(source.notices,source.notices.length);
+        for(const msg of source.notices)check(typeof msg==='string'&&msg.length<=1200);
+      }
+      check(typeof source.name === 'string' && source.name.length <= 256);
+      check(typeof source.text === 'string' && source.text.length <= remaining && source.text.trim());
+      if (pdf) {
+        array(source.pages, source.text.split(/\r\n?|\n/).length);
+        for (const page of source.pages) check(Number.isInteger(page) && page >= 1 && page <= 100);
+      }
+      remaining -= source.text.length;
+    }
+    let characters = 0;
+    for (const index of record(done)) {
+      check(/^(0|[1-9]\d*)$/.test(index) && Number(index) < draft.length);
+      const action = done[index];
+      record(action, ['type', 'text']);
+      check(['edit', 'extract', 'keep'].includes(action.type));
+      // A kept sentence may occupy the entire draft. The editor can also
+      // shorten such a sentence without first cutting it to 4,000 characters.
+      const limit = action.type === 'keep' ? draft.length : Math.max(draft.length, 4000);
+      check(typeof action.text === 'string' && action.text.length <= limit && action.text.trim());
+      characters += action.text.length;
+      check(characters <= maxSize);
+    }
+    return data;
+  }
+
+  function clear() {
+    storage.removeItem(key);
+  }
+
+  function save(snapshot) {
+    const payload = JSON.stringify({savedAt: Date.now(), snapshot: validate(snapshot)});
+    check(payload.length <= maxSize);
+    // A single setItem preserves the previous snapshot if the quota is exceeded.
+    storage.setItem(key, payload);
+  }
+
+  function load() {
+    const payload = storage.getItem(key);
+    if (payload === null) return null;
+    check(typeof payload === 'string' && payload.length <= maxSize);
+    let envelope;
+    try {
+      envelope = JSON.parse(payload);
+    } catch {
+      throw new Error('Invalid recovery data');
+    }
+    record(envelope, ['savedAt', 'snapshot']);
+    const now = Date.now();
+    check(Number.isSafeInteger(envelope.savedAt) && envelope.savedAt >= 0 && envelope.savedAt <= now);
+    if (now - envelope.savedAt >= lifetime) {
+      clear();
+      throw new Error('Recovery expired');
+    }
+    return validate(envelope.snapshot);
+  }
+
+  return {load, save, clear};
+}
+
+return createRecovery;
+})();
+const getPdfReader = null;
 // All fixtures are fictional. No example-specific rule labels or suggestions.
 const examples={
 zh:[
@@ -774,10 +1364,85 @@ const kinds={
  time:['时间不一致','Check the time frame'], forecast:['预测写成了事实','Uncertainty lost'],frequency:['频率有变化','Frequency changed'],
  preference:['行为写成了偏好','Behavior vs. preference'],negation:['否定含义有变化','Negation changed'],
  conflict:['材料说法不一','Conflicting sources'],independence:['来源独立性待查','Independence unclear'],
- causal:['关联写成了因果','Causality implied'],other:['建议核对','Check the wording']
+ metric:['统计口径有变化','Measure changed'],causal:['关联写成了因果','Causality implied'],other:['建议核对','Check the wording']
 };
 const kind=k=>t(...(kinds[k]||kinds.other));
-const loc=(s,i)=>s.locations?.[i-1]||t('第 '+i+' 行','Line '+i);
+const loc=(s,i)=>s.pages?t('第 '+s.pages[i-1]+' 页','Page '+s.pages[i-1]):s.locations?.[i-1]||t('第 '+i+' 行','Line '+i);
+// Explicit opt-in for a single draft in this tab. The desktop preloaded
+// editor never consults browser storage, even on restore.
+let pinned=null;
+function forget(){
+  try{
+    createRecovery(window.sessionStorage).clear();
+    pinned=null;
+    return true;
+  }catch{
+    openDialog(t('无法移除恢复副本','Could not remove saved data'));
+    inside.append(el('p',t('浏览器阻止了清除操作。请关闭标签页，并检查浏览器的站点数据。','The browser blocked removal. Close this tab and check site data.')));
+    return false;
+  }
+}
+function checkpoint(enable=false){
+  if(preload||!w||(!enable&&pinned!==w.key))return;
+  try{
+    const {title,draft,sources,done,selected}=w;
+    createRecovery(window.sessionStorage).save({title,draft,sources,lang,done,selected,all:!!w.all});
+  }catch{
+    // The previous draft still owns the storage slot until setItem succeeds.
+    const again=pinned===w.key;
+    if(again)w.saveFailed=true;
+    render();
+    openDialog(t('未保存本次修改','Changes not saved'));
+    inside.append(el('p',t('刷新时最多只能恢复上次成功保存的内容。当前稿件仍在本页，请先导出。','Only the previous successful save, if any, can be restored. Export this draft before refreshing.')),
+      btn(t('重试','Retry'),()=>{modal.close();checkpoint(true)},'reset','ghost'),
+      btn(t('导出','Export'),share,'download','mainBtn'));
+    return;
+  }
+  if(enable||w.saveFailed){
+    pinned=w.key;w.saveFailed=false;render();
+  }
+}
+function restore(){
+  if(preload)return;
+  let storage;
+  try{storage=createRecovery(window.sessionStorage)}catch{return}
+  try{
+    const saved=storage.load();
+    if(!saved)return;
+    lang=saved.lang;
+    const rows=compare(saved);
+    if(!rows[saved.selected]||Object.keys(saved.done).some(i=>{
+      const item=saved.done[i],row=rows[i];
+      if(!row)return true;
+      if(item.type==='keep')return item.text!==row.text;
+      if(item.type==='extract')return !row.evidence.length||row.evidence.map(e=>e.text).join('').replace(/\s/g,'')!==item.text.replace(/\s/g,'');
+      return false;
+    }))throw Error('Draft no longer aligns');
+    pinned='draft'+(++serial);
+    w={...saved,rows,key:pinned,undo:[]};sessions.set(w.key,w);
+    select(w.selected,false,false);
+    notify(t('已恢复本标签页的稿件和选择','Draft and decisions restored'));
+  }catch(e){
+    try{storage.clear()}catch{}
+    notify(e.message==='Recovery expired'?t('上次稿件的恢复期限已过','Saved draft expired'):t('本标签页无法恢复上次稿件','Could not restore this tab’s draft'));
+  }
+}
+function offerRecovery(form,editing){
+  if(preload)return null;
+  const consent=el('input');consent.type='checkbox';
+  consent.checked=editing&&w.key===pinned;
+  const line=el('label','','remember');
+  line.append(consent,el('span',t('刷新后恢复这篇稿件','Restore this draft on reload')));
+  const note=el('p','','hint');
+  function describe(){
+    note.textContent=consent.checked?t('稿件、材料和已保存的修改将以明文暂存在本标签页，替换上一份。12 小时无操作后，下次读取时清除。','Plain text and saved decisions replace this tab’s previous copy. Removed on next read after 12 hours of inactivity.'):
+      t('默认不保存。刷新前请导出。','Off by default. Export before reloading.');
+  }
+  consent.onchange=describe;describe();
+  form.append(line,note);
+  return consent;
+}
+
 function compare(input){
   const rows=inspectDraft(input.draft,input.sources,lang);
   if(!rows.length)throw Error(t('没有可核对的句子。','No sentences to check.'));
@@ -793,8 +1458,7 @@ function compare(input){
   }
   return rows;
 }
-function start(input){
-  const rows=compare(input);
+function start(input,rows=compare(input)){
   w={...input,rows,selected:0,done:{},undo:[]};
   sessions.set(w.key,w);
   w.selected=pending()[0]??0;
@@ -820,7 +1484,7 @@ function picker(){
   else inside.append(choice(t('移除此稿及材料','Remove this draft and sources'),'x',()=>{
     openDialog(t('移除当前稿件？','Remove this draft?'));
     inside.append(el('p',t('本页中的修改记录与参考材料也会清除。','The sources and edits for this draft will be cleared.')),
-      btn(t('确认移除','Remove'),()=>{sessions.delete(w.key);openExample(0)},'x','ghost'));
+      btn(t('确认移除','Remove'),()=>{if(w.key===pinned&&!forget())return;sessions.delete(w.key);openExample(0)},'x','ghost'));
   }));
 }
 function status(i){
@@ -829,6 +1493,7 @@ function status(i){
 }
 function pending(){
   const ids=w.rows.map((_,i)=>i);
+  if(w.all)return ids.filter(i=>!w.done[i]);
   return ['check','missing'].flatMap(type=>ids.filter(i=>status(i)===type));
 }
 function currentText(i){return w.done[i]?.text??w.rows[i].text}
@@ -837,8 +1502,8 @@ function revised(){
   w.rows.forEach((r,i)=>{parts.push(w.draft.slice(end,r.start),currentText(i));end=r.end});
   return parts.join('')+w.draft.slice(end);
 }
-function select(i,fromArticle=false){
-  w.selected=i;render();
+function select(i,fromArticle=false,persist=true){
+  w.selected=i;render();if(persist)checkpoint();
   const n=$('sentence'+i);
   if(mobile.matches){
     if(fromArticle||$('prose').offsetHeight>innerHeight/2)$('inspector').scrollIntoView({block:'start'});
@@ -857,7 +1522,7 @@ function apply(text,type){
   const i=w.selected;
   w.undo.push([i,w.done[i]]);w.done[i]={text,type};
   const ids=pending();
-  const next=ids.find(n=>n>i)??ids[0]??i;
+  const next=w.all?(ids.find(n=>n>i)??ids[0]??i):(ids[0]??i);
   select(next);
   notify(type==='keep'?t('已保留原句，可撤销','Kept original · Undo available'):t('已修改，可撤销','Applied · Undo available'));
 }
@@ -876,7 +1541,7 @@ function render(){
   label($('locale'),t('English','中文'),'globe',()=>{
     lang=t('en','zh');
     if(w.sample!=null)openExample(w.sample);
-    else{w.rows=compare(w);render()}
+    else{w.rows=compare(w);render();checkpoint()}
   });
   label($('new'),t('核对新稿','New draft'),'plus',()=>editor('new'));
   label($('showSources'),t('参考材料 ','Sources ')+w.sources.length,'stack',sources);
@@ -888,6 +1553,13 @@ function render(){
   $('heading').textContent=w.title;
   const text=w.sample!=null?t('虚构示例','Fictional example'):t('待审稿件','Draft');
   $('paperMeta').replaceChildren(icon('paper'),el('span',text),el('span',t(w.rows.length+' 句',w.rows.length+(w.rows.length===1?' sentence':' sentences')),'sub'));
+  if(pinned===w.key){
+    const off=btn(w.saveFailed?t('恢复副本未更新','Recovery out of date'):t('已开启刷新恢复','Recovery on'),()=>{
+      if(forget()){render();notify(t('已清除恢复副本，当前稿件仍在本页','Recovery copy cleared. Draft still open.'))}
+    },'shield','recovery');
+    off.title=t('关闭并清除本稿的恢复副本','Turn off and remove this recovery copy');
+    $('paperMeta').append(off);
+  }
   const prose=$('prose');prose.replaceChildren();
   let p=el('p'),end=0;
   prose.append(p);
@@ -931,8 +1603,8 @@ function evidenceBox(r,interactive=true){
     const s=w.sources[k],ref=el('div','','ref');
     const first=hits[0].line,last=hits.at(-1).line;
     let location=loc(s,first);
-    if(last>first&&last===first+1&&!s.locations)location=t('第 '+first+'–'+last+' 行','Lines '+first+'–'+last);
-    if(hits.some(e=>e.line!==first)&&(s.locations||last!==first+1)){
+    if(last>first&&last===first+1&&!s.locations&&!s.pages)location=t('第 '+first+'–'+last+' 行','Lines '+first+'–'+last);
+    if(hits.some(e=>e.line!==first)&&(s.locations||s.pages||last!==first+1)){
       location=[...new Set(hits.map(e=>loc(s,e.line)))].join(' · ');
     }
     const link=interactive?btn(s.name,()=>viewSource(k,hits),'file','refHead'):el('div','','refHead');
@@ -946,8 +1618,19 @@ function evidenceBox(r,interactive=true){
 }
 function detail(){
   const r=w.rows[w.selected],type=status(w.selected),list=pending(),j=list.indexOf(w.selected);
-  label($('progress'),t('证据核对','Evidence review'),'scan');
-  $('counter').textContent=j>=0?(j+1)+' / '+list.length:t('第 '+(w.selected+1)+' 句','Sentence '+(w.selected+1));
+  const modes=$('progress');modes.replaceChildren();
+  for(const [all,text] of [[false,t('看疑点','Flags')],[true,t('逐句核对','Every sentence')]]){
+    const button=btn(text,()=>{
+      w.all=all;
+      const ids=pending();
+      const target=all?(ids[0]??0):(ids[0]??w.selected);
+      select(target,mobile.matches);
+    });
+    button.setAttribute('aria-pressed',String(!!w.all===all));
+    button.title=all?t('按稿件顺序核对所有未处理的句子','Review every remaining sentence in order'):t('只跳转到有提示或未匹配的句子','Jump to flags and unmatched sentences');
+    modes.append(button);
+  }
+  $('counter').textContent=w.all?(w.selected+1)+' / '+w.rows.length:j>=0?(j+1)+' / '+list.length:t('第 '+(w.selected+1)+' 句','Sentence '+(w.selected+1));
   iconBtn($('prev'),'left',t('上一处','Previous'),()=>move(-1));
   iconBtn($('next'),'right',t('下一处','Next'),()=>move(1));
   $('prev').disabled=$('next').disabled=w.rows.length===1||(j>=0&&list.length===1);
@@ -975,9 +1658,9 @@ function detail(){
   const actions=el('div','','actions');
   const author=btn(t('手动修改','Edit sentence'),()=>editOne(),'pencil','ghost');
   if(type==='saved'){
-    if(!list.length)body.append(el('p',t('所有标记已处理，可导出修订稿。','All flags handled. Your draft is ready to export.'),'why'));
+    if(!list.length)body.append(el('p',Object.keys(w.done).length===w.rows.length?t('每句都已处理，可导出修订稿。','All sentences handled. Ready to export.'):t('标记已处理。还有未标记的句子，可切换到「逐句核对」。','Flags handled. Select Every sentence to check the rest.'),'why'));
     actions.append(btn(t('恢复原句','Restore'),()=>{
-      w.undo.push([w.selected,w.done[w.selected]]);delete w.done[w.selected];render();
+      w.undo.push([w.selected,w.done[w.selected]]);delete w.done[w.selected];render();checkpoint();
     },'undo','ghost'),btn(t('导出','Export'),share,'download','mainBtn'));
   }else{
     const [a,b]=r.evidence;
@@ -995,16 +1678,21 @@ function detail(){
     actions.append(author,btn(t('保留原句','Keep as is'),()=>apply(r.text,'keep')));
   }
   body.append(actions);
-  if(type==='check'||type==='missing')body.append(el('p',t('处理后自动跳到下一处。','Moves to the next flag after review.'),'meta'));
+  if(w.all)body.append(el('p',t('已处理 '+Object.keys(w.done).length+' 句，共 '+w.rows.length+' 句。',Object.keys(w.done).length+' of '+w.rows.length+' sentences handled.'),'meta'));
+  else if(type==='check'||type==='missing')body.append(el('p',t('处理后自动跳到下一处。','Moves to the next flag after review.'),'meta'));
 }
 mobile.addEventListener('change',()=>{if(w)render()});
 function sources(){
   openDialog(t('参考材料','Sources'));
-  w.sources.forEach((s,k)=>inside.append(choice(s.name, 'file',()=>viewSource(k,[]))));
+  w.sources.forEach((s,k)=>{
+    inside.append(choice(s.name, 'file',()=>viewSource(k,[])));
+    if(s.notices)inside.append(el('p',s.notices.join(' '),'hint fileNotice'));
+  });
   inside.append(btn(t('编辑材料','Edit sources'),()=>editor('edit'),'pencil','ghost'));
 }
 function viewSource(k,hits){
   const doc=w.sources[k];openDialog(doc.name);
+  if(doc.notices)inside.append(el('p',doc.notices.join(' '),'hint fileNotice'));
   const chosen=new Set(hits.map(h=>h.line));
   inside.append(el('p',hits.length?t('绿色为匹配行。','Matched lines are green.'):t('全文','Full source'),'hint'));
   const lines=doc.text.split(/\r\n?|\n/);
@@ -1032,6 +1720,7 @@ function editOne(){
   if(r.evidence.length)inside.append(evidenceBox(r,false));
   const edit=el('textarea');edit.value=currentText(w.selected);edit.rows=4;edit.maxLength=4000;
   edit.spellcheck=false;
+  edit.maxLength=Math.max(edit.maxLength,edit.value.length);
   edit.setAttribute('aria-label',t('修改后的句子','Your revision'));
   const save=btn(t('保存修改','Apply edit'),()=>{
     const s=edit.value.trim();
@@ -1048,10 +1737,11 @@ function help(){
   openDialog(t('怎样核对稿件','How to review'));
   const copy=[
     [t('放入稿件和参考材料','Add a draft and sources'),t('先粘贴一篇稿件，再逐份添加参考材料。可打开 UTF-8 的 TXT 和 Markdown 文件。在完整版中，可把解析后的 PDF、Word、PPT 等材料带入离线审稿器。','Paste a draft and add each reference separately. Import UTF-8 TXT or Markdown here. The full workspace can prepare a local reviewer with extracted PDF, Word and slide text.')],
-    [t('点选稿子里的句子','Select a sentence'),t('黄色是规则发现的疑点，虚线表示没有匹配到原文。点击文件名看上下文。没有标记的句子也可以点开复查。','Amber highlights show possible changes. Dashed lines mean no close match. Select the file name to see context. Even unmarked sentences are selectable.')],
+    [t('点选稿子里的句子','Select a sentence'),t('黄色是规则发现的疑点，虚线表示没有匹配到原文。点击文件名看上下文。选「逐句核对」可从头检查所有未处理的句子。','Amber highlights show possible changes. Dashed lines mean no close match. Select the file name to see context. Select Every sentence to go through all remaining sentences.')],
     [t('哪些地方可能会错','Limits'),t('这是实验性工具。它用中英文词语、数值和相邻句匹配，可能漏报或误报，尤其是跨语言、人物指代和复杂推论。匹配只提供线索，不证明事实。','This experimental tool uses Chinese and English words, figures and nearby sentences. Expect misses and false alarms, especially for translations, pronouns and inference. A match is a lead, not verification.')],
-    [t('本页不上传稿件','Your drafts stay on this page'),t('无需模型密钥。在浏览器中处理，刷新后清除。导出可得到修订稿或包含证据和编辑决定的明文记录，请妥善保管。','No API key. Reloading clears your work. Exports are plain text and can include excerpts and editorial decisions. Keep them private.')],
+    [t('本页不上传稿件','Your drafts stay on this page'),t('无需模型密钥。默认刷新后清空。可在新建或编辑时选择暂存，点击稿件上的恢复标记即可清除。导出可得到修订稿或包含证据和编辑决定的明文记录，请妥善保管。','No API key. Reload clears your work by default. Opt in when editing a draft. Click Recovery on to remove the copy. Exports are plain text and can include excerpts and editorial decisions. Keep them private.')],
   ];
+  if(getPdfReader)copy.splice(1,0,[t('PDF 参考材料','PDF sources'),t('每份最多 10 MB、100 页。仅读取文字层，不识别扫描图片。打开 PDF 时会从本站加载阅读组件，文件留在本机。','Up to 10 MB and 100 pages per file. Text layer only. The PDF reader loads from this site on demand. Files stay on your device.')]);
   for(const [title,text] of copy)inside.append(el('h3',title),el('p',text));
 }
 function editor(mode){
@@ -1069,31 +1759,55 @@ function editor(mode){
   const blocks=new Map();
   const error=message=>{alert.textContent=message;if(message)alert.scrollIntoView({block:'nearest'})};
   const add=btn(t('添加材料','Add source'),()=>addBlock({name:'',text:''},true),'plus','sm');
+  const statusLine=el('div','','readStatus');statusLine.setAttribute('role','status');
   const loadFiles=(multiple)=>{
-    const picker=el('input');picker.type='file';picker.accept='.md,.txt,.markdown';picker.multiple=multiple;
+    const picker=el('input');picker.type='file';picker.accept='.md,.txt,.markdown'+(multiple&&getPdfReader?',.pdf':'');picker.multiple=multiple;
     picker.onchange=async()=>{
       const files=Array.from(picker.files||[]);
       if(!files.length)return;
       const blank=Array.from(blocks.entries()).filter(([,v])=>!v.text.value.trim()&&!v.name.value.trim());
       if(multiple&&files.length+blocks.size-blank.length>10)return error(t('最多可放入 10 份材料。','Up to 10 sources.'));
-      if(files.some(f=>f.size>240000||!/\.(txt|md|markdown)$/i.test(f.name)))return error(t('仅支持不超过 240 KB 的 TXT 和 Markdown 文件。','Use TXT or Markdown files up to 240 KB each.'));
+      if(!form.isConnected)return;
+      error('');const imported=[],failures=[];
+      const controls=[...form.elements].filter(n=>!n.disabled);
+      controls.forEach(n=>n.disabled=true);
       try{
-        const docs=await Promise.all(files.map(async f=>{
-          const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
-          if(!text.trim()||text.includes('\u0000'))throw Error();
-          return {name:f.name,text};
-        }));
-        if(multiple){
-          blank.forEach(([b])=>{b.remove();blocks.delete(b)});
-          docs.forEach(s=>addBlock(s));
-        }else{
-          if(draft.value.trim()&&!confirm(t('用文件内容替换输入框中的稿件？','Replace the draft with this file?')))return;
-          draft.value=docs[0].text;if(!subtitle.value)subtitle.value=docs[0].name;
+        for(const f of files){
+          if(!form.isConnected||!modal.open)return;
+          try{
+            if(multiple&&getPdfReader&&/\.pdf$/i.test(f.name)){
+              statusLine.textContent=t('正在读取 ','Reading ')+f.name;
+              let reader;
+              try{reader=await getPdfReader()}catch{throw Error(t('PDF 组件无法加载，请粘贴文字。','PDF reader unavailable. Paste the source text.'))}
+              const pdf=await reader.readPdf(f,lang,(page,n)=>{statusLine.textContent=f.name+' · '+page+' / '+n});
+              imported.push(pdf);
+            }else{
+              if(f.size>240000||!/\.(txt|md|markdown)$/i.test(f.name))throw Error(t('文字文件限 UTF-8 TXT 或 Markdown，最多 240 KB。','Use UTF-8 TXT or Markdown files up to 240 KB.'));
+              let text;
+              try{text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())}catch{}
+              if(!text?.trim()||text.includes('\u0000'))throw Error(t('请确认文件为 UTF-8 文本且非空。','Check for non-empty UTF-8 text.'));
+              imported.push({name:f.name,text});
+            }
+          }catch(err){failures.push(f.name+' · '+err.message)}
         }
-        error('');
-      }catch{error(t('无法读取。请确认文件为 UTF-8 文本且非空。','Cannot read file. Check for non-empty UTF-8 text.'))}
+        if(!form.isConnected||!modal.open)return;
+        if(multiple&&imported.length){
+          blank.forEach(([b])=>{b.remove();blocks.delete(b)});
+          imported.forEach(s=>addBlock(s));
+        }else if(imported.length){
+          if(draft.value.trim()&&!confirm(t('用文件内容替换输入框中的稿件？','Replace the draft with this file?')))return;
+          draft.value=imported[0].text;if(!subtitle.value)subtitle.value=imported[0].name;
+        }
+        error(failures.join('\n'));
+      }finally{
+        controls.forEach(n=>n.disabled=false);
+        add.disabled=blocks.size>=10;statusLine.textContent='';
+      }
     };
-    picker.click();
+    picker.hidden=true;
+    picker.addEventListener('cancel',()=>picker.remove(),{once:true});
+    picker.addEventListener('change',()=>picker.remove(),{once:true});
+    form.append(picker);picker.click();
   };
   function addBlock(source,focus=false){
     const block=el('div','','block'),line=el('div','','group');
@@ -1104,20 +1818,30 @@ function editor(mode){
       block.remove();blocks.delete(block);add.disabled=false;
     });
     line.append(icon('file'),name,remove);
-    block.append(line,text);area.append(block);
+    block.append(line,text);
+    if(source.pages||source.locations){
+      const note=el('p','','hint fileNotice');
+      text.oninput=()=>{
+        const same=source.text===text.value;
+        note.textContent=same?(source.notices?.join(' ')||t('保留原始位置，请核对解析结果。','Original locations retained. Check the extracted text.')):t('文字已改动，将改用行号定位。','Text changed. Citations will use line numbers.');
+      };
+      text.oninput();block.append(note);
+    }
+    area.append(block);
     blocks.set(block,{name,text,source});add.disabled=blocks.size>=10;
     if(focus)text.focus();
   }
   const a=el('div','','fields'),b=el('div','','fields'),lbl=el('label',t('待核对稿件','Your draft'));lbl.htmlFor=draft.id;
   a.append(lbl,btn(t('打开文件','Open file'),()=>loadFiles(false),'file','sm'));
-  b.append(el('span',t('参考材料','Source material')),btn(t('批量打开','Open files'),()=>loadFiles(true),'files','sm'));
-  const hint=el('p',t('TXT / Markdown · 稿件最多 12,000 字符，材料最多 10 份、共 60,000 字符。仅本页处理，刷新后清空。','TXT / Markdown · Up to 12,000 draft characters and 10 sources totaling 60,000 characters. Local only. Reloading clears your work.'),'hint');
-  form.append(subtitle,a,draft,b,area,add,hint);
+  b.append(el('span',t('参考材料','Source material')),btn(getPdfReader?t('打开 PDF 或文本','Open PDF or text'):t('批量打开','Open files'),()=>loadFiles(true),'files','sm'));
+  const hint=el('p',t('稿件限 12,000 字符，材料最多 10 份，共 60,000 字符。','Up to 12,000 characters in your draft and 60,000 across 10 sources.')+(getPdfReader?t(' PDF 仅读文字层，限 10 MB、100 页。',' PDF text only, up to 10 MB and 100 pages.'):'') ,'hint');
+  form.append(subtitle,a,draft,b,statusLine,area,add,hint);
+  const consent=offerRecovery(form,editing);
   drafts.forEach(s=>addBlock(s));
   const run=btn(t('开始核对','Review draft'),null,'scan','mainBtn');run.type='submit';
   const actions=el('div','','actions');
   actions.append(btn(t('取消','Cancel'),()=>modal.close()),run);
-  if(editing&&w.undo.length)form.append(el('p',t('重新核对会以当前修订稿为准，并清除这篇稿件之前的操作记录。','Reviewing the revised text starts a new edit history.'),'hint'));
+  if(editing&&(w.undo.length||Object.keys(w.done).length))form.append(el('p',t('重新核对会以当前修订稿为准，并清除这篇稿件之前的操作记录。','Reviewing the revised text starts a new edit history.'),'hint'));
   form.append(alert,actions);inside.append(form);
   form.onsubmit=async e=>{
     e.preventDefault();
@@ -1125,16 +1849,25 @@ function editor(mode){
     const raw=draft.value;
     const sources=Array.from(blocks.values(),({source,name,text},i)=>{
       const entry={name:name.value.trim()||t('材料 ','Source ')+(i+1),text:text.value};
-      if(source.text===text.value&&source.locations)entry.locations=source.locations;
+      if(source.text===text.value){
+        if(source.pages){entry.pages=source.pages;if(source.notices)entry.notices=source.notices}
+        else if(source.locations)entry.locations=source.locations;
+      }
       return entry;
     });
     if(!raw.trim()||!sources.length||sources.some(s=>!s.text.trim()))return error(t('请放入稿件和至少一份材料，移除空白的材料框。','Provide a draft and at least one source. Remove any blank source fields.'));
     if(raw.length>12000||sources.length>10||sources.reduce((sum,s)=>sum+s.text.length,0)>60000)return error(t('文字超出上限，请分段核对。没有截断或提交任何文字。','Text exceeds the limit. Split it into smaller reviews. Nothing was truncated or sent.'));
-    const input={draft:raw,title:subtitle.value.trim()||t('未命名稿件','Untitled draft'),sources,key:editing&&w.sample==null?w.key:'draft'+(++serial)};
+    const input={draft:raw,title:subtitle.value.trim()||t('未命名稿件','Untitled draft'),sources,all:!!(editing&&w.all),key:editing&&w.sample==null?w.key:'draft'+(++serial)};
     run.disabled=true;run.textContent=t('正在匹配…','Matching…');
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     if(!modal.open||!form.isConnected)return;
-    try{start(input);modal.close()}
+    try{
+      const remove=editing&&w.key===pinned&&!consent?.checked;
+      const rows=compare(input);
+      if(remove&&!forget())return;
+      start(input,rows);modal.close();
+      if(consent?.checked)checkpoint(true);
+    }
     catch{error(t('未能完成核对，请将长段落拆成较短的句子后再试。','Review failed. Try splitting long passages into shorter sentences.'))}
     run.disabled=false;label(run,t('开始核对','Review draft'),'scan');
   };
@@ -1146,6 +1879,7 @@ function saveFile(name,text){
 }
 function ledger(){
   const lines=[w.title,t('仅本页规则核对，未联网核查。人工决定不等于证据支持。','Local rule matching only. Editorial actions are not evidence.'),'',t('修订稿','Revised draft'),revised(),''];
+  for(const doc of w.sources)if(doc.notices)lines.push(doc.name,...doc.notices,'');
   w.rows.forEach((r,i)=>{
     lines.push('#'+(i+1)+'  '+r.text);
     if(!r.evidence.length)lines.push(t('没有匹配到原文','No close passage found'));
@@ -1173,7 +1907,7 @@ function share(){
   choice(t('下载核对记录 · TXT','Download review log · TXT'),'note',()=>saveFile('Trace-review.txt',ledger())));
 }
 openExample(0);
-if(preload?.sources?.length)editor('preload');
+if(preload?.sources?.length)editor('preload');else restore();
 
 </script>
 </body>
