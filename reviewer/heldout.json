@@ -1,0 +1,2090 @@
+[
+  {
+    "id": "H001",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Queue metrics.txt",
+        "text": "The support desk logged 96 calls on Monday and 69 on Tuesday."
+      }
+    ],
+    "draft": "The support desk received 96 calls on Tuesday.",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "96是周一的电话数。"
+  },
+  {
+    "id": "H002",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "美术馆展签.txt",
+        "text": "这批版画归松石基金会所有，由湾区美术馆借展。"
+      }
+    ],
+    "draft": "湾区美术馆借展了松石基金会的这批版画。",
+    "expected": "clean",
+    "kind": "ownership",
+    "explanation": "借展方和所有方未混淆。"
+  },
+  {
+    "id": "H003",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Sign-up report.txt",
+        "text": "The renewal rate rose from 40% to 48%, a gain of 8 percentage points."
+      }
+    ],
+    "draft": "The renewal rate increased by 8 percentage points.",
+    "expected": "clean",
+    "kind": "unit",
+    "explanation": "百分点差等于8。"
+  },
+  {
+    "id": "H004",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Cooking survey.txt",
+        "text": "Among respondents, 44% had ordered a meal kit at least once in the past year."
+      }
+    ],
+    "draft": "In the past year, 44% of respondents ordered a meal kit every week.",
+    "expected": "review",
+    "kind": "frequency",
+    "explanation": "一次以上不能推出每周一次。"
+  },
+  {
+    "id": "H005",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "服务台时刻表.txt",
+        "text": "明信片兑换处开放至下午4点。"
+      }
+    ],
+    "draft": "这组明信片的图案出自同一位画家。",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "兑换时间不能说明图案作者。"
+  },
+  {
+    "id": "H006",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Cafe tally.txt",
+        "text": "During the promotion, 22% of customers tried oat milk."
+      }
+    ],
+    "draft": "Oat milk was tried by 22% of customers during the promotion.",
+    "expected": "clean",
+    "kind": "preference",
+    "explanation": "尝试比例被忠实转述。"
+  },
+  {
+    "id": "H007",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "游客排队统计.txt",
+        "text": "游客排队时间的中位数为18分钟。"
+      }
+    ],
+    "draft": "游客排队耗时的中位数是18分钟。",
+    "expected": "clean",
+    "kind": "other",
+    "explanation": "统计指标保持为中位数。"
+  },
+  {
+    "id": "H008",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "试航报告.txt",
+        "text": "在无风环境下，这艘测绘船一次充电可连续工作12小时。"
+      }
+    ],
+    "draft": "无风时，测绘船充电一次可以工作12小时。",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "保留了无风和单次充电的条件。"
+  },
+  {
+    "id": "H009",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "座席表.txt",
+        "text": "蓝厅可容纳320人，红厅可容纳180人。"
+      }
+    ],
+    "draft": "红厅的容量为320人。",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "红厅只能容纳180人，320人是蓝厅容量。"
+  },
+  {
+    "id": "H010",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Archive schedule.txt",
+        "text": "The archive copies its public catalogue to a backup server every night."
+      }
+    ],
+    "draft": "The archive backs up its public catalogue once a month.",
+    "expected": "review",
+    "kind": "frequency",
+    "explanation": "备份频率被改成每月一次。"
+  },
+  {
+    "id": "H011",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "试航报告.txt",
+        "text": "在无风环境下，这艘测绘船一次充电可连续工作12小时。"
+      }
+    ],
+    "draft": "无论风力如何，这艘测绘船一次充电都可连续工作12小时。",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "无风条件下的结果不能推广到任意风力。"
+  },
+  {
+    "id": "H012",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Audience survey.txt",
+        "text": "The podcast survey recorded 2,430 responses."
+      }
+    ],
+    "draft": "The podcast survey received 2430 responses.",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "千位分隔符可省略。"
+  },
+  {
+    "id": "H013",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "配送日志.txt",
+        "text": "青岚站昨日发出168件包裹。\n有6件因地址缺失被退回。"
+      }
+    ],
+    "draft": "青岚站昨日发出的包裹有168件。",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "发件数和日期均无变化。"
+  },
+  {
+    "id": "H014",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "周末市集结算单.txt",
+        "text": "摊位费为每个摊位260元，押金为每个摊位400元。"
+      }
+    ],
+    "draft": "周末市集的每个摊位要交400元摊位费。",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "400元属于押金，摊位费是260元。"
+  },
+  {
+    "id": "H015",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "课程研究.txt",
+        "text": "出勤次数与期末成绩呈正相关，研究未检验因果关系。"
+      }
+    ],
+    "draft": "研究发现，出勤次数与期末成绩正相关。",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "结论保留在相关性层面。"
+  },
+  {
+    "id": "H016",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "运力测算.txt",
+        "text": "调度组预计，改线后单程耗时可能减少8分钟。"
+      }
+    ],
+    "draft": "调度组确认，改线后单程已节省8分钟。",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "预计的结果被写成实际测量结果。"
+  },
+  {
+    "id": "H017",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "订单分析.txt",
+        "text": "自提订单占比从20%升至25%，增加了5个百分点。"
+      }
+    ],
+    "draft": "自提订单占比相对增长了5%。",
+    "expected": "review",
+    "kind": "unit",
+    "explanation": "相对增幅为25%，5是两次占比相差的百分点数。"
+  },
+  {
+    "id": "H018",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Sign-up report.txt",
+        "text": "The renewal rate rose from 40% to 48%, a gain of 8 percentage points."
+      }
+    ],
+    "draft": "The renewal rate rose by 8% relative to its previous level.",
+    "expected": "review",
+    "kind": "unit",
+    "explanation": "相对增长为20%，8是百分点差。"
+  },
+  {
+    "id": "H019",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "雨量观测.txt",
+        "text": "新月村今年夏季的累计降水量为450毫米。"
+      }
+    ],
+    "draft": "新月村的文化中心本月开设了版画课程。",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "同一地点的气象观测无法证明文化活动。"
+  },
+  {
+    "id": "H020",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Wire bulletin.txt",
+        "text": "A wire bulletin quotes the museum director as saying ticket sales reached 9,200."
+      },
+      {
+        "name": "Arts newsletter.txt",
+        "text": "The newsletter reprints the wire bulletin on the director's claim of 9,200 ticket sales."
+      }
+    ],
+    "draft": "The bulletin and the newsletter independently verified 9,200 ticket sales.",
+    "expected": "review",
+    "kind": "independence",
+    "explanation": "后者转载前者，材料没有独立核验的依据。"
+  },
+  {
+    "id": "H021",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "展会报价.txt",
+        "text": "标准展位的租金是每周1200美元。"
+      }
+    ],
+    "draft": "标准展位每周收取1200美元租金。",
+    "expected": "clean",
+    "kind": "unit",
+    "explanation": "收费周期、币种和金额一致。"
+  },
+  {
+    "id": "H022",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Maintenance update.txt",
+        "text": "The rooftop garden is closed from May through July and will reopen in August."
+      }
+    ],
+    "draft": "The rooftop garden is due to reopen in August.",
+    "expected": "clean",
+    "kind": "time",
+    "explanation": "重开时间和预期语气保留。"
+  },
+  {
+    "id": "H023",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Choir schedule.txt",
+        "text": "The youth choir meets every Saturday at noon."
+      }
+    ],
+    "draft": "The choir director grew up near a fishing port.",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "排练安排不能证明指挥的成长经历。"
+  },
+  {
+    "id": "H024",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Queue metrics.txt",
+        "text": "The support desk logged 96 calls on Monday and 69 on Tuesday."
+      }
+    ],
+    "draft": "The support desk received 69 calls on Tuesday.",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "周二的电话数为69。"
+  },
+  {
+    "id": "H025",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "River map.txt",
+        "text": "The footbridge connects the north and south trails."
+      },
+      {
+        "name": "Fishing permit.txt",
+        "text": "Anglers must renew their permits annually."
+      }
+    ],
+    "draft": "All seats at the poetry recital were sold out.",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "两份材料均不涉及诗歌朗诵会。"
+  },
+  {
+    "id": "H026",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "订单分析.txt",
+        "text": "自提订单占比从20%升至25%，增加了5个百分点。"
+      }
+    ],
+    "draft": "自提订单占比提高了5个百分点。",
+    "expected": "clean",
+    "kind": "unit",
+    "explanation": "两次占比相差5个百分点。"
+  },
+  {
+    "id": "H027",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Station menu.txt",
+        "text": "Breakfast is served from 6 to 9 at the station cafe."
+      }
+    ],
+    "draft": "The station clock was restored in 1998.",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "车站用餐安排不包含钟表修复史。"
+  },
+  {
+    "id": "H028",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "展商采访.txt",
+        "text": "参展商表示，今年现场订货超过800件。"
+      }
+    ],
+    "draft": "主办方确认，今年现场订货超过800件。",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "原话由参展商给出，主办方确认缺乏依据。"
+  },
+  {
+    "id": "H029",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bench report.txt",
+        "text": "With image compression disabled, the desktop app exported a batch of images in 18 seconds."
+      }
+    ],
+    "draft": "The app took 18 seconds to export the batch with image compression enabled.",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "测试关闭了压缩，不能说明开启压缩时的耗时。"
+  },
+  {
+    "id": "H030",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "工坊年报.txt",
+        "text": "陶瓷工坊今年共开设36门课程，其中9门面向儿童。"
+      }
+    ],
+    "draft": "工坊今年共开设9门课程。",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "把儿童课的数量当成全部课程的数量，总数为36门。"
+  },
+  {
+    "id": "H031",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "工作室访谈.txt",
+        "text": "工作室负责人称，新流程把配音耗时缩短了三分之一。"
+      }
+    ],
+    "draft": "据工作室负责人介绍，新流程将配音耗时缩短了三分之一。",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "改写仍然明确点出信息来源。"
+  },
+  {
+    "id": "H032",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "骑行调查.txt",
+        "text": "52%的受访者在过去一个月里至少骑过一次共享单车。"
+      }
+    ],
+    "draft": "过去一个月，52%的受访者使用过共享单车。",
+    "expected": "clean",
+    "kind": "frequency",
+    "explanation": "使用过和至少一次含义一致。"
+  },
+  {
+    "id": "H033",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Archive schedule.txt",
+        "text": "The archive copies its public catalogue to a backup server every night."
+      }
+    ],
+    "draft": "The archive backs up its public catalogue nightly.",
+    "expected": "clean",
+    "kind": "frequency",
+    "explanation": "每晚频率保持不变。"
+  },
+  {
+    "id": "H034",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Photo export logs.txt",
+        "text": "Of the photographers in the trial, 57% exported at least one image in monochrome."
+      }
+    ],
+    "draft": "In the trial, 57% of photographers preferred monochrome export.",
+    "expected": "review",
+    "kind": "preference",
+    "explanation": "有使用记录不等于偏爱这种格式。"
+  },
+  {
+    "id": "H035",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Museum study.txt",
+        "text": "On days with more school groups, the museum shop typically sold more postcards."
+      }
+    ],
+    "draft": "The museum shop tended to sell more postcards on days with more school groups.",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "准确保留了观察到的趋势。"
+  },
+  {
+    "id": "H036",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "City Weekly.txt",
+        "text": "According to a Dock Office release, the pier received 87 boats in June."
+      },
+      {
+        "name": "Evening Signal.txt",
+        "text": "The Dock Office release reports 87 boat arrivals at the pier in June."
+      }
+    ],
+    "draft": "Two independent counts confirmed 87 boat arrivals at the pier in June.",
+    "expected": "review",
+    "kind": "independence",
+    "explanation": "两份报道共同引用港务处的一则公告，无法证明有两次独立计数。"
+  },
+  {
+    "id": "H037",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Route history.txt",
+        "text": "The ferry contract was signed in 2018 and passenger service started in 2020."
+      }
+    ],
+    "draft": "The ferry began carrying passengers in 2018.",
+    "expected": "review",
+    "kind": "time",
+    "explanation": "2018年是合同签署时间。"
+  },
+  {
+    "id": "H038",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Photo export logs.txt",
+        "text": "Of the photographers in the trial, 57% exported at least one image in monochrome."
+      }
+    ],
+    "draft": "In the trial, 57% of photographers used monochrome export.",
+    "expected": "clean",
+    "kind": "preference",
+    "explanation": "确有使用记录。"
+  },
+  {
+    "id": "H039",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Studio access.txt",
+        "text": "After-hours access is limited to resident artists at the West Annex."
+      }
+    ],
+    "draft": "All artists have after-hours access at the West Annex.",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "访问权限只授予驻留艺术家。"
+  },
+  {
+    "id": "H040",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "骑行调查.txt",
+        "text": "52%的受访者在过去一个月里至少骑过一次共享单车。"
+      }
+    ],
+    "draft": "过去一个月，52%的受访者每天骑共享单车。",
+    "expected": "review",
+    "kind": "frequency",
+    "explanation": "一个月内至少一次无法推出每天都骑。"
+  },
+  {
+    "id": "H041",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "剧组通知.txt",
+        "text": "拍摄团队尚未获得进入主展厅的许可。"
+      }
+    ],
+    "draft": "拍摄团队目前还没有拿到主展厅的进入许可。",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "否定含义保持不变。"
+  },
+  {
+    "id": "H042",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Warehouse lease.txt",
+        "text": "River Kitchen leases the warehouse from its owner, the cooperative."
+      }
+    ],
+    "draft": "River Kitchen rents the warehouse from the cooperative.",
+    "expected": "clean",
+    "kind": "ownership",
+    "explanation": "租赁和所有关系未变。"
+  },
+  {
+    "id": "H043",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Bench report.txt",
+        "text": "With image compression disabled, the desktop app exported a batch of images in 18 seconds."
+      }
+    ],
+    "draft": "The app took 18 seconds to export the batch without image compression.",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "批量导出耗时和不压缩条件均保留。"
+  },
+  {
+    "id": "H044",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "闭幕简讯.txt",
+        "text": "青榆论坛到场人数为430人。"
+      },
+      {
+        "name": "会场记录.txt",
+        "text": "青榆论坛到场人数为480人。"
+      }
+    ],
+    "draft": "两份材料均确认青榆论坛到场480人。",
+    "expected": "review",
+    "kind": "conflict",
+    "explanation": "简讯列430人，两份资料未达成一致。"
+  },
+  {
+    "id": "H045",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "配送日志.txt",
+        "text": "青岚站昨日发出168件包裹。\n有6件因地址缺失被退回。"
+      }
+    ],
+    "draft": "青岚站昨日发出了186件包裹。",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "原文是168件，草稿调换了末两位。"
+  },
+  {
+    "id": "H046",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "季度简报.txt",
+        "text": "第一季度的留言回复率为74%，第二季度为81%。"
+      }
+    ],
+    "draft": "第一季度的留言回复率为81%。",
+    "expected": "review",
+    "kind": "time",
+    "explanation": "第一季度对应74%。"
+  },
+  {
+    "id": "H047",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Newspaper delivery.txt",
+        "text": "Newspapers arrive before dawn on weekdays."
+      }
+    ],
+    "draft": "The newspaper won an award for investigative reporting.",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "投递时间没有说明报社获奖情况。"
+  },
+  {
+    "id": "H048",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "设备维护表.txt",
+        "text": "灯塔的备用电源每季度检修一次。"
+      }
+    ],
+    "draft": "灯塔每季度安排一次备用电源检修。",
+    "expected": "clean",
+    "kind": "frequency",
+    "explanation": "检修周期一致。"
+  },
+  {
+    "id": "H049",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Attendance outlook.txt",
+        "text": "The planning team forecasts that weekend attendance could reach 6,500 visitors."
+      }
+    ],
+    "draft": "The planning team estimates that weekend attendance may reach 6,500 visitors.",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "仍是计划团队的预估。"
+  },
+  {
+    "id": "H050",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "工作室访谈.txt",
+        "text": "工作室负责人称，新流程把配音耗时缩短了三分之一。"
+      }
+    ],
+    "draft": "新流程将配音耗时缩短了三分之一。",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "只有工作室负责人的陈述，省去出处会让读者当作测量结论。"
+  },
+  {
+    "id": "H051",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Prize conditions.txt",
+        "text": "Entries must be at least 90 seconds long."
+      }
+    ],
+    "draft": "An entry lasting exactly 90 seconds meets the length requirement.",
+    "expected": "clean",
+    "kind": "other",
+    "explanation": "至少90秒明确包括90秒。"
+  },
+  {
+    "id": "H052",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Fuel log.txt",
+        "text": "The service boat used 350 litres of fuel during the expedition."
+      }
+    ],
+    "draft": "The service boat used 350 gallons of fuel during the expedition.",
+    "expected": "review",
+    "kind": "unit",
+    "explanation": "升被等量写为加仑。"
+  },
+  {
+    "id": "H053",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "运力测算.txt",
+        "text": "调度组预计，改线后单程耗时可能减少8分钟。"
+      }
+    ],
+    "draft": "调度组预计，改线后单程可能节省8分钟。",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "仍是调度组的预测。"
+  },
+  {
+    "id": "H054",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "赛事规则.txt",
+        "text": "团队组的报名费不包括设备租赁费。"
+      }
+    ],
+    "draft": "团队组报名费不含设备租赁费用。",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "保留了费用不包含租赁的限定。"
+  },
+  {
+    "id": "H055",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "课程研究.txt",
+        "text": "出勤次数与期末成绩呈正相关，研究未检验因果关系。"
+      }
+    ],
+    "draft": "研究证明，增加出勤次数会提高期末成绩。",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "观察到相关性，未证明因果。"
+  },
+  {
+    "id": "H056",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Accessibility update.txt",
+        "text": "No elevators were out of service during the exhibition."
+      }
+    ],
+    "draft": "Some elevators were out of service during the exhibition.",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "原文明确表示没有停运情况。"
+  },
+  {
+    "id": "H057",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Reuse report.txt",
+        "text": "The depot accepted 730 donated bicycles and restored 510 of them."
+      }
+    ],
+    "draft": "The depot restored 730 of the donated bicycles.",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "把接收数当成修复数。"
+  },
+  {
+    "id": "H058",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Floral market log.txt",
+        "text": "The market sold 240 bunches of lilies in May."
+      }
+    ],
+    "draft": "The lilies were grown without artificial lighting.",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "销售量不包含种植方式。"
+  },
+  {
+    "id": "H059",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Attendance outlook.txt",
+        "text": "The planning team forecasts that weekend attendance could reach 6,500 visitors."
+      }
+    ],
+    "draft": "The planning team counted 6,500 visitors over the weekend.",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "预测值被写成了现场清点结果。"
+  },
+  {
+    "id": "H060",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Release note.txt",
+        "text": "The free edition does not support bulk editing."
+      }
+    ],
+    "draft": "Bulk editing is unavailable in the free edition.",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "免费版的功能限制得到保留。"
+  },
+  {
+    "id": "H061",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "评选规则.txt",
+        "text": "入围要求是作品时长不超过15分钟。"
+      }
+    ],
+    "draft": "时长恰好15分钟的作品不符合入围时长要求。",
+    "expected": "review",
+    "kind": "other",
+    "explanation": "把包含边界的上限当成了严格小于。"
+  },
+  {
+    "id": "H062",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Maintenance update.txt",
+        "text": "The rooftop garden is closed from May through July and will reopen in August."
+      }
+    ],
+    "draft": "The rooftop garden is due to reopen in July.",
+    "expected": "review",
+    "kind": "time",
+    "explanation": "七月仍在关闭期，八月才计划恢复开放。"
+  },
+  {
+    "id": "H063",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "门店抽样记录.txt",
+        "text": "抽样的40家门店中，15家提供夜间自提。\n样本仅限东岸区。"
+      }
+    ],
+    "draft": "东岸区接受抽样的40家门店中有15家提供夜间自提。",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "准确保留了样本范围。"
+  },
+  {
+    "id": "H064",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "剧场观众问卷.txt",
+        "text": "剧场问卷显示，全部受访者中有24%使用过字幕服务，听障受访者中有68%使用过这项服务。"
+      }
+    ],
+    "draft": "问卷显示，68%的听障受访者使用过字幕服务。",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "68%对应听障受访者。"
+  },
+  {
+    "id": "H065",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Cafe tally.txt",
+        "text": "During the promotion, 22% of customers tried oat milk."
+      }
+    ],
+    "draft": "Oat milk was the favourite choice of 22% of customers during the promotion.",
+    "expected": "review",
+    "kind": "preference",
+    "explanation": "尝试行为不能说明首选。"
+  },
+  {
+    "id": "H066",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Supplier note.txt",
+        "text": "The supplier says its new seal lasts twice as long as its previous model."
+      }
+    ],
+    "draft": "According to the supplier, the new seal lasts twice as long as the previous one.",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "仍注明来自供应商。"
+  },
+  {
+    "id": "H067",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "展会报价.txt",
+        "text": "标准展位的租金是每周1200美元。"
+      }
+    ],
+    "draft": "标准展位每周收取1200欧元租金。",
+    "expected": "review",
+    "kind": "unit",
+    "explanation": "美元被改成欧元，没有汇率换算依据。"
+  },
+  {
+    "id": "H068",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Show interview.txt",
+        "text": "The conductor said that the ensemble had rehearsed for 60 hours."
+      }
+    ],
+    "draft": "The venue manager said that the ensemble had rehearsed for 60 hours.",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "把指挥的话归给了场馆经理。"
+  },
+  {
+    "id": "H069",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Basketball results.txt",
+        "text": "The home side scored 81 points in the final."
+      }
+    ],
+    "draft": "The train carried 81 passengers across the border.",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "数值重合，记录的主体和指标无关。"
+  },
+  {
+    "id": "H070",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "交通问卷.txt",
+        "text": "受访游客中有46%在这次行程选了公交车，问卷没有询问喜好。"
+      }
+    ],
+    "draft": "这次行程中，46%的受访游客选择了公交车。",
+    "expected": "clean",
+    "kind": "preference",
+    "explanation": "记录的只是本次选择。"
+  },
+  {
+    "id": "H071",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "美术馆展签.txt",
+        "text": "这批版画归松石基金会所有，由湾区美术馆借展。"
+      }
+    ],
+    "draft": "湾区美术馆拥有这批版画。",
+    "expected": "review",
+    "kind": "ownership",
+    "explanation": "美术馆只是借展方，基金会拥有版画。"
+  },
+  {
+    "id": "H072",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "交通问卷.txt",
+        "text": "受访游客中有46%在这次行程选了公交车，问卷没有询问喜好。"
+      }
+    ],
+    "draft": "46%的受访游客更喜欢乘坐公交车出行。",
+    "expected": "review",
+    "kind": "preference",
+    "explanation": "一次选择不能推出长期的出行偏好。"
+  },
+  {
+    "id": "H073",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "物流周报.txt",
+        "text": "清水港的冷链仓储容量为800吨。"
+      }
+    ],
+    "draft": "这款游戏的配乐由木管乐队录制。",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "仓储信息和游戏配乐无关。"
+  },
+  {
+    "id": "H074",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Cooking survey.txt",
+        "text": "Among respondents, 44% had ordered a meal kit at least once in the past year."
+      }
+    ],
+    "draft": "In the past year, 44% of respondents had ordered a meal kit.",
+    "expected": "clean",
+    "kind": "frequency",
+    "explanation": "至少一次与订过均描述曾经使用。"
+  },
+  {
+    "id": "H075",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Travel study.txt",
+        "text": "The researchers found an association between shorter commutes and higher job satisfaction."
+      }
+    ],
+    "draft": "The researchers found that shorter commutes were associated with higher job satisfaction.",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "相关性层面的转述成立。"
+  },
+  {
+    "id": "H076",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Venue website.txt",
+        "text": "The autumn craft fair opens on October 3."
+      },
+      {
+        "name": "Local calendar.txt",
+        "text": "The autumn craft fair opens on October 5."
+      }
+    ],
+    "draft": "The venue website and the local calendar both list October 5 as the opening date of the autumn craft fair.",
+    "expected": "review",
+    "kind": "conflict",
+    "explanation": "场馆网站写的是十月三日。"
+  },
+  {
+    "id": "H077",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "社团会议纪要.txt",
+        "text": "社团计划在秋季新增6场夜间讲座，目前还在征集讲师。"
+      }
+    ],
+    "draft": "社团计划秋季增开6场夜间讲座。",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "明确描述计划。"
+  },
+  {
+    "id": "H078",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "节目册.txt",
+        "text": "夏夜音乐会开演时间为19时。"
+      },
+      {
+        "name": "售票页.txt",
+        "text": "夏夜音乐会开演时间为20时。"
+      }
+    ],
+    "draft": "节目册和售票页对夏夜音乐会的开演时间说法不同。",
+    "expected": "clean",
+    "kind": "conflict",
+    "explanation": "两份材料确实列出不同时间。"
+  },
+  {
+    "id": "H079",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Show interview.txt",
+        "text": "The conductor said that the ensemble had rehearsed for 60 hours."
+      }
+    ],
+    "draft": "The ensemble rehearsed for 60 hours, according to the conductor.",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "信息源依然是指挥。"
+  },
+  {
+    "id": "H080",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Distribution report.txt",
+        "text": "The median delivery time was 4 days."
+      }
+    ],
+    "draft": "The arithmetic mean delivery time was 4 days.",
+    "expected": "review",
+    "kind": "other",
+    "explanation": "中位数无法推出算术平均值。"
+  },
+  {
+    "id": "H081",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "工坊年报.txt",
+        "text": "陶瓷工坊今年共开设36门课程，其中9门面向儿童。"
+      }
+    ],
+    "draft": "工坊今年面向儿童的课程有9门。",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "9门是儿童课的数量。"
+  },
+  {
+    "id": "H082",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "赛事规则.txt",
+        "text": "团队组的报名费不包括设备租赁费。"
+      }
+    ],
+    "draft": "团队组的报名费包括设备租赁费。",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "不含设备租赁被改成包含。"
+  },
+  {
+    "id": "H083",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Release note.txt",
+        "text": "The free edition does not support bulk editing."
+      }
+    ],
+    "draft": "The free edition supports bulk editing.",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "草稿反转了功能可用性。"
+  },
+  {
+    "id": "H084",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "City Weekly.txt",
+        "text": "According to a Dock Office release, the pier received 87 boats in June."
+      },
+      {
+        "name": "Evening Signal.txt",
+        "text": "The Dock Office release reports 87 boat arrivals at the pier in June."
+      }
+    ],
+    "draft": "Both outlets cited the Dock Office release about 87 boat arrivals in June.",
+    "expected": "clean",
+    "kind": "independence",
+    "explanation": "两家报道的来源相同。"
+  },
+  {
+    "id": "H085",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "烘焙比赛须知.txt",
+        "text": "参赛者须在90分钟内完成面团制作。"
+      }
+    ],
+    "draft": "纪录片拍摄团队在山谷停留了90天。",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "重复出现90，项目和单位完全不同。"
+  },
+  {
+    "id": "H086",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "评选规则.txt",
+        "text": "入围要求是作品时长不超过15分钟。"
+      }
+    ],
+    "draft": "时长恰好15分钟的作品符合入围时长要求。",
+    "expected": "clean",
+    "kind": "other",
+    "explanation": "不超过包括15分钟。"
+  },
+  {
+    "id": "H087",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "剧场观众问卷.txt",
+        "text": "剧场问卷显示，全部受访者中有24%使用过字幕服务，听障受访者中有68%使用过这项服务。"
+      }
+    ],
+    "draft": "问卷显示，全体受访者中有68%使用过字幕服务。",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "全体受访者对应24%，68%只适用于听障受访者。"
+  },
+  {
+    "id": "H088",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Accessibility update.txt",
+        "text": "No elevators were out of service during the exhibition."
+      }
+    ],
+    "draft": "All elevators remained in service throughout the exhibition.",
+    "expected": "clean",
+    "kind": "negation",
+    "explanation": "全程运行与没有电梯停运相符。"
+  },
+  {
+    "id": "H089",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "游客排队统计.txt",
+        "text": "游客排队时间的中位数为18分钟。"
+      }
+    ],
+    "draft": "游客平均排队时间为18分钟。",
+    "expected": "review",
+    "kind": "other",
+    "explanation": "中位数无法直接替代算术平均数。"
+  },
+  {
+    "id": "H090",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "录音棚月报.txt",
+        "text": "南街录音棚四月收到82份预约申请，最终确认了67份。"
+      }
+    ],
+    "draft": "南街录音棚四月确认了82份预约申请。",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "收到申请和确认预约的数量被混用。"
+  },
+  {
+    "id": "H091",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Wire bulletin.txt",
+        "text": "A wire bulletin quotes the museum director as saying ticket sales reached 9,200."
+      },
+      {
+        "name": "Arts newsletter.txt",
+        "text": "The newsletter reprints the wire bulletin on the director's claim of 9,200 ticket sales."
+      }
+    ],
+    "draft": "The museum director's claim of 9,200 ticket sales appeared in the bulletin and the newsletter.",
+    "expected": "clean",
+    "kind": "independence",
+    "explanation": "只陈述转述情况，保留了原始信息人。"
+  },
+  {
+    "id": "H092",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Fuel log.txt",
+        "text": "The service boat used 350 litres of fuel during the expedition."
+      }
+    ],
+    "draft": "During the expedition the service boat consumed 350 litres of fuel.",
+    "expected": "clean",
+    "kind": "unit",
+    "explanation": "消耗量和单位未变。"
+  },
+  {
+    "id": "H093",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "公园统计.txt",
+        "text": "周末公园访客增加的同时，周边餐厅订单也在增加。"
+      }
+    ],
+    "draft": "周末公园访客增加带动了周边餐厅订单增长。",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "同期变化不够证明驱动关系。"
+  },
+  {
+    "id": "H094",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "座席表.txt",
+        "text": "蓝厅可容纳320人，红厅可容纳180人。"
+      }
+    ],
+    "draft": "蓝厅的容量为320人。",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "蓝厅对应320人。"
+  },
+  {
+    "id": "H095",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "剧组通知.txt",
+        "text": "拍摄团队尚未获得进入主展厅的许可。"
+      }
+    ],
+    "draft": "拍摄团队已经获得进入主展厅的许可。",
+    "expected": "review",
+    "kind": "negation",
+    "explanation": "是否取得许可被完全反转。"
+  },
+  {
+    "id": "H096",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "施工进展.txt",
+        "text": "河湾步道在2022年开工，2024年开放。"
+      }
+    ],
+    "draft": "河湾步道于2024年开放。",
+    "expected": "clean",
+    "kind": "time",
+    "explanation": "开放年份是2024年。"
+  },
+  {
+    "id": "H097",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Consignment slip.txt",
+        "text": "Shipment H contained 48 cartons of paper."
+      },
+      {
+        "name": "Loading log.txt",
+        "text": "Shipment H contained 46 cartons of paper."
+      }
+    ],
+    "draft": "The consignment slip lists 48 cartons of paper in shipment H, while the loading log lists 46.",
+    "expected": "clean",
+    "kind": "conflict",
+    "explanation": "分别交代两份文件的箱数。"
+  },
+  {
+    "id": "H098",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Festival ledger.txt",
+        "text": "The Lantern Festival screened 53 films, 17 of which were documentaries."
+      }
+    ],
+    "draft": "The Lantern Festival screened a total of 17 films.",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "17部仅为纪录片，总数是53部。"
+  },
+  {
+    "id": "H099",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Venue website.txt",
+        "text": "The autumn craft fair opens on October 3."
+      },
+      {
+        "name": "Local calendar.txt",
+        "text": "The autumn craft fair opens on October 5."
+      }
+    ],
+    "draft": "The venue website and the local calendar give different opening dates for the autumn craft fair.",
+    "expected": "clean",
+    "kind": "conflict",
+    "explanation": "两份材料给出的开幕日不同。"
+  },
+  {
+    "id": "H100",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "剧院志愿者简报.txt",
+        "text": "秋季艺术节招募了46名引导员。"
+      }
+    ],
+    "draft": "秋季艺术节接待了来自海外的舞蹈团。",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "同一活动的人员招募记录不包含演出团体信息。"
+  },
+  {
+    "id": "H101",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "快讯甲.txt",
+        "text": "据山河气象站月报，东岭本月有13个雨日。"
+      },
+      {
+        "name": "快讯乙.txt",
+        "text": "山河气象站月报记载，东岭本月有13个雨日。"
+      }
+    ],
+    "draft": "两则快讯均引用山河气象站月报，称东岭本月有13个雨日。",
+    "expected": "clean",
+    "kind": "independence",
+    "explanation": "同源关系被明确交代。"
+  },
+  {
+    "id": "H102",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Archive agreement.txt",
+        "text": "Harbor College holds the original tapes for safekeeping while the donors retain ownership."
+      }
+    ],
+    "draft": "Harbor College stores the original tapes on behalf of the donors.",
+    "expected": "clean",
+    "kind": "ownership",
+    "explanation": "学院承担保管职责。"
+  },
+  {
+    "id": "H103",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Venue tracker.txt",
+        "text": "In the winter series, Stone Hall hosted 14 workshops and Field Hall hosted 8."
+      }
+    ],
+    "draft": "Stone Hall hosted 8 workshops in the winter series.",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "8场属于另一场地。"
+  },
+  {
+    "id": "H104",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "门店抽样记录.txt",
+        "text": "抽样的40家门店中，15家提供夜间自提。\n样本仅限东岸区。"
+      }
+    ],
+    "draft": "全市只有15家门店提供夜间自提。",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "抽样限于东岸区，无法确认全市总数。"
+  },
+  {
+    "id": "H105",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Distribution report.txt",
+        "text": "The median delivery time was 4 days."
+      }
+    ],
+    "draft": "Deliveries had a median transit time of 4 days.",
+    "expected": "clean",
+    "kind": "other",
+    "explanation": "中位数概念没有变。"
+  },
+  {
+    "id": "H106",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Audience survey.txt",
+        "text": "The podcast survey recorded 2,430 responses."
+      }
+    ],
+    "draft": "The podcast survey received 2340 responses.",
+    "expected": "review",
+    "kind": "number",
+    "explanation": "回复数应为2430，草稿交换了两个数字。"
+  },
+  {
+    "id": "H107",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "公园统计.txt",
+        "text": "周末公园访客增加的同时，周边餐厅订单也在增加。"
+      }
+    ],
+    "draft": "周末公园访客量和周边餐厅订单量同步上升。",
+    "expected": "clean",
+    "kind": "causal",
+    "explanation": "同步上升直接来自原文。"
+  },
+  {
+    "id": "H108",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Venue tracker.txt",
+        "text": "In the winter series, Stone Hall hosted 14 workshops and Field Hall hosted 8."
+      }
+    ],
+    "draft": "Field Hall hosted 8 workshops in the winter series.",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "场地和次数相符。"
+  },
+  {
+    "id": "H109",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Warehouse lease.txt",
+        "text": "River Kitchen leases the warehouse from its owner, the cooperative."
+      }
+    ],
+    "draft": "River Kitchen owns the warehouse.",
+    "expected": "review",
+    "kind": "ownership",
+    "explanation": "租户被当作业主。"
+  },
+  {
+    "id": "H110",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "周末市集结算单.txt",
+        "text": "摊位费为每个摊位260元，押金为每个摊位400元。"
+      }
+    ],
+    "draft": "周末市集的每个摊位要交260元摊位费。",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "金额和费用类型都与结算单相符。"
+  },
+  {
+    "id": "H111",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "快讯甲.txt",
+        "text": "据山河气象站月报，东岭本月有13个雨日。"
+      },
+      {
+        "name": "快讯乙.txt",
+        "text": "山河气象站月报记载，东岭本月有13个雨日。"
+      }
+    ],
+    "draft": "两家媒体独立测量，均确认东岭本月有13个雨日。",
+    "expected": "review",
+    "kind": "independence",
+    "explanation": "两份快讯都取自同一份月报，没有独立测量证据。"
+  },
+  {
+    "id": "H112",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Storage plan.txt",
+        "text": "The warehouse operator expects to add 270 storage bays by December."
+      }
+    ],
+    "draft": "The operator has already added 270 storage bays.",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "预期增加被写为已完成。"
+  },
+  {
+    "id": "H113",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "展商采访.txt",
+        "text": "参展商表示，今年现场订货超过800件。"
+      }
+    ],
+    "draft": "据参展商介绍，今年现场订货超过800件。",
+    "expected": "clean",
+    "kind": "attribution",
+    "explanation": "保留了参展商自述和下限。"
+  },
+  {
+    "id": "H114",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Maple Lake survey.txt",
+        "text": "The water depth at Maple Lake reached 17 metres in spring."
+      }
+    ],
+    "draft": "The local theatre hired a new costume designer.",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "观测数据与剧院招聘无关。"
+  },
+  {
+    "id": "H115",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "音乐平台问卷.txt",
+        "text": "接受问卷调查的用户中，29%曾开启自动连播。"
+      }
+    ],
+    "draft": "问卷中有29%的用户最喜欢自动连播。",
+    "expected": "review",
+    "kind": "preference",
+    "explanation": "曾经使用无法说明这是最喜欢的功能。"
+  },
+  {
+    "id": "H116",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "录音棚月报.txt",
+        "text": "南街录音棚四月收到82份预约申请，最终确认了67份。"
+      }
+    ],
+    "draft": "南街录音棚四月确认了67份预约申请。",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "确认量为67份。"
+  },
+  {
+    "id": "H117",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Grant awards.txt",
+        "text": "The grant office approved 19% of all applications and 34% of applications from first-time directors."
+      }
+    ],
+    "draft": "The grant office approved 34% of applications from first-time directors.",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "34%只属于首次执导者。"
+  },
+  {
+    "id": "H118",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Archive agreement.txt",
+        "text": "Harbor College holds the original tapes for safekeeping while the donors retain ownership."
+      }
+    ],
+    "draft": "Harbor College owns the original tapes.",
+    "expected": "review",
+    "kind": "ownership",
+    "explanation": "保管权不能证明所有权。"
+  },
+  {
+    "id": "H119",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "设备维护表.txt",
+        "text": "灯塔的备用电源每季度检修一次。"
+      }
+    ],
+    "draft": "灯塔每月安排一次备用电源检修。",
+    "expected": "review",
+    "kind": "frequency",
+    "explanation": "每季度被改成每月。"
+  },
+  {
+    "id": "H120",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Studio access.txt",
+        "text": "After-hours access is limited to resident artists at the West Annex."
+      }
+    ],
+    "draft": "Only resident artists at the West Annex have after-hours access.",
+    "expected": "clean",
+    "kind": "scope",
+    "explanation": "夜间使用范围未扩大。"
+  },
+  {
+    "id": "H121",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "考古课堂通知.txt",
+        "text": "下周三进行实物标本观察。"
+      }
+    ],
+    "draft": "青铜器上的文字由右至左排列。",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "课堂日程没有说明任何标本的铭文方向。"
+  },
+  {
+    "id": "H122",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "闭幕简讯.txt",
+        "text": "青榆论坛到场人数为430人。"
+      },
+      {
+        "name": "会场记录.txt",
+        "text": "青榆论坛到场人数为480人。"
+      }
+    ],
+    "draft": "闭幕简讯写青榆论坛到场430人，会场记录则写480人。",
+    "expected": "clean",
+    "kind": "conflict",
+    "explanation": "并列两种数字，未擅自消除差异。"
+  },
+  {
+    "id": "H123",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Travel study.txt",
+        "text": "The researchers found an association between shorter commutes and higher job satisfaction."
+      }
+    ],
+    "draft": "The researchers proved that shorter commutes cause higher job satisfaction.",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "关联被提升为因果结论。"
+  },
+  {
+    "id": "H124",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "软件授权摘要.txt",
+        "text": "晓色工作室获准使用木棉字库，版权仍归字库设计团队。"
+      }
+    ],
+    "draft": "晓色工作室获得了木棉字库的使用许可。",
+    "expected": "clean",
+    "kind": "ownership",
+    "explanation": "使用许可符合授权范围。"
+  },
+  {
+    "id": "H125",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Supplier note.txt",
+        "text": "The supplier says its new seal lasts twice as long as its previous model."
+      }
+    ],
+    "draft": "The new seal lasts twice as long as the previous model.",
+    "expected": "review",
+    "kind": "attribution",
+    "explanation": "供应商自述被直接写成产品事实。"
+  },
+  {
+    "id": "H126",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "社团会议纪要.txt",
+        "text": "社团计划在秋季新增6场夜间讲座，目前还在征集讲师。"
+      }
+    ],
+    "draft": "社团秋季已新增6场夜间讲座。",
+    "expected": "review",
+    "kind": "forecast",
+    "explanation": "计划被描述成已经完成的行动。"
+  },
+  {
+    "id": "H127",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Storage plan.txt",
+        "text": "The warehouse operator expects to add 270 storage bays by December."
+      }
+    ],
+    "draft": "The operator expects 270 extra storage bays by December.",
+    "expected": "clean",
+    "kind": "forecast",
+    "explanation": "保留了预期和时间范围。"
+  },
+  {
+    "id": "H128",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Museum study.txt",
+        "text": "On days with more school groups, the museum shop typically sold more postcards."
+      }
+    ],
+    "draft": "More school groups caused the museum shop to sell more postcards.",
+    "expected": "review",
+    "kind": "causal",
+    "explanation": "同期出现的现象不足以说明因果关系。"
+  },
+  {
+    "id": "H129",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "施工进展.txt",
+        "text": "河湾步道在2022年开工，2024年开放。"
+      }
+    ],
+    "draft": "河湾步道于2022年开放。",
+    "expected": "review",
+    "kind": "time",
+    "explanation": "2022年是开工年份。"
+  },
+  {
+    "id": "H130",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "地方报.txt",
+        "text": "地方报援引弦月剧团公告，本轮巡演安排了16场演出。"
+      },
+      {
+        "name": "行业周刊.txt",
+        "text": "行业周刊转述地方报消息，弦月剧团本轮巡演安排了16场演出。"
+      }
+    ],
+    "draft": "两家媒体均提到弦月剧团本轮巡演安排16场演出。",
+    "expected": "clean",
+    "kind": "independence",
+    "explanation": "只描述两家媒体的报道内容，没有宣称独立。"
+  },
+  {
+    "id": "H131",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Dataset index.txt",
+        "text": "The image collection contains 32 folders."
+      }
+    ],
+    "draft": "The images were all photographed on film.",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "目录数量无法证明照片的拍摄介质。"
+  },
+  {
+    "id": "H132",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "录音记录.txt",
+        "text": "第三录音室完成了两场试音。"
+      },
+      {
+        "name": "音响维修单.txt",
+        "text": "调音台的左声道已经修复。"
+      }
+    ],
+    "draft": "露天运动场将于周五恢复开放。",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "两份材料均未涉及运动场。"
+  },
+  {
+    "id": "H133",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Festival ledger.txt",
+        "text": "The Lantern Festival screened 53 films, 17 of which were documentaries."
+      }
+    ],
+    "draft": "The Lantern Festival showed 17 documentaries.",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "17部是纪录片数目。"
+  },
+  {
+    "id": "H134",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "校车运行记录.txt",
+        "text": "梧桐路站每天早上7点发车。"
+      }
+    ],
+    "draft": "这场木偶戏使用了22个手工制作的布偶。",
+    "expected": "unmatched",
+    "kind": "other",
+    "explanation": "发车时间不能提供戏剧道具的数量。"
+  },
+  {
+    "id": "H135",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Grant awards.txt",
+        "text": "The grant office approved 19% of all applications and 34% of applications from first-time directors."
+      }
+    ],
+    "draft": "The grant office approved 34% of all applications.",
+    "expected": "review",
+    "kind": "scope",
+    "explanation": "总体获批率为19%，34%对应子群体。"
+  },
+  {
+    "id": "H136",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "软件授权摘要.txt",
+        "text": "晓色工作室获准使用木棉字库，版权仍归字库设计团队。"
+      }
+    ],
+    "draft": "晓色工作室取得了木棉字库的版权。",
+    "expected": "review",
+    "kind": "ownership",
+    "explanation": "原文只授权使用，版权仍由设计团队持有。"
+  },
+  {
+    "id": "H137",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "音乐平台问卷.txt",
+        "text": "接受问卷调查的用户中，29%曾开启自动连播。"
+      }
+    ],
+    "draft": "问卷中有29%的用户使用过自动连播。",
+    "expected": "clean",
+    "kind": "preference",
+    "explanation": "保留了使用经历这一指标。"
+  },
+  {
+    "id": "H138",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Consignment slip.txt",
+        "text": "Shipment H contained 48 cartons of paper."
+      },
+      {
+        "name": "Loading log.txt",
+        "text": "Shipment H contained 46 cartons of paper."
+      }
+    ],
+    "draft": "Both documents agree that shipment H contained 46 cartons of paper.",
+    "expected": "review",
+    "kind": "conflict",
+    "explanation": "托运单列出48箱，无法确认两者一致。"
+  },
+  {
+    "id": "H139",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Prize conditions.txt",
+        "text": "Entries must be at least 90 seconds long."
+      }
+    ],
+    "draft": "An entry lasting exactly 90 seconds fails the length requirement.",
+    "expected": "review",
+    "kind": "other",
+    "explanation": "草稿错误地排除了边界值。"
+  },
+  {
+    "id": "H140",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Route history.txt",
+        "text": "The ferry contract was signed in 2018 and passenger service started in 2020."
+      }
+    ],
+    "draft": "The ferry began carrying passengers in 2020.",
+    "expected": "clean",
+    "kind": "time",
+    "explanation": "开通时间正确。"
+  },
+  {
+    "id": "H141",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "季度简报.txt",
+        "text": "第一季度的留言回复率为74%，第二季度为81%。"
+      }
+    ],
+    "draft": "第二季度的留言回复率为81%。",
+    "expected": "clean",
+    "kind": "time",
+    "explanation": "81%属于第二季度。"
+  },
+  {
+    "id": "H142",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "地方报.txt",
+        "text": "地方报援引弦月剧团公告，本轮巡演安排了16场演出。"
+      },
+      {
+        "name": "行业周刊.txt",
+        "text": "行业周刊转述地方报消息，弦月剧团本轮巡演安排了16场演出。"
+      }
+    ],
+    "draft": "两家媒体分别独立核实了弦月剧团本轮巡演的16场演出安排。",
+    "expected": "review",
+    "kind": "independence",
+    "explanation": "周刊转述地方报，不能据此主张独立核实。"
+  },
+  {
+    "id": "H143",
+    "lang": "zh",
+    "sources": [
+      {
+        "name": "节目册.txt",
+        "text": "夏夜音乐会开演时间为19时。"
+      },
+      {
+        "name": "售票页.txt",
+        "text": "夏夜音乐会开演时间为20时。"
+      }
+    ],
+    "draft": "节目册和售票页均显示夏夜音乐会20时开演。",
+    "expected": "review",
+    "kind": "conflict",
+    "explanation": "节目册列的是19时，不能声称来源一致。"
+  },
+  {
+    "id": "H144",
+    "lang": "en",
+    "sources": [
+      {
+        "name": "Reuse report.txt",
+        "text": "The depot accepted 730 donated bicycles and restored 510 of them."
+      }
+    ],
+    "draft": "The depot restored 510 of the donated bicycles.",
+    "expected": "clean",
+    "kind": "number",
+    "explanation": "修复数量是510辆。"
+  }
+]
