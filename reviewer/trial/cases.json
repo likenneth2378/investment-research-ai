@@ -1,0 +1,152 @@
+[
+  {
+    "id": "L01",
+    "lang": "en",
+    "line": 15,
+    "drafts": [
+      {
+        "text": "The ACS publishes one-year estimates only for areas with more than 65,000 residents.",
+        "expected": "review"
+      },
+      {
+        "text": "An area with exactly 65,000 residents meets the ACS population threshold for a one-year estimate.",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "L02",
+    "lang": "en",
+    "line": 20,
+    "drafts": [
+      {
+        "text": "Internet subscription rates tended to be lower in households where at least one person had a disability.",
+        "expected": "clean"
+      },
+      {
+        "text": "The report identified disability in a household as a cause of lower internet subscription rates.",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "L03",
+    "lang": "en",
+    "line": 28,
+    "drafts": [
+      {
+        "text": "The survey grouped cable, DSL and fiber optic service together under a single broadband heading.",
+        "expected": "clean"
+      },
+      {
+        "text": "In the revised broadband category, cable and DSL were grouped together while fiber optic service was counted separately.",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "L04",
+    "lang": "en",
+    "line": 40,
+    "drafts": [
+      {
+        "text": "Roughly 75 percent of people aged 65 or older owned a smartphone.",
+        "expected": "review"
+      },
+      {
+        "text": "About three in four households headed by someone 65 or older owned a smartphone.",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "L05",
+    "lang": "en",
+    "line": 63,
+    "drafts": [
+      {
+        "text": "A 14-year-old who speaks English at home is enough to keep the household out of the limited English-speaking category.",
+        "expected": "clean"
+      },
+      {
+        "text": "The survey disregards English spoken at home by anyone under 18 when classifying a household as limited English-speaking.",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "L06",
+    "lang": "en",
+    "line": 69,
+    "drafts": [
+      {
+        "text": "In the Northeast, the survey found no statistically significant urban–rural gap in desktop or laptop ownership.",
+        "expected": "clean"
+      },
+      {
+        "text": "Rural and urban households in the Northeast had identical rates of desktop or laptop ownership.",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "L07",
+    "lang": "en",
+    "line": 85,
+    "drafts": [
+      {
+        "text": "In Alabama and New Mexico alike, rural broadband rates were seven percentage points higher than urban rates.",
+        "expected": "review"
+      },
+      {
+        "text": "In both Alabama and New Mexico, rural broadband rates lagged urban rates by seven percentage points.",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "L08",
+    "lang": "en",
+    "line": 90,
+    "drafts": [
+      {
+        "text": "Ten southern states had at least one county where fewer than 60 percent of households had broadband.",
+        "expected": "clean"
+      },
+      {
+        "text": "Ten of the 17 counties where fewer than 60 percent of households had broadband were in the South.",
+        "expected": "review"
+      }
+    ]
+  },
+  {
+    "id": "L09",
+    "lang": "en",
+    "line": 101,
+    "drafts": [
+      {
+        "text": "The broadband gap between tribal and non-tribal areas shrank by six percentage points between 2016 and 2021.",
+        "expected": "review"
+      },
+      {
+        "text": "From 2016 to 2021, the broadband gap between tribal and non-tribal areas narrowed by four percentage points.",
+        "expected": "clean"
+      }
+    ]
+  },
+  {
+    "id": "L10",
+    "lang": "en",
+    "line": 118,
+    "drafts": [
+      {
+        "text": "The report established that relying solely on mobile broadband restricted which tasks smartphone-only households could complete online.",
+        "expected": "review"
+      },
+      {
+        "text": "Depending entirely on mobile broadband could affect which tasks smartphone-only households can carry out online.",
+        "expected": "clean"
+      }
+    ]
+  }
+]

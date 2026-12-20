@@ -1,0 +1,133 @@
+Access to the internet via computer or smartphone is an important part of many Americans’ day-to-day lives.
+People use the internet for completing personal and professional tasks and for interacting with others across vast geographic distances.
+From browsing social media to paying bills online and countless other activities in between, access to the internet is nearly essential for many Americans.
+In recent years, the COVID-19 pandemic has further highlighted the importance of having reliable access to the internet, as businesses adopted remote telework policies, health care workers offered telehealth visits, and schools and universities switched to virtual instruction.
+Given its importance, internet availability and utilization has been of high interest to academic researchers and policymakers alike.
+In the United States, household ownership of a computer and subscription to a broadband internet connection have increased over time.
+However, the magnitude of these changes has varied depending on important socioeconomic, racial and ethnic, and geographic characteristics.
+Data from the U.S. Census Bureau—which routinely surveys millions of households across the country on a variety of social and economic topics—provide a unique opportunity to study these differences as they develop and at multiple levels of geography.
+This report explores data on computer and internet use in the United States from the 2021 American Community Survey (ACS), focusing on the demographic and geographic variations in these topics.
+This report focuses on the 2021 ACS, 1-year data, but also includes 2017–2021 ACS, 5-year data to provide estimates for smaller geographies and 1-year data from prior years to provide historical estimates related to computer and internet use.
+More information about the ACS can be found in the text box titled “What Is the American Community Survey?”
+The questions used in the 2021 American Community Survey are provided in Figure 1.
+The American Community Survey (ACS) is a nationwide survey designed to provide communities with reliable and timely demographic, social, economic, and housing data for the nation, states, congressional districts, counties, places, and other localities every year.
+It has an annual sample size of about 3.5 million addresses across the United States.
+The ACS releases 1-year estimates for geographies with populations of 65,000 people or more and 5-year estimates for all geographic areas down to the census tract and block group levels.
+Among all households in 2021, 95 percent had at least one type of computer, and 90 percent had a broadband internet subscription.
+Smartphones were the most common computing device, as 90 percent of households had at least one.
+Eighty-one percent of households had a desktop or laptop computer, followed by 64 percent of households that owned a tablet.
+Urban residents were more likely than rural residents to use computing devices (96 percent of urban households compared to 93 percent of rural households) and were more likely to have a broadband internet subscription (91 percent of urban households compared to 87 percent of rural households).
+Characteristics associated with lower internet subscription rates were a householder who rented rather than owned a home, householders with limited English proficiency, and households with at least one person with a disability.
+“Smartphone-only” households, which accessed the internet only through mobile broadband, were more likely to make $25,000 or less annually, be headed by someone 65 years and over, or have a Black or Hispanic householder.
+The ACS considers all desktops, laptops, tablets, and smartphones as computers, along with selected computing technologies (such as smart home devices) and single board computers (such as Raspberry Pi and Arduino boards).
+Broadband refers to those who said they had at least one of the following types of internet subscriptions: cable, fiber optic, or DSL; a cellular data plan; satellite; a fixed wireless subscription; or other non-dial-up subscription types.
+In this report, non-Hispanic White alone, non-Hispanic Black alone, and non-Hispanic Asian alone groups are referred to as White, Black, and Asian, respectively.
+Figure 2 shows the percentage of households with a computer or internet subscription from 2013 to 2021.
+When the questions were first introduced to the survey in 2013, 84 percent of households had a computer of any type, and 74 percent subscribed to any type of internet.
+In 2016, the computer and internet questions were revised to improve responses to the questionnaire.
+One major change was the combination of DSL, cable, and fiber optic internet service into a single broadband category.
+That year, household computer ownership was at 89 percent and subscription to the internet was at 82 percent.
+By 2021, 95 percent of households had a computer and 90 percent subscribed to the internet.
+No estimate is included for 2020 due to the impact of the COVID-19 pandemic on ACS estimates.
+Table 1 shows computer and internet use by a variety of demographic, social, and geographic characteristics.
+Smartphones were the most common type of computing device, a trend that has been present since 2017.
+Nationally, 90 percent of households owned at least one smartphone, while 81 percent of households owned a desktop or laptop computer.
+Tablets trailed smartphones, desktops, and laptops, as 64 percent of households owned at least one—an increase of only 1 percent since 2018.
+Most households had at least some sort of internet subscription (90 percent), and in most cases this subscription was to a broadband service.
+Over one-half of all households in the United States (56 percent) owned all three device types (laptop or desktop, smartphone, and tablet) as well as had a broadband internet connection.
+Households with older householders tended to have lower levels of both computer ownership and broadband internet subscription than those in younger age groups.
+Eighty-eight percent of households with a householder aged 65 and over owned some type of computer, while all other age groups had ownership rates above 96 percent.
+Smartphones were owned in roughly 75 percent of households with a householder aged 65 and over, and in roughly 98 percent of those with householders under 35 years.
+Similarly, only 81 percent of households with a householder aged 65 and over had a broadband subscription, compared to 92 percent for those between the ages of 45 and 64, the group with the next lowest subscription rate.
+Computer and internet use also varied by race and Hispanic origin of the householder.
+Households with an Asian householder had the highest computer ownership rates across all device types and were the racial group most likely to have a broadband internet subscription.
+In contrast, households with a Black householder were the least likely to own a computer of any type or to have a broadband subscription.
+Hispanic householders had device ownership levels below Asian and White householders and above Black householders for all computer types, except for smartphones, where they had the second-highest ownership rate (93 percent for Hispanic householders compared to 96 percent for Asian householders).
+Differences in smartphone ownership across households headed by each race and Hispanic origin group were also smaller than differences in desktop or laptop ownership or broadband subscription.
+For example, the difference between Asian and Black householders in smartphone ownership was 7 percentage points, while the gap for laptop or desktop ownership was 18 points, and 17 points for tablet ownership.
+Several factors involving household structure were associated with computer ownership and internet subscription.
+Households with children under 18 years were more likely to have any type of computer (99 percent) and a broadband internet subscription (96 percent) than households without children.
+Limited English-speaking households trailed other households for both computer ownership and broadband subscription rates.
+Additionally, householders who owned their home were more likely to own a computer (96 percent) and subscribe to the internet (92 percent) compared to householders who rented (94 percent and 87 percent, respectively).
+Ninety-one percent of households in which at least one member had a physical or mental disability owned any type of computer, while 97 percent of households with no members with a disability owned a computer.
+These households also had a broadband subscription 84 percent of the time, compared to 92 percent of households without members with a disability.
+Household income and educational attainment of the householder, key indicators of socioeconomic status, were closely linked to computer ownership and internet subscription.
+Over 99 percent of households earning $150,000 or more annually had some sort of computing device, compared to 85 percent of households making less than $25,000.
+In addition, 99 percent of households in which the householder had a bachelor’s degree or higher had some sort of computer, compared to 84 percent of households in which the householder was less than a high school graduate.
+Broadband subscription rates also differed by at least 22 percentage points across both income and education at the highest and lowest levels.
+Households with high income earners and high educational attainment were also more likely to own multiple computing devices (not shown in Table 1).
+Eighty-two percent of householders earning $150,000 or more annually had a desktop or laptop, smartphone, tablet, and a broadband internet connection at home, compared to 29 percent of householders making less than $25,000.
+Similarly, 72 percent of households in which the householder had a bachelor’s degree or higher had all computing device types and a broadband subscription, compared to 30 percent of households in which the householder did not have a high school diploma.
+The Census Bureau defines a householder as the person (or one of the people) in whose name the housing unit is owned or rented (maintained), or if there is no such person, any adult member, excluding roomers, boarders, or paid employees.
+If the house is owned or rented jointly by a married couple, the householder may be either spouse.
+A “limited English-speaking household” is one in which there is no one aged 14 and over who speaks English at home or who speaks English “very well.”
+Eleven percent of households accessed the internet only through a cellular data plan for a smartphone or other mobile device instead of a fixed broadband connection.
+These “smartphone-only” households were more likely to make $25,000 or less annually, be headed by someone 65 years and over, or have a Black or Hispanic householder (Figure 3).
+Specifically, 16 percent of households earning $25,000 or less were smartphone-only, compared to 5 percent of households earning $150,000 or more; 12 percent of households with a householder aged 65 and over were smartphone-only, compared to 9 percent of 35- to 44-year-old householders; 14 percent of Black households and 13 percent of Hispanic households were smartphone-only, compared to 9 percent of Asian households; and 17 percent of households headed by a householder with less than a high school diploma were smartphone-only, compared to 7 percent of households headed by a householder with a bachelor’s degree or higher educational attainment.
+Rates of computer ownership and internet use varied across regions and geographic areas.
+Urban households owned all types of computers and reported broadband subscriptions more frequently than those in rural areas.
+This was true for all device types in almost every geographic region of the United States except in the Northeast, where there was no significant difference between rural and urban households in desktop or laptop ownership.
+Overall, households in the West had higher rates of broadband subscription and computer ownership for all device types than households in all other geographic regions.
+In most states, urban households owned computers more often than rural households.
+However, there were 12 states with no significant difference between rural and urban areas, and two states in the Northeast (Connecticut and Massachusetts) where rural households had higher rates of computer ownership compared to urban households.
+Broadband subscription rates also varied across states and the urban and rural areas within each state.
+Colorado, Utah, and Washington were the states with the highest broadband subscription rates, while Mississippi, New Mexico, and West Virginia ranked lowest.
+In most states, urban areas had higher broadband subscription rates than rural areas.
+Figure 4 illustrates the urban–rural broadband disparity by state.
+Appendix Table A-1 provides each state’s rural, urban, and overall broadband rates.
+The urban–rural gap in connectivity has also narrowed or closed in several places.
+At the national level, broadband subscription in rural households trailed urban households by 4 percentage points in 2021.
+This gap is 2 percentage points smaller than in 2016.
+Additionally, ten states showed no significant difference in broadband subscription rates between rural and urban areas.
+In a few states in the Northeast, rural broadband subscription even surpassed urban broadband subscription.
+Rural households’ subscription rates were higher by 4 percentage points in Rhode Island, 3 points in Connecticut, 2 points in New Jersey, and 1 point in Massachusetts.
+In contrast, Virginia, New Mexico, and Alabama showed the largest urban–rural disparity, with all three states showing higher subscription rates in urban areas.
+Urban broadband rates exceeded rural broadband rates by 8 percentage points in Virginia and 7 percentage points in both New Mexico and Alabama.
+Figure 5 presents broadband subscription rates by county using the 5-year, 2017–2021 ACS data.
+County broadband rates are grouped by the four highest 10-percent intervals (marked at 90 percent, 80 percent, 70 percent, and 60 percent) as well as households with less than 60 percent broadband.
+This map helps illustrate some origins of the urban–rural divisions presented at the state level in Figure 4.
+For example, counties in Virginia adjacent to Washington, DC, and Richmond had 90 percent or more household broadband subscription rates, while several counties in the southern and western parts of the state had less than 70 percent household broadband.
+Counties with the lowest household broadband rates (below 60 percent) were found in 17 states, with ten of these states located in the South, five in the West, and two in the Midwest.
+The number of counties with broadband subscription rates below 60 percent decreased from 291 counties in 2014–2018 to 66 counties in 2017–2021.
+Of the 66 counties that fall into this category, 49 were in the South, 15 of which were in Georgia.
+The Census Bureau defines urban areas as territories that encompass at least 2,500 people, at least 1,500 of whom must reside outside institutional group quarters.
+All other areas are defined as rural.
+Rural and urban classifications are updated after each decennial census.
+This report uses the urban-rural delineations defined by the 2010 Census.
+As a result, data for urban and rural areas from the ACS do not necessarily reflect the results of ongoing urbanization.
+The 12 states with no significant difference between urban and rural areas for computer ownership were Delaware, Hawaii, Idaho, Maine, Montana, Nevada, New Hampshire, New Jersey, North Dakota, Rhode Island, Utah, and Wyoming.
+Compared to the 90 percent national average, 84 percent of households in tribal areas had broadband internet.
+American Indian and Alaska Native households living on tribal lands had one of the lowest broadband subscription rates in the United States, at 71 percent.
+Since 2016, the divide between tribal and non-tribal broadband has decreased from a gap of 10 percentage points in 2016 to 6 points in 2021.
+Tribal areas also had an urban–rural gap in connectivity, with 88 percent of tribal households in urban areas subscribing to broadband internet, compared to 80 percent of tribal households in rural areas.
+For reference, 45 percent of tribal areas are rural, compared to 19 percent of non-tribal areas.
+Not all tribal areas experience unequal access to broadband internet.
+Tribal residents in six states (Delaware, Florida, Georgia, Hawaii, Washington, and Wisconsin) had broadband rates at or above the national average of 90 percent.
+Tribal residents in three states (Arizona, Connecticut, and New Mexico) had among the lowest rates, with 70 percent or less using broadband internet.
+However, over one-quarter (27 percent) of American Indian and Alaska Native households on tribal lands lived in states with the lowest tribal broadband rates, while only 4 percent lived in states with the highest tribal broadband rates.
+Tribal areas include all American Indian and Alaska Native Areas as defined by the ACS.
+They include Hawaiian homelands, Alaska Native village statistical areas, American Indian reservations and rancherias, and others.
+Fifteen states were removed from consideration due to not having any federally recognized tribal areas or having too few sampled cases.
+This report highlights important computer and internet use findings for the United States from the 2021 American Community Survey.
+The data show continued positive trends for both computer ownership and internet subscription over time.
+However, not all households were equal in their rates of access, as substantial variation existed along socioeconomic, racial and ethnic, and geographic characteristics.
+Households with older householders, those with lower levels of income or education, and those without children tended to have lower levels of computer ownership and broadband internet access.
+Rural households were also less likely to own computers or access the internet except in a few states.
+This report also highlights the importance of tracking the types of computers and internet subscriptions used in households.
+Smartphone ownership has exceeded desktop computer and laptop ownership since 2017, reflecting the growing importance of mobile access to the internet.
+Furthermore, certain households are “smartphone-only” and rely on mobile broadband to access the internet, which may affect the types of tasks these households can accomplish online.
+As technology continues to change, the Census Bureau will continue to measure computer and internet use throughout the country and its many communities.
+The data presented in this report are from the American Community Survey (ACS).
+The analyses use data from 2013 to 2021 and are based on samples interviewed from January 1 through December 31 of each year.
+For example, the 2021 data are based on a sample interviewed from January 1, 2021, through December 31, 2021.
+The estimates based on the sample from each year describe the average values of person, household, and housing unit characteristics over the year of collection.
+Sampling error is defined as the uncertainty between an estimate based on a sample and the corresponding value that would be obtained if the estimate were based on the entire population.
+Measures of sampling error are provided in the form of margins of error for key estimates included in this report.
+All comparative statements for the ACS in this report have undergone statistical testing, and comparisons are significant at the 90 percent level, unless otherwise noted.
+In addition to sampling error, nonsampling error may be introduced during any of the operations used to collect and process survey data such as editing, reviewing, or keying data from questionnaires.
+This report also makes use of 2017–2021 ACS, 5-year data.
+These data are obtained by pooling data from each of the 5 years and then reweighting these data using similar processes to the approach with single-year data.
+These data reflect the average value over the entire period and should not be equated with a single-period estimate for a given geography.
+Multiple changes were made in 2016 to ACS questions on computer use, internet access, and type of internet subscription.
+Changes include improving the measurement of internet subscriptions and cellular data plans among households with smartphones, as well as keeping up with rapid changes in the types of computing devices available and the terminology used to describe them.
+Because of these changes, caution should be used when comparing the estimates for 2016 and later to those from previous years, since changes may be due to the revised wording and improved measurement of the survey rather than a change in computer and internet use.

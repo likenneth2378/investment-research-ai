@@ -8,9 +8,11 @@
 
 [![Trace 审稿界面。点击稿件中的“全国”，右侧显示调查仅限城市居民的原文、文件名和行号。](docs/trace-review.jpg)](https://trace-evidence-reader.likenn2378.chatgpt.site)
 
+**[再试一篇 · 创作平台公告](https://trace-evidence-reader.likenn2378.chatgpt.site/?example=creator)**　作者可以自行决定，怎么就变成了“必须开启”？[查看界面](docs/trace-creator.jpg)
+
 **Check a draft against its sources.** Switch to **English**. Select a highlight to see the passage and page or line number. Choose **Every sentence** to review unmarked text too. Revise, keep or export your work.
 
-The browser compares text locally, without model calls or web searches. It [missed 31 of 52 misleading rewrites](docs/evaluation.md) in a small paired test. Check important claims yourself. Refresh recovery is optional and keeps one plain-text draft and its sources in this tab. For offline text review, [download Trace.html](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/Trace.html) and open it in a browser.
+The browser compares text locally, without model calls or web searches. In a [new stress test](docs/evaluation.md), rules flagged 7 of 34 misleading sentences and 7 of 34 faithful ones. Check important claims yourself. Refresh recovery is optional and keeps one plain-text draft and its sources in this tab. For offline text review, [download Trace.html](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/Trace.html) and open it in a browser.
 
 ## Choose a workspace
 
@@ -75,6 +77,8 @@ To review a draft against parsed files, open **Review a draft against project so
 | Standard | Also compare claims within and across documents | One search, up to 3 results. Europe PMC can request 1 open article. Tavily basic costs 1 credit. |
 | Deep research | Also expose Crossref reference DOI leads where supplied | One search, up to 7 results. Europe PMC can request 2 open articles. Tavily advanced costs 2 credits. |
 
+**AI second opinion** is optional in local Standard and Deep projects. Under **Source context & summary check**, enter one draft sentence. Preview the selected passage and optionally its neighbors. Sending makes one potentially billable request with your own key. Both quoted spans must occur in the submitted text. The opinion stays in session and never changes evidence or review status. [Pilot results and limits](docs/evaluation.md)
+
 **AI reading** is separate in every mode. Enter your provider, an available Chat Completions model ID and your own OpenAI, DeepSeek or OpenRouter key. One call per pending batch of up to 50 distinct sentences, targeting 8,000 characters. The default request limit is one. The model selects source IDs and proposes questions. It cannot write sources, change a quote or decide independence. Responses with invalid IDs are rejected. Successful batches are checkpointed. Usage is shown only when reported, per latest batch attempt. For billing totals consult the provider.
 
 Wikipedia leads, Crossref metadata and Europe PMC with NCBI open paragraphs require no key here. Tavily web search uses your own key. Search snippets are discovery hints only. Similar wording, repeated news releases and shared references cannot establish independence. See [the provider guide](docs/research.md) for pricing, privacy and retrieval limits.
@@ -106,13 +110,14 @@ See [evaluation and failure cases](docs/evaluation.md) for the frozen benchmark.
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
+python -m reviewer.trial.report
 python -m pyflakes *.py tracework tests
 ruff check .
 ruff format --check .
 python benchmark.py
 ```
 
-The tests run offline with synthetic fixtures and short public excerpts. The [benchmark protocol](docs/audit.md) separates local parsing from model latency. The optional `python smoke_public.py` fetches three fixed public examples and never uses an API key.
+The tests run offline with synthetic fixtures, short public excerpts and the text of one public report. The [benchmark protocol](docs/audit.md) separates local parsing from model latency. The optional `python smoke_public.py` fetches three fixed public examples and never uses an API key.
 
 | Path | Responsibility |
 | --- | --- |
@@ -121,5 +126,6 @@ The tests run offline with synthetic fixtures and short public excerpts. The [be
 | [tracework/parse.py](tracework/parse.py), [claims.py](tracework/claims.py) | File structure, original offsets, claim rules and numeric comparison |
 | [tracework/workspace.py](tracework/workspace.py) | SQLite, owner scoping, revisions and import validation |
 | [tracework/search.py](tracework/search.py), [ai.py](tracework/ai.py) | Retrieval adapters, origin clues, bounded model reading |
+| [tracework/semantic.py](tracework/semantic.py), [reviewer/trial/](reviewer/trial/) | Opt-in comparison, quote validation and offline pilot replay |
 | [tracework/ui.py](tracework/ui.py), [labels.py](tracework/labels.py) | Bilingual navigation and review |
 | [investment.py](investment.py), [main.py](main.py) | Classic Streamlit workflow and legacy CLI |

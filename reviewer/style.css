@@ -192,3 +192,4 @@ footer button,footer a{font-size:.775rem}footer{justify-content:center;column-ga
   html[lang=en] #progress{width:100%}
   html[lang=en] #progress button{flex:1}
 }
+.ref .sourceTerm{background:#d5f4e9;color:#12594a;font-weight:600;border-radius:3px}

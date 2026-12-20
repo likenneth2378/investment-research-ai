@@ -139,8 +139,9 @@ function indexSources(sources) {
   const all=[],byToken=new Map();
   for(let i=0;i<sources.length;i++){
     const rows=passages(sources[i].text);
+    const replaces=rows.some(p=>/明确取代|以本通知为准|原通知作废|替代此前|\bsupersedes? (?:the |all )?(?:previous|original|earlier|prior|[a-z]+ (?:notice|prospectus|edition|policy))\b/i.test(p.text));
     for(const segment of rows) {
-      const r=info({...segment,source:i,id:all.length});
+      const r=info({...segment,source:i,id:all.length,replaces});
       all.push(r);
       for(const tok of r.terms) {
         if(!byToken.has(tok))byToken.set(tok,[]);
@@ -193,6 +194,9 @@ function rank(query,index) {
     }
     if(rx(query.s,attrAlt)&&rx(r.s,attrAlt)&&/报道|reports?/i.test(query.s))v*=1.15;
     for(const cue of [/桌面版|desktop/i,/移动版|mobile/i,/正式版|最终|final/i,/草案|draft/i,/测试集|test set/i,/验证集|validation set/i])if(cue.test(query.s)&&cue.test(r.s))v*=2;
+    // An exact date can point to the old version of a notice. Only boost an
+    // explicitly superseding document when the draft requests a revision.
+    if(r.replaces&&/修订|更正|新版|更新后|\b(?:revised|updated|amended|corrected)\b/i.test(query.s)&&hit>=2)v*=2.5;
     if(query.s===r.s)v+=20;
     candidates.push({r,v});
   }
@@ -261,10 +265,11 @@ function derived(q,peers,y){
   return mismatch;
 }
 function issueFactory(record) {
-  return (kind,reason,term='')=>{
+  return (kind,reason,term='',sourceTerm='')=>{
     if(record.issues.some(f=>f.kind===kind))return;
     const issue={kind,reason};
     if(term&&record.text.includes(term))issue.term=term;
+    if(sourceTerm&&record.evidence.some(e=>e.text.includes(sourceTerm)))issue.sourceTerm=sourceTerm;
     record.issues.push(issue);
   };
 }
@@ -386,7 +391,8 @@ function compare(q,ranks,index,lang,prev) {
   }
   cue('scope',/全平台|所有平台|all platforms/i,/桌面版|移动版|desktop only|mobile only/i,'材料按平台区分了功能，请逐个平台核对。','Check differences between platforms.');
   cue('scope',/测试集|test set/i,/验证集|validation set/i,'测试集与验证集的指标不可混用。','Check whether the value refers to validation or testing.');
-  cue('scope',/新增|当期新增|new subscribers|added/i,/累计|at the end of/i,'期末总数不等于当期新增量。','A closing total need not equal new additions.');
+  if(!/(?:新增|新签|增加|new subscribers|added)/i.test(s)&&!/截至|累计|期末|年底|at the end of|as of/i.test(s))
+    cue('scope',/新增|当期新增|new subscribers|added/i,/累计|at the end of/i,'期末总数不等于当期新增量。','A closing total need not equal new additions.');
   cue('time',/当月|单月|monthly/i,/累计|cumulative/i,'请区分累计值与本月新增。','Distinguish a cumulative figure from a monthly figure.');
   cue('negation',/开启|打开|turned on|enabled/i,/关闭|turned off|disabled/i,'请复核功能开启和关闭时的条件。','Check whether the feature was enabled or disabled.');
   cue('negation',/无须|无需|不需|without reservation/i,/(?<!无)须.{0,4}预约|requires? booking/i,'请确认预约要求是否已经取消。','Check whether a reservation is still required.');
@@ -502,7 +508,8 @@ function compare(q,ranks,index,lang,prev) {
   }
   for(const change of semanticChanges(d,s,lang)){
     if(change.kind==='attribution'&&name&&owner&&name!==owner)continue;
-    add(change.kind,change.reason,change.term);
+    if(change.kind==='intent')rec.issues=rec.issues.filter(i=>i.kind!=='forecast');
+    add(change.kind,change.reason,change.term,change.sourceTerm);
   }
   if(!rec.issues.some(i=>['number','time','scope','unit','conflict'].includes(i.kind))){
     const binding=checkBindings(d,s,lang);

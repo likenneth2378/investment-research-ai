@@ -201,6 +201,7 @@ footer button,footer a{font-size:.775rem}footer{justify-content:center;column-ga
   html[lang=en] #progress{width:100%}
   html[lang=en] #progress button{flex:1}
 }
+.ref .sourceTerm{background:#d5f4e9;color:#12594a;font-weight:600;border-radius:3px}
 </style>
 </head>
 <body>
@@ -514,6 +515,8 @@ const no=/没(?:有)?|并未|尚未|并非|未能|不会|不能|未曾|无权|�
 
 function semanticChanges(d,s,lang){
   const issues=[];
+  const change=contrast(d,s,lang);
+  if(change)issues.push(change);
   const t=(z,e)=>lang==='en'?e:z;
   const flag=(kind,re,z,e)=>{
     const term=typeof re==='string'?re:d.match(re)?.[0];
@@ -597,6 +600,61 @@ function boundShift(source,draft) {
   if(original<0||current===original||limits[original].test(draft)||/^(?:岁|年)/.test(source.slice(a[0].index+a[0][0].length)))return;
   if(current===-1&&/符合|时长要求|申请条件|资格|eligible|eligibility|qualif|requirements?/i.test(draft))return;
   return b[0][0];
+}
+
+// Contrastive checks are directional. Only compare a value or a policy in
+// the best matching passage. Nearby sentences can describe different cohorts.
+const stock = /截至(?:[^，。]{0,12}?[末底日月年](?:[末底])?|目前|当时)|(?:[年月季期]末|年底)(?:时|在册|共有|拥有|已|累计)?|存量|现有|在册|总数|累计|\b(?:as of|by the end of|at (?:the )?(?:end of|year.end)|in total|total (?:number|count)|cumulative|on (?:its|the) books)\b/i;
+const flow = /新增|新签(?:约)?|新建|净增|新招募|新加入|新入驻|新注册|新上线|新开通|新订阅|增加了?|\b(?:added|newly|gained|net additions|signed up|new (?:authors?|writers?|titles?|users?|subscribers?|members?|registrations?|accounts?|contracts?))\b/i;
+const periodFlow = /(?:全年|年度内?|当年|本年|当月|本月|该月|当季|本季[度]?|期间|年内|过去一年|这一年|今年).{0,14}(?:签约|招募|开通|注册|签下|吸纳|入驻|加入)|\b(?:signed|recruited|enrolled|joined)\b.{0,45}\b(?:during|this year|that year|over the year|last year)\b/i;
+const optional = /自(?:主|行|由)(?:选择|决定|开启|开通|申请|使用)|是否.{0,10}(?:由|自行)|有权选择|有权决定|自愿|可选|非强制|不强制|不必|无须|无需|不要求|可(?:以)?按需|(?<![不可])可以(?:选择|自行|自由|决定|拒绝|不开启|使用|关闭|开启)|可(?:选择|决定|拒绝|不开启)|\b(?:optional(?:ly)?|voluntary|voluntarily|opt[- ]in|at (?:their|your) discretion|not (?:required|mandatory|compulsory)|(?:can|may) (?:choose|decide|opt|decline|enable|disable|use|turn on)|up to (?:each|the) (?:author|user|writer))\b/i;
+const required = /(?<![不非无未])(?:必须|强制|一律|务必|均须|均需|须要)|(?<![无不毋])须(?:在|于|先|将|使用|开启|启用|开通|接受|提供|完成|上传|提交)|不得(?:拒绝|关闭|退出)|\b(?:must|mandatory|compulsory|required to|(?:requires?|obliges?) .{1,32} to|have to|has to|obligatory)\b/i;
+const intention = /(?:表示|有)?(?:愿意|愿尝试|愿为|愿付|意愿|有意向|打算|考虑|想要|倾向于|有兴趣)(?:尝试)?|\b(?:willing(?:ness)?|would (?:consider|try|pay|subscribe|buy|sign)|interested in|intend(?:ed|s)? to|plan(?:s|ned)? to|considering)\b/i;
+const act = /(?:已经|已|实际|确实)(?:有|在|完成|开始|尝试|为|购买|使用|付费|消费|开通|订阅|选择|参与|续订|续费|转化|注册|付款|支付|下单|办理|签约|启用|参加|加入|成为|打赏|转为|升级)|(?:购买|开通|付费|订阅|支付|使用|参加|充值|尝试)了|完成(?:了)?(?:购买|付款|支付|订阅|注册)|\b(?:actually|already|paid|purchased|bought|subscribed|renewed|enrolled|activated|signed up|converted|became|made a purchase)\b/i;
+const negated = /并非|并未|尚未|从未|没有|不曾|不代表|未必|不能|不一定|未曾|不是|无需|无须|不可|\b(?:not|never|no|without|cannot|haven't|didn't|doesn't|isn't|wasn't)\b/i;
+const quantities = /\d+(?:[,.]\d+)*|[一二三四五六七八九十百千万亿两零〇]+(?=人|名|位|万|千|个|家|册|部|本|项|份|篇|户|条|成)/g;
+const sharedValue = (s,d) => {
+  const values = new Set(s.match(quantities));
+  return (d.match(quantities)||[]).some(v=>values.has(v)&&!/^(?:19|20)\d\d$/.test(v));
+};
+function contrast(d,s,lang) {
+  const en=lang.startsWith('en');
+  const question=(kind,from,to,zh,msg)=>({
+    kind,term:to,sourceTerm:from,
+    reason:en?'“'+from+'” → “'+to+'”. '+msg:'原文是“'+from+'”，稿件写成了“'+to+'”。'+zh
+  });
+  const choice=s.match(optional)?.[0], obligation=d.match(required)?.[0];
+  const both=/可选.{0,25}必须|必须.{0,25}可选|选择.{0,25}必须|\b(?:if|once|unless)\b/i;
+  if(choice&&obligation&&!optional.test(d)&&!negated.test(d)&&!both.test(s)&&!both.test(d)
+     &&!required.test(s.replace(choice,''))){
+    return question('obligation',choice,obligation,'当事人有选择权。请核对强制要求的依据。',
+      'The source allows a choice. Check the basis for requiring it.');
+  }
+  const intent=s.match(intention)?.[0];
+  const completed=d.match(act)?.[0];
+  if(intent&&completed&&!act.test(s.slice(0,s.indexOf(intent)))&&!intention.test(d)&&!negated.test(d)&&!/拟将|将于|未来|希望|预计|计划|未付费|未订阅|不愿|拒绝|\b(?:future|plans?|might|may|will|would|willing)\b/i.test(d)
+     &&!/(?:实际|最终|后来|其中|\b(?:actually|ultimately|already)\b)/i.test(s.slice(s.indexOf(intent)+intent.length))){
+    return question('intent',intent,completed,'意愿不能证明行动已经发生。请查行为记录或保留意愿表述。',
+      'Stated intent alone does not establish an action. Check behavior records or preserve the intent.');
+  }
+  if(!sharedValue(s,d))return;
+  const total=s.match(stock)?.[0], change=d.match(flow)?.[0]||d.match(periodFlow)?.[0];
+  const comparesRate=/百分点|百分比|比率|占比|比重|同比|环比|%|％|\b(?:percent|percentage|rate|ratio|share)\b/i;
+  if(total&&change&&!flow.test(s)&&!periodFlow.test(s)&&!negated.test(d)
+     &&!comparesRate.test(d)&&!/比上|相比|较上|相比于|\bcompared (?:to|with)\b/i.test(d)){
+    return question('stock',total,change,'请区分截至某时的总数和一段时间内的新增量。',
+      'Check whether this is a total at a point in time or new additions over a period.');
+  }
+  const admissions=s.match(/人次|访问次数|播放次数|\b(?:visits|admissions|plays|views)\b/i)?.[0];
+  const unique=d.match(/不同的?|去重|独立(?:用户|观众|访客)|\b(?:unique|distinct|different people)\b/i)?.[0];
+  if(admissions&&unique&&!s.includes(unique)&&!negated.test(d))
+    return question('metric',admissions,unique,'同一个人可能被计算多次，请检查是否去重。',
+      'One person can be counted more than once. Check deduplication.');
+  const standard=s.match(/选配|可选配|支持扩展|\b(?:optional upgrade|configurable up to)\b/i);
+  const base=d.match(/标配|默认配备|\b(?:as standard|by default|comes standard)\b/i)?.[0];
+  if(standard&&base&&!/选配|支持扩展|\bconfigurable\b/i.test(d)&&!negated.test(d)
+     &&sharedValue(s.slice(standard.index),d)&&!sharedValue(s.slice(0,standard.index),d))
+    return question('metric',standard[0],base,'请核对默认配置和可选配置。','Check the default and upgraded configurations.');
 }
 
 return semanticChanges;
@@ -743,8 +801,9 @@ function indexSources(sources) {
   const all=[],byToken=new Map();
   for(let i=0;i<sources.length;i++){
     const rows=passages(sources[i].text);
+    const replaces=rows.some(p=>/明确取代|以本通知为准|原通知作废|替代此前|\bsupersedes? (?:the |all )?(?:previous|original|earlier|prior|[a-z]+ (?:notice|prospectus|edition|policy))\b/i.test(p.text));
     for(const segment of rows) {
-      const r=info({...segment,source:i,id:all.length});
+      const r=info({...segment,source:i,id:all.length,replaces});
       all.push(r);
       for(const tok of r.terms) {
         if(!byToken.has(tok))byToken.set(tok,[]);
@@ -797,6 +856,9 @@ function rank(query,index) {
     }
     if(rx(query.s,attrAlt)&&rx(r.s,attrAlt)&&/报道|reports?/i.test(query.s))v*=1.15;
     for(const cue of [/桌面版|desktop/i,/移动版|mobile/i,/正式版|最终|final/i,/草案|draft/i,/测试集|test set/i,/验证集|validation set/i])if(cue.test(query.s)&&cue.test(r.s))v*=2;
+    // An exact date can point to the old version of a notice. Only boost an
+    // explicitly superseding document when the draft requests a revision.
+    if(r.replaces&&/修订|更正|新版|更新后|\b(?:revised|updated|amended|corrected)\b/i.test(query.s)&&hit>=2)v*=2.5;
     if(query.s===r.s)v+=20;
     candidates.push({r,v});
   }
@@ -865,10 +927,11 @@ function derived(q,peers,y){
   return mismatch;
 }
 function issueFactory(record) {
-  return (kind,reason,term='')=>{
+  return (kind,reason,term='',sourceTerm='')=>{
     if(record.issues.some(f=>f.kind===kind))return;
     const issue={kind,reason};
     if(term&&record.text.includes(term))issue.term=term;
+    if(sourceTerm&&record.evidence.some(e=>e.text.includes(sourceTerm)))issue.sourceTerm=sourceTerm;
     record.issues.push(issue);
   };
 }
@@ -990,7 +1053,8 @@ function compare(q,ranks,index,lang,prev) {
   }
   cue('scope',/全平台|所有平台|all platforms/i,/桌面版|移动版|desktop only|mobile only/i,'材料按平台区分了功能，请逐个平台核对。','Check differences between platforms.');
   cue('scope',/测试集|test set/i,/验证集|validation set/i,'测试集与验证集的指标不可混用。','Check whether the value refers to validation or testing.');
-  cue('scope',/新增|当期新增|new subscribers|added/i,/累计|at the end of/i,'期末总数不等于当期新增量。','A closing total need not equal new additions.');
+  if(!/(?:新增|新签|增加|new subscribers|added)/i.test(s)&&!/截至|累计|期末|年底|at the end of|as of/i.test(s))
+    cue('scope',/新增|当期新增|new subscribers|added/i,/累计|at the end of/i,'期末总数不等于当期新增量。','A closing total need not equal new additions.');
   cue('time',/当月|单月|monthly/i,/累计|cumulative/i,'请区分累计值与本月新增。','Distinguish a cumulative figure from a monthly figure.');
   cue('negation',/开启|打开|turned on|enabled/i,/关闭|turned off|disabled/i,'请复核功能开启和关闭时的条件。','Check whether the feature was enabled or disabled.');
   cue('negation',/无须|无需|不需|without reservation/i,/(?<!无)须.{0,4}预约|requires? booking/i,'请确认预约要求是否已经取消。','Check whether a reservation is still required.');
@@ -1106,7 +1170,8 @@ function compare(q,ranks,index,lang,prev) {
   }
   for(const change of semanticChanges(d,s,lang)){
     if(change.kind==='attribution'&&name&&owner&&name!==owner)continue;
-    add(change.kind,change.reason,change.term);
+    if(change.kind==='intent')rec.issues=rec.issues.filter(i=>i.kind!=='forecast');
+    add(change.kind,change.reason,change.term,change.sourceTerm);
   }
   if(!rec.issues.some(i=>['number','time','scope','unit','conflict'].includes(i.kind))){
     const binding=checkBindings(d,s,lang);
@@ -1268,14 +1333,20 @@ zh:[
  {name:'产品测试',title:'一项新的语音转写测试',
  draft:'青禾团队测试了会议录音转写工具。\n\n转写准确率为96%。参与测试的录音均为普通话。\n\n产品已在所有学校上线。',sources:[{name:'测试记录.txt',text:'青禾团队测试了会议录音转写工具。\n在安静环境下，转写准确率为96%。\n参与测试的录音均为普通话。'},{name:'产品计划.txt',text:'团队计划在所有学校上线产品。'}]},
  {name:'投资研究',title:'星云能源的核心专利',
- draft:'星云能源科技有限公司聚焦工商业储能系统集成与能源管理服务。\n\n公司拥有11项核心专利。\n\n公司现有员工86人，其中研发人员52人。',sources:[{name:'公司概览.txt',text:'星云能源科技有限公司聚焦工商业储能系统集成与能源管理服务。\n公司现有员工86人，其中研发人员52人。'},{name:'知识产权说明.txt',text:'星云能源科技有限公司｜知识产权说明｜2026年6月\n公司称目前涉及11项核心专利，其中5项为合作开发。\n其中3项仍处于申请或开发阶段，尚未形成已授权专利。'}]}
+ draft:'星云能源科技有限公司聚焦工商业储能系统集成与能源管理服务。\n\n公司拥有11项核心专利。\n\n公司现有员工86人，其中研发人员52人。',sources:[{name:'公司概览.txt',text:'星云能源科技有限公司聚焦工商业储能系统集成与能源管理服务。\n公司现有员工86人，其中研发人员52人。'},{name:'知识产权说明.txt',text:'星云能源科技有限公司｜知识产权说明｜2026年6月\n公司称目前涉及11项核心专利，其中5项为合作开发。\n其中3项仍处于申请或开发阶段，尚未形成已授权专利。'}]},
+ {name:'创作平台',title:'新一年的创作者计划',
+ draft:'松叶阅读公布了年度创作报告。该平台全年新增签约作家三千人。\n\n所有作者必须开启人工智能辅助审稿。\n\n调查中，38%的受访读者已经付费阅读。',
+ sources:[{name:'年度创作报告.txt',text:'松叶阅读公布了年度创作报告。\n截至年底，该平台共签约了三千名作家。\n调查中，38%的受访读者表示愿意尝试付费阅读。'},{name:'作者指南.md',text:'作者可自行决定是否开启人工智能辅助审稿。'}]}
 ],
 en:[
  {name:'Reading survey',title:'Are e-books changing reading habits?',
  draft:'The Linden Institute surveyed urban residents about their reading habits.\n\nNationwide, 38% of people read an e-book every week. Among respondents, 26% listen to audiobooks every week.\n\nPhones were the most common reading device. About six in ten respondents read on their commute.\n\nE-books have become the preferred reading format.',
  sources:[{name:'Reading survey.md',text:'The Linden Institute surveyed urban residents about their reading habits.\nThe study found that 38% of respondents read an e-book every week.\nThe sample was restricted to urban residents.\nAmong respondents, 26% listen to audiobooks every month.\nPhones were the most common reading device.\nAbout six in ten respondents read on their commute.'},{name:'Interview notes.txt',text:'Readers described carrying print books on their commute.\nThe author believes e-books may become the preferred reading format.'}]},
  {name:'Product testing',title:'A new transcription test',draft:'The Greenfield team tested a meeting transcription tool.\n\nTranscription accuracy was 96%. All recordings were in Mandarin.\n\nThe team has launched the product in all schools.',sources:[{name:'Test notes.txt',text:'The Greenfield team tested a meeting transcription tool.\nUnder quiet conditions, transcription accuracy was 96%.\nAll recordings were in Mandarin.'},{name:'Release plan.txt',text:'The team plans to launch the product in all schools.'}]},
- {name:'Investment',title:'The patents behind Nebula Energy',draft:'Nebula Energy provides storage and energy management services.\n\nThe company owns 11 core patents.\n\nThe company employs 86 people, including 52 in research.',sources:[{name:'Overview.txt',text:'Nebula Energy provides storage and energy management services.\nThe company employs 86 people, including 52 in research.'},{name:'Disclosure.txt',text:'Nebula Energy | Intellectual property | June 2026\nThe company says its work involves 11 core patents, including 5 developed jointly.\nThree are still under application or development.'}]}
+ {name:'Investment',title:'The patents behind Nebula Energy',draft:'Nebula Energy provides storage and energy management services.\n\nThe company owns 11 core patents.\n\nThe company employs 86 people, including 52 in research.',sources:[{name:'Overview.txt',text:'Nebula Energy provides storage and energy management services.\nThe company employs 86 people, including 52 in research.'},{name:'Disclosure.txt',text:'Nebula Energy | Intellectual property | June 2026\nThe company says its work involves 11 core patents, including 5 developed jointly.\nThree are still under application or development.'}]},
+ {name:'Creator platform',title:'A new year for authors',
+ draft:'Pineleaf Reading published its annual report. The platform added 3,000 authors this year.\n\nAll authors must enable AI-assisted editing.\n\nIn the survey, 38% of readers already paid for books.',
+ sources:[{name:'Annual report.txt',text:'Pineleaf Reading published its annual report.\nAt the end of the year, the platform had 3,000 authors.\nIn the survey, 38% of readers were willing to pay for books.'},{name:'Author guide.md',text:'Authors can choose whether to enable AI-assisted editing.'}]}
 ]};
 
 const paths={
@@ -1359,6 +1430,9 @@ modal.onclick=e=>{
 };
 const choice=(text,key,fn,active=false)=>btn(text,fn,key,'choice'+(active?' selected':''));
 const kinds={
+ obligation:['选择变成了要求','Choice became a requirement'],
+ intent:['意愿写成了行为','Intent became action'],
+ stock:['总数写成了新增量','Total became new additions'],
  scope:['适用范围有变化','Scope changed'], number:['数字需要核对','Check the figure'], unit:['单位有变化','Check the unit'],
  attribution:['缺少信息来源','Attribution missing'], ownership:['权属表述变强','Ownership claim'],
  time:['时间不一致','Check the time frame'], forecast:['预测写成了事实','Uncertainty lost'],frequency:['频率有变化','Frequency changed'],
@@ -1477,7 +1551,7 @@ function picker(){
     inside.append(choice(doc.title,'file',()=>{w=doc;w.rows=compare(w);modal.close();render();window.scrollTo(0,0)},doc===w));
   }
   inside.append(el('p',t('虚构示例和你的稿件使用同一套规则。','The same rules apply to fictional examples and your drafts.'),'hint'));
-  examples[lang].forEach((e,i)=>inside.append(choice(e.name,['book','chart','seal'][i],()=>openExample(i),w.sample===i)));
+  examples[lang].forEach((e,i)=>inside.append(choice(e.name,['book','chart','seal','paper'][i],()=>openExample(i),w.sample===i)));
   inside.append(choice(t('核对新稿','New review'),'plus',()=>editor('new')));
   if(preload?.sources?.length)inside.append(choice(t('使用预载材料','Use preloaded sources'),'stack',()=>editor('preload')));
   if(w.sample!=null)inside.append(choice(t('重置当前示例','Reset this example'),'reset',()=>{sessions.delete(w.key);openExample(w.sample)}));
@@ -1520,10 +1594,11 @@ function move(dir){
 }
 function apply(text,type){
   const i=w.selected;
-  w.undo.push([i,w.done[i]]);w.done[i]={text,type};
+  // Preserve the displayed queue, including unmatched rows after the flags.
   const ids=pending();
-  const next=w.all?(ids.find(n=>n>i)??ids[0]??i):(ids[0]??i);
-  select(next);
+  const next=w.all?ids.find(n=>n>i):ids[ids.indexOf(i)+1];
+  w.undo.push([i,w.done[i]]);w.done[i]={text,type};
+  select(next??ids[0]??i);
   notify(type==='keep'?t('已保留原句，可撤销','Kept original · Undo available'):t('已修改，可撤销','Applied · Undo available'));
 }
 function undo(){
@@ -1612,7 +1687,16 @@ function evidenceBox(r,interactive=true){
     link.append(el('span',location,'loc'));
     if(interactive){link.append(icon('expand'));link.title=t('查看上下文','View context')}
     ref.append(link);
-    hits.forEach(e=>ref.append(el('p',e.text)));box.append(ref);
+    for(const hit of hits){
+      const paragraph=el('p');
+      const term=r.issues.find(i=>i.sourceTerm&&hit.text.includes(i.sourceTerm))?.sourceTerm;
+      if(term){
+        const at=hit.text.indexOf(term);
+        paragraph.append(hit.text.slice(0,at),el('strong',term,'sourceTerm'),hit.text.slice(at+term.length));
+      }else paragraph.textContent=hit.text;
+      ref.append(paragraph);
+    }
+    box.append(ref);
   }
   return box;
 }
@@ -1906,7 +1990,10 @@ function share(){
   }),choice(t('下载修订稿 · TXT','Download revised draft · TXT'),'download',()=>saveFile('Trace-draft.txt',text)),
   choice(t('下载核对记录 · TXT','Download review log · TXT'),'note',()=>saveFile('Trace-review.txt',ledger())));
 }
-openExample(0);
+// A public link can select a fictional example only. It cannot supply text
+// or override a private preload or a saved review.
+const creatorDemo=!preload&&new URLSearchParams(location.search).get('example')==='creator';
+openExample(creatorDemo?3:0);
 if(preload?.sources?.length)editor('preload');else restore();
 
 </script>
