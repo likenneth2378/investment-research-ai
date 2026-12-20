@@ -21,3 +21,10 @@ output/*.pptx
 investment_research*.json
 claim_ledger*.json
 claim_ledger*.html
+
+.trace/
+*.sqlite*
+trace-*.json
+.pytest_cache/
+.ruff_cache/
+.venv/

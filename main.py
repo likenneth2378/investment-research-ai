@@ -1,4 +1,5 @@
 import argparse
+import html as html_lib
 import json
 import os
 from pathlib import Path
@@ -139,7 +140,7 @@ def create_client():
 
     return OpenAI(
         api_key=api_key,
-        base_url="https://openrouter.ai/api/v1",
+        base_url="https://openrouter.ai/api/v1", timeout=60, max_retries=0,
     )
 
 
@@ -154,7 +155,7 @@ def extract_live(client, chunk_text):
     try:
         extracted_claims = json.loads(result)
     except json.JSONDecodeError as exc:
-        raise ValueError(f"LLM returned invalid JSON:\n{result}") from exc
+        raise ValueError("LLM returned invalid JSON") from exc
 
     return extracted_claims
 
@@ -281,7 +282,8 @@ h1 {{ margin-bottom: 6px; }}
 </div>
 """
 
-    for item in claim_ledger:
+    for row in claim_ledger:
+        item = {key: html_lib.escape(str(value)) for key, value in row.items()}
         claim_number = item["claim_id"].replace("claim_", "")
         status_label = status_labels.get(item["evidence_status"], item["evidence_status"])
         html += f"""

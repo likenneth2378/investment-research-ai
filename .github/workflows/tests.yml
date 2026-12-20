@@ -1,0 +1,29 @@
+name: Trace checks
+on:
+  push:
+    branches: [main, feature/trace-evidence-workspace]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pyflakes *.py tracework tests
+      - run: ruff check . && ruff format --check .
+      - run: python -m pytest -q
+      - run: python main.py --demo
+      - run: python benchmark.py
