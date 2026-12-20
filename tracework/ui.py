@@ -11,7 +11,7 @@ from pathlib import Path
 import streamlit as st
 
 from . import ai, search
-from .claims import clean, fidelity
+from .claims import briefing, clean, fidelity
 from .labels import action, formatter, label, t
 from .parse import FORMATS, digest
 from .workspace import Project, Review, Stale, Store, location, restore
@@ -323,7 +323,7 @@ class View:
         self.picks = {}
         config = (pid, *self.p.read_config) if self.p.read_config else None
         if config and config[0] == pid and config[3:] == (self.p.mode, S.lang):
-            for key, _, _ in ai.plan(self.p.claims, *config[1:]):
+            for key, _, _ in ai.plan(self.p.claims, *config[1:], cached=self.p.batches):
                 item = self.p.batches.get(key)
                 if item and item.state == "done":
                     self.picks.update({x.id: x for x in item.picks})
@@ -389,6 +389,11 @@ def overview(w):
             st.text(a.statement + "\n" + b.statement)
             if st.button(t("打开对照", "Open comparison")):
                 route("issues")
+    brief = briefing(p.claims)
+    if brief:
+        st.subheader(t("内容提要", "In brief"))
+        for c in brief:
+            st.text(c.statement + "  [" + w.ref(c) + "]")
     st.subheader(t("关键原文", "Key passages"))
     st.caption(
         t(
@@ -397,18 +402,18 @@ def overview(w):
         )
     )
     ranked = sorted(p.claims, key=w.priority, reverse=True)
-    shown, docs = set(), set()
+    shown, docs = {clean(c.statement) for c in brief}, set()
     if conflicts:
-        shown.update((clean(a.source), clean(b.source)))
+        shown.update((clean(a.statement), clean(b.statement)))
     for unique_doc in (True, False):
         for c in ranked:
-            if len(shown) >= 6:
+            if len(shown) >= 6 + len(brief):
                 break
-            if clean(c.source) in shown or (unique_doc and c.doc in docs):
+            if clean(c.statement) in shown or (unique_doc and c.doc in docs):
                 continue
             if len(c.statement) < 6 or c.statement.startswith("#"):
                 continue
-            shown.add(clean(c.source))
+            shown.add(clean(c.statement))
             docs.add(c.doc)
             w.row(c, "top")
     if not docs:
@@ -523,8 +528,8 @@ def external(w, c):
     st.caption(
         {
             "Europe PMC": t(
-                "生物医学论文。额外尝试获取开放正文，最多 ",
-                "Literature search. Extra open-text requests, up to ",
+                "生物医学论文。将公开 PMCID 交给 NCBI 取正文，额外请求最多 ",
+                "Literature search. Send public PMCIDs to NCBI for up to this many additional requests: ",
             )
             + ("2" if p.mode == "deep" else "1"),
             "Wikipedia": t(
@@ -598,6 +603,8 @@ def claim_detail(w, c):
     d = w.docs[c.doc]
     st.subheader(t("证据详情", "Evidence detail"))
     st.text(w.ref(c))
+    if c.lead:
+        st.text(t("前文 · ", "Preceding text · ") + c.lead)
     st.text(c.source)
     if c.focus != c.source:
         st.text(t("本条聚焦 · ", "Focus · ") + c.focus)
@@ -638,7 +645,7 @@ def claim_detail(w, c):
             key="proposed" + c.id,
         )
         if proposed:
-            issues = fidelity(c.source, proposed)
+            issues = fidelity(c.statement, proposed)
             st.text(
                 " · ".join(label(x) for x in issues)
                 or t("与原文一致", "Matches source wording")
@@ -761,12 +768,25 @@ def claims(w):
         )
     ids = [c.id for c in rows]
     focus = S.pop("focus", None)
+    if len(ids) > 100:
+        page_key = "claim_page" + w.pid
+        if focus in ids:
+            S[page_key] = ids.index(focus) // 100 + 1
+        if S.get(page_key, 1) > (len(ids) + 99) // 100:
+            S.pop(page_key, None)
+        page = st.number_input(
+            t("结果页，每页 100 条", "Page · 100 results each"),
+            1,
+            (len(ids) + 99) // 100,
+            key=page_key,
+        )
+        ids = ids[(page - 1) * 100 : page * 100]
     if focus in ids:
         S["selection"] = focus
     if S.get("selection") not in ids:
         S.pop("selection", None)
     cid = st.selectbox(
-        t("选择陈述", "Select claim") + f" · {len(ids)}",
+        t("选择陈述", "Select claim") + f" · {len(rows)}",
         ids,
         key="selection",
         format_func=lambda x, label=names: (
@@ -867,7 +887,7 @@ def reading(w):
     ).strip()
     if not model:
         return
-    plan = list(ai.plan(p.claims, provider, model, p.mode, S.lang))
+    plan = list(ai.plan(p.claims, provider, model, p.mode, S.lang, cached=p.batches))
     pending = [
         job
         for job in plan
@@ -879,6 +899,10 @@ def reading(w):
         + f"   {len(plan) - len(pending)} / {len(plan)}"
     )
     if items:
+        elapsed = sum(b.seconds for b in items)
+        st.caption(
+            t("最近各批调用合计", "Latest attempts per batch") + f" · {elapsed:.1f}s"
+        )
         known = [
             b
             for b in items

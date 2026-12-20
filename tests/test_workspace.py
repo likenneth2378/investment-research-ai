@@ -143,3 +143,34 @@ def test_ai_rejects_unanchored_refs(valid, expected):
     assert result.state == expected and result.input_tokens == 100
     p.batches[key] = result
     assert b"dummy-secret" not in p.dump()
+
+
+def test_append_retains_completed_batches_only():
+    p = project()
+    args = ("OpenAI", "model", "standard", "zh-CN")
+    k, g, _ = next(ai.plan(p.claims, *args))
+    batch = ai.Batch(
+        ids=[g[0].id],
+        provider=args[0],
+        model=args[1],
+        state="done",
+        picks=[ai.Pick(id=g[0].id, role="context", question="核对谁？")],
+    )
+    p.batches[k] = batch
+    p.add("extra.md", "第二份文件新增事实。".encode())
+    jobs = list(ai.plan(p.claims, *args, cached=p.batches))
+    assert len(jobs) == 2 and jobs[0][0] == k and len(jobs[1][1]) == 1
+    batch.state = "invalid"
+    jobs = list(ai.plan(p.claims, *args, cached=p.batches))
+    assert len(jobs) == 1 and len(jobs[0][1]) == 2
+
+
+def test_failed_search_retains_prior_evidence_as_history():
+    p = project()
+    c = p.claims[0]
+    success = lookup(c, "Wikipedia", "ok", "standard", adapter=lambda *a: ([], None))
+    p.remember(c.id, success)
+    p.remember(c.id, lookup(c, "Tavily", "fail", "standard"))
+    assert p.history[c.id] == [success] and p.checks[c.id].state == "unavailable"
+    p.remove(p.docs[0].key)
+    assert not p.history and not p.checks

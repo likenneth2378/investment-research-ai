@@ -119,6 +119,7 @@ class Claim(Record):
     index: int
     start: int
     source: str
+    lead: str = ""
     focus: str
     statement: str
     subject: str
@@ -297,8 +298,21 @@ def extract(document):
     claims = []
     repeated = {}
     key = document.key
+    pending = ""
     for i, unit in enumerate(document.units):
         for start, text in sentences(unit.text):
+            lead, pending = pending, ""
+            if (
+                len(text) < 100
+                and text.endswith(("：", ":"))
+                and (
+                    ATTR.search(text)
+                    or REPORT.search(text)
+                    or re.search(r"保密|非公开|confidential", text, re.I)
+                )
+            ):
+                pending = text
+                continue
             if len(text) < 3 or not re.search(r"[\w]", text):
                 continue
             if len(text) > 5000:
@@ -310,7 +324,7 @@ def extract(document):
                 if len(parts) > 8:
                     parts = [text]
             for j, focus in enumerate(parts):
-                sig = (text, focus)
+                sig = (text, focus, lead)
                 if sig in repeated:
                     c = repeated[sig].model_copy(
                         update={
@@ -321,6 +335,13 @@ def extract(document):
                     )
                 else:
                     c = analyze(text, focus, doc=key, index=i, start=start, part=j)
+                    if lead:
+                        c.lead = lead
+                        c.statement = lead + " " + c.statement
+                        context = analyze(c.statement)
+                        c.attribution = context.attribution
+                        c.tags = list(dict.fromkeys(c.tags + context.tags))
+                        c.subject = c.subject or context.subject
                     repeated[sig] = c
                 if unit.text[c.start : c.start + len(c.source)] != c.source:
                     c.support = "review"
@@ -358,8 +379,10 @@ def fidelity(source, proposed):
 
 def compare(a, b, external=False):
     """Only compare a single measure. Unknown scope always requires human review."""
-    if clean(a.source) == clean(b.source):
+    if clean(a.statement) == clean(b.statement):
         return "repeat"
+    if a.lead or b.lead:
+        return "basis"
     if (
         not a.metric
         or a.metric != b.metric
@@ -427,7 +450,7 @@ def findings(claims):
     seen, groups = {}, defaultdict(dict)
     results = []
     for c in claims:
-        sig = (clean(c.source), clean(c.focus))
+        sig = (clean(c.statement), clean(c.focus))
         if sig in seen:
             results.append(("repeat", seen[sig], c.id))
             continue
@@ -455,3 +478,23 @@ def findings(claims):
                     results.append((rel, peer.id, c.id))
         group[key] = group[("period", tuple(c.dates))] = group["last"] = c
     return results
+
+
+def briefing(claims):
+    """Purpose, main result and limitation when explicitly signalled. Extracts only."""
+    roles = (
+        r"本文|本研究|本报告|本次调查|旨在|探讨|聚焦|调查了|we (study|investigate|examine|analy[sz]e)|this (paper|study|report)|objective",
+        r"结果显示|研究发现|调查显示|结果表明|研究表明|得出|结论|we (find|found|show)|results (show|indicate)|findings|conclusion",
+        r"局限|仅限|不代表|不能推断|未经审计|尚未|limitations?|restricted to|does not imply|cannot infer|unaudited",
+    )
+    selected = []
+    for pattern in roles:
+        for c in claims:
+            if c.support != "literal" or not 10 <= len(c.statement) <= 280:
+                continue
+            if re.search(pattern, c.statement, re.I) and not any(
+                clean(c.statement) == clean(x.statement) for x in selected
+            ):
+                selected.append(c)
+                break
+    return selected

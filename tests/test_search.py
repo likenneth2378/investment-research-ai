@@ -159,3 +159,109 @@ def test_invalid_returns_and_unsafe_urls(monkeypatch):
     monkeypatch.setattr(search, "public_json", lambda *a, **kw: {"results": None})
     assert lookup(CLAIM, "Tavily", "query", "deep", "secret").state == "unavailable"
     assert lookup(CLAIM, "Wikipedia", "query", "standard").state == "unavailable"
+
+
+@pytest.mark.parametrize("available", [True, False])
+def test_pmc_body_fallback_does_not_cache_partial(monkeypatch, available):
+    def fixture(endpoint, **kwargs):
+        if endpoint.startswith(search.BIOC):
+            if not available:
+                raise requests.Timeout("offline")
+            return [
+                {
+                    "documents": [
+                        {
+                            "id": "PMC100",
+                            "passages": [
+                                {
+                                    "infons": {
+                                        "type": "abstract",
+                                        "section_type": "ABSTRACT",
+                                    },
+                                    "text": OTHER,
+                                },
+                                {
+                                    "infons": {
+                                        "type": "paragraph",
+                                        "section_type": "RESULTS",
+                                    },
+                                    "text": CLAIM.source,
+                                },
+                            ],
+                        }
+                    ]
+                }
+            ]
+        return {
+            "hitCount": 1,
+            "resultList": {
+                "result": [
+                    {
+                        "id": "100",
+                        "source": "MED",
+                        "pmcid": "PMC100",
+                        "isOpenAccess": "Y",
+                        "title": "Fixture",
+                        "abstractText": OTHER,
+                    }
+                ]
+            },
+        }
+
+    monkeypatch.setattr(search, "public_json", fixture)
+    r = lookup(CLAIM, "Europe PMC", "test", "standard")
+    if available:
+        assert not r.partial and r.sources[0].access == "fulltext"
+        assert r.sources[0].excerpt == CLAIM.source and r.verdict == "partial"
+    else:
+        assert (
+            r.partial
+            and r.sources[0].access == "abstract"
+            and r.verdict == "insufficient"
+        )
+        assert r is not lookup(CLAIM, "Europe PMC", "test", "standard", previous=r)
+
+
+def test_pmc_rejects_mismatched_articles(monkeypatch):
+    monkeypatch.setattr(
+        search, "public_json", lambda url: [{"documents": [{"id": "PMC200"}]}]
+    )
+    with pytest.raises(ValueError):
+        search.article_body("PMC100", "")
+    with pytest.raises(ValueError):
+        search.article_body("invalid", "")
+
+
+def test_rate_limit_raises_no_claim_of_absence(monkeypatch):
+    def limited(*args, **kwargs):
+        raise RuntimeError("rate_limit")
+
+    monkeypatch.setattr(search, "public_json", limited)
+    r = lookup(CLAIM, "Wikipedia", "query", "standard")
+    assert r.state == "rate_limit" and r.verdict == "unchecked" and not r.sources
+
+
+def test_wiki_intro_not_a_page_verdict(monkeypatch):
+    monkeypatch.setattr(
+        search,
+        "public_json",
+        lambda *a, **k: {
+            "query": {
+                "pages": {
+                    "100": {
+                        "index": 1,
+                        "title": "Test",
+                        "pageid": 100,
+                        "extract": CLAIM.source,
+                    }
+                }
+            }
+        },
+    )
+    r = lookup(CLAIM, "Wikipedia", "甲公司", "standard")
+    assert r.sources[0].access == "intro" and r.verdict == "insufficient"
+
+
+def test_explicit_comparison_must_not_leak_secret():
+    with pytest.raises(ValueError):
+        lookup(CLAIM, "Tavily", "fake key", "standard", "fake key")

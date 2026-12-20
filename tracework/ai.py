@@ -45,7 +45,7 @@ class Batch(Record):
     seconds: float = 0
 
 
-def plan(claims, provider, model, mode, language):
+def plan(claims, provider, model, mode, language, cached=None):
     seen = set()
     group = []
     size = 0
@@ -60,6 +60,17 @@ def plan(claims, provider, model, mode, language):
             payload,
         )
 
+    # An appended file must not reopen a completed last batch.
+    if cached:
+        by_id = {c.id: c for c in claims}
+        for key, batch in cached.items():
+            if batch.state != "done" or not all(i in by_id for i in batch.ids):
+                continue
+            saved = [by_id[i] for i in batch.ids]
+            job = emit(saved)
+            if job[0] == key and not any(c.statement in seen for c in saved):
+                seen.update(c.statement for c in saved)
+                yield job
     for c in claims:
         if c.statement in seen:
             continue

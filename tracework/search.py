@@ -12,7 +12,7 @@ from pydantic import Field
 from .claims import SKIP, Claim, analyze, clean, compare, doi_of, sentences
 from .parse import Record, digest
 
-VERSION = "web-4"
+VERSION = "web-5"
 TTL = 86400
 UA = "TraceEvidence/1.0 (https://github.com/likenneth2378/investment-research-ai)"
 DEPTH = {"quick": 0, "standard": 3, "deep": 7}
@@ -70,10 +70,10 @@ def domain(url):
     return (urlsplit(url).hostname or "").lower().removeprefix("www.")
 
 
-def public_bytes(endpoint, *, params=None, payload=None, token=None, xml=False):
+def public_bytes(endpoint, *, params=None, payload=None, token=None):
     headers = {
         "User-Agent": UA,
-        "Accept": "application/xml" if xml else "application/json",
+        "Accept": "application/json",
     }
     if token:
         headers["Authorization"] = "Bearer " + token
@@ -84,7 +84,7 @@ def public_bytes(endpoint, *, params=None, payload=None, token=None, xml=False):
         params=params,
         json=payload,
         headers=headers,
-        timeout=(6, 35 if xml else 18),
+        timeout=(6, 18),
         allow_redirects=False,
         stream=True,
     ) as r:
@@ -249,25 +249,29 @@ def crossref(query, mode, key):
 PMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 
 
-def article_body(pmcid):
-    from xml.etree.ElementTree import ParseError
+BIOC = "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/"
 
-    from defusedxml import ElementTree
 
+def article_body(pmcid, doi):
+    """Only OA records. Exclude abstracts, captions and references from body evidence."""
     if not re.fullmatch(r"PMC[0-9]+", pmcid):
         raise ValueError("invalid PMCID")
-    data = public_bytes(f"{PMC}/{pmcid}/fullTextXML", xml=True)
-    try:
-        root = ElementTree.fromstring(data)
-    except ParseError as exc:
-        raise ValueError("Bad article XML") from exc
-    found = root.find(".//article-id[@pub-id-type='pmc']")
-    if found is not None and (found.text or "").removeprefix("PMC") != pmcid[3:]:
+    record = public_json(BIOC + pmcid + "/unicode")[0]["documents"][0]
+    if record["id"] != pmcid:
         raise ValueError("PMCID mismatch")
-    body = root.find("./body")
-    if body is None:
-        return ""
-    return "\n".join("".join(p.itertext()).strip() for p in body.iter("p"))
+    passages = record["passages"]
+    found = passages[0]["infons"].get("article-id_doi")
+    if doi and found and found.casefold() != doi.casefold():
+        raise ValueError("DOI mismatch")
+    paragraphs = [
+        p["text"]
+        for p in passages
+        if p["infons"].get("type") == "paragraph"
+        and p["infons"].get("section_type") not in {"ABSTRACT", "REF", "TABLE", "FIG"}
+    ]
+    if not paragraphs:
+        raise ValueError("no article paragraphs")
+    return "\n".join(paragraphs)
 
 
 def europe(query, mode, key):
@@ -307,14 +311,22 @@ def europe(query, mode, key):
         if row.get("isOpenAccess") == "Y" and pmcid and budget:
             budget -= 1
             try:
-                text = article_body(pmcid)
+                text = article_body(pmcid, src.doi)
                 if not text:
                     raise ValueError("empty body")
                 src.access = "fulltext"
-                src.url = "https://europepmc.org/articles/" + pmcid
+                src.url = "https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/"
                 body = text
-            except (RuntimeError, ValueError, requests.RequestException) as exc:
-                src.notices.append("XML unavailable / 正文抓取失败")
+            except (
+                RuntimeError,
+                ValueError,
+                KeyError,
+                IndexError,
+                AttributeError,
+                TypeError,
+                requests.RequestException,
+            ) as exc:
+                src.notices.append("BioC unavailable / 正文抓取失败")
                 if str(exc) == "rate_limit":
                     budget = 0
         hits.append((src, body))
@@ -419,9 +431,9 @@ def assess(c, src, body):
     rel = compare(c, other, external=True)
     if src.access in {"abstract", "intro"}:
         src.relation = "limited"
-    elif rel == "repeat" or clean(c.source).strip(".。") == clean(other.source).strip(
-        ".。"
-    ):
+    elif rel == "repeat" or clean(c.statement).strip(".。") == clean(
+        other.statement
+    ).strip(".。"):
         src.relation = "restates"
     elif rel in {
         "basis",
@@ -558,7 +570,9 @@ def lookup(
             result.verdict = "metadata"
         else:
             result.verdict = "insufficient"
-        result.partial = any("XML unavailable" in n for s in sources for n in s.notices)
+        result.partial = any(
+            "BioC unavailable" in n for s in sources for n in s.notices
+        )
         result.state = "done"
     except (
         ValueError,

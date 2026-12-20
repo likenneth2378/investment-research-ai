@@ -157,3 +157,21 @@ def test_office_tables_and_order():
     slides.save(f)
     doc = parse("a.pptx", f.getvalue())
     assert doc.units[0].loc == "Slide 1 · #1 · R1" and doc.units[0].text == "23 people"
+
+
+def test_attribution_on_its_own_line_is_preserved():
+    doc = parse("x.txt", "公司称：\n已完成11项研究。".encode())
+    c = extract(doc)[0]
+    assert c.lead == "公司称：" and c.attribution == "公司称" and c.index == 1
+    assert "attribution" in fidelity(c.statement, c.source)
+
+
+def test_summary_never_writes_new_claims():
+    from tracework.claims import briefing
+
+    doc = parse(
+        "x.txt",
+        "本研究探讨居民阅读习惯。\n研究发现，38%的受访者阅读电子书。\n本次调查仅限城市居民。".encode(),
+    )
+    items = extract(doc)
+    assert [c.statement for c in briefing(items)] == [u.text for u in doc.units]

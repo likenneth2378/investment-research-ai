@@ -28,7 +28,7 @@ if errorlevel 1 (
 )
 
 echo Running code checks...
-py -m py_compile app.py main.py run_local.py
+py -m py_compile app.py investment.py main.py run_local.py
 if errorlevel 1 (
     echo.
     echo Python syntax check failed.
@@ -36,7 +36,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-py -m pyflakes app.py main.py run_local.py
+py -m pyflakes app.py investment.py main.py run_local.py tracework
 if errorlevel 1 (
     echo.
     echo Static code check failed.
