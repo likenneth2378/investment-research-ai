@@ -30,6 +30,8 @@ def build(web=False):
         module("engine", "review"),
         "const inspectDraft = review;",
         module("session", "createRecovery"),
+        module("diff", "diffText"),
+        module("revisions", "revisionGroups"),
         "const getPdfReader = "
         + ("()=>import('./pdf-reader.mjs');" if web else "null;"),
     ]
@@ -38,7 +40,7 @@ def build(web=False):
         .replace("/*styles*/", read("style.css"))
         .replace("/*engine*/", "\n".join(parts))
         .replace("/*examples*/", read("examples.js"))
-        .replace("/*view*/", read("ui.js"))
+        .replace("/*view*/", read("revision-panel.js") + "\n" + read("ui.js"))
     )
     if web:
         html = html.replace(

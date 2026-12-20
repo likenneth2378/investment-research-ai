@@ -30,6 +30,14 @@ The first PDF opens the local [PDF.js](https://github.com/mozilla/pdf.js) reader
 
 Use **Find passage** to see up to five suggestions. Use **Browse all** or filter by document and search for a literal phrase within a sentence. Matching normalizes Unicode, letter case and whitespace. The quoted text always comes from the original source string. Every selection is resolved against a whole sentence, document index, one-based line and exact UTF-16 offsets. The app recomputes the comparison on that sentence in isolation, keeps the first automatic result available and leaves the user's draft unchanged. A fresh review resets selections. See [retrieval results](../docs/evaluation.md#passage-retrieval).
 
+## Comparing revisions
+
+**Review & export** groups decisions by literal change from the original sentence. Pending includes unflagged text. The pre-edited [creator example](https://trace-evidence-reader.likenn2378.chatgpt.site/?example=creator&view=changes&lang=en) is a fictional fixture. A private preload or restored draft takes priority over the example.
+
+`diff.mjs` aligns graphemes, Latin words and numbers with a bounded weighted longest common subsequence. Large changes use a coarser highlight while retaining both strings. Citations read in source order within each document. The original ranking still determines the first match and context anchor.
+
+**Recheck** runs the same local comparison on a single replacement, independently of its surrounding draft. A manually selected passage stays pinned. The view advances five sentences at a time, preserving context within the rewrite. Rechecks never change the original flags, decisions or recovery data. The clean draft preserves the text between sentences. The separate log contains private excerpts and current decisions, excluding transient rechecks and undo history.
+
 ## Release checks
 
 Run `node --test reviewer/*.test.mjs` and the Python tests in the [project README](../README.md). See [the evaluation](../docs/evaluation.md) for measured misses. Also test the served build with a text PDF containing a blank page, check its page numbers, opt in, save a decision and reload. Turn recovery off, reload and verify that only the example returns. Test both languages and a narrow viewport. The automated suite uses local fixtures and stubs, so it cannot verify the deployed site's module MIME type or worker loading.

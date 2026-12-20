@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {review} from './engine.mjs';
+import {revisionGroups} from './revisions.mjs';
 import {createRecovery} from './session.mjs';
 
 test('pick one intact sentence even with repeated text, surrogate pairs and CRLF',()=>{
@@ -46,10 +47,10 @@ function workflow(draft,sources){
   const code=block('const lookups=', 'function start(')+block('function sourceName(', 'function select(')+
     block('function apply(', 'function render(')+block('function ledger(', 'function share(');
   const w={title:'Test',sources,draft,selected:0,rows:review(draft,sources),pins:{},done:{},undo:[]};
-  const context={w,inspectDraft:review,lang:'zh',modal:{close(){}},t:z=>z,
+  const context={w,revisionGroups,inspectDraft:review,lang:'zh',modal:{close(){}},t:z=>z,
     loc:(doc,i)=>doc.pages?'p.'+doc.pages[i-1]:doc.locations?.[i-1]||'L'+i,
     kind:x=>x,select:i=>{w.selected=i},notify:()=>{}};
-  return runInNewContext(code+'\n({w,changePassage,apply,undo,compare,ledger,revised,pending,status})',context);
+  return runInNewContext(code+'\n({w,changePassage,apply,undo,compare,ledger,revised,pending,status,citationGroups})',context);
 }
 
 test('manual anchor on an unmatched draft remains pending. Export, recover, undo twice',()=>{
@@ -99,4 +100,37 @@ test('identical names still identify distinct sources in the log',()=>{
   const ui=workflow('The guild has 25 members.',docs);
   ui.changePassage(review.finder(docs).search('guests')[0]);
   assert.match(ui.ledger(),/2 · note.txt[\s\S]+1 · note.txt/);
+});
+
+test('present the speaker before the quote, preserve retrieval rank and never bridge missing lines',()=>{
+  const ui=workflow('全国公司拥有11项专利。',[{name:'notes',text:'公司称：\n公司涉及11项专利。\n本次调查仅限城市居民。'}]);
+  const evidence=ui.w.rows[0].evidence;
+  const [g]=ui.citationGroups(evidence);
+  assert.equal(g.location,'第 1–3 行');
+  assert.deepEqual([...g.hits].map(e=>e.line),[1,2,3]);
+  assert.match(ui.ledger(),/L1   公司称：\nnotes · L2   公司涉及11项专利。\nnotes · L3/);
+  assert.equal(g.ranked[0].line,2);
+  assert.deepEqual(evidence.map(e=>e.line),[2,1,3]);
+  assert.equal(ui.citationGroups([evidence[2],evidence[1],evidence[1]])[0].location,'L1 · L3');
+  ui.w.sources[0].pages=[2,2,4];
+  assert.equal(ui.citationGroups(evidence)[0].location,'p.2 · p.4');
+});
+
+test('re-edit and undo preserve exact paragraph breaks, log one current change and separate pending work',()=>{
+  const draft='该平台全年新增签约作家三千人。\r\n\r\n其他事宜。  再见。';
+  const ui=workflow(draft,[{name:'报告',text:'截至年底，该平台共签约了三千名作家。'}]);
+  ui.apply('截至年底，共有三千名作家。','edit');
+  ui.w.selected=0;
+  ui.apply('截至年底，共有三百名作家。','edit');
+  assert.match(ui.revised(),/三百名作家/);
+  ui.undo();
+  assert.equal(ui.revised(),'截至年底，共有三千名作家。\r\n\r\n其他事宜。  再见。');
+  ui.w.selected=1;ui.apply('其他事宜。','edit');
+  const log=ui.ledger();
+  assert.match(log,/已修改 1 · 已保留 1 · 未处理 1/);
+  assert.match(log,/修订对照\n#1  原稿   该平台全年新增签约作家三千人。\n    修订   截至年底，共有三千名作家。/);
+  assert.doesNotMatch(log,/三百名作家/);
+  ui.undo();ui.undo();
+  assert.equal(ui.revised(),draft);
+  assert.doesNotMatch(ui.ledger(),/修订对照/);
 });

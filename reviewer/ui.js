@@ -68,6 +68,7 @@ function notify(msg){
   clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2400);
 }
 function openDialog(title){
+  modal.classList.remove('revisionDialog');
   $('modalTitle').textContent=title;inside.replaceChildren();
   iconBtn($('close'),'x',t('关闭','Close'),()=>modal.close());
   if(!modal.open)modal.showModal();
@@ -240,6 +241,26 @@ function revised(){
   w.rows.forEach((r,i)=>{parts.push(w.draft.slice(end,r.start),currentText(i));end=r.end});
   return parts.join('')+w.draft.slice(end);
 }
+// Retrieval ranks evidence by relevance. Read each source in document
+// order without changing the anchor used to open it or to check a decision.
+function citationGroups(evidence){
+  const groups=new Map();
+  for(const e of evidence){
+    if(!groups.has(e.source))groups.set(e.source,[]);
+    groups.get(e.source).push(e);
+  }
+  return Array.from(groups,([k,ranked])=>{
+    const doc=w.sources[k];
+    const hits=ranked.slice().sort((a,b)=>a.line-b.line||(a.start??0)-(b.start??0));
+    const lines=[...new Set(hits.map(e=>e.line))];
+    const first=lines[0],last=lines.at(-1);
+    const contiguous=lines.length>1&&last-first+1===lines.length;
+    const location=contiguous&&!doc.locations&&!doc.pages
+      ?t('第 '+first+'–'+last+' 行','Lines '+first+'–'+last)
+      :[...new Set(lines.map(line=>loc(doc,line)))].join(' · ');
+    return {k,hits,ranked,location};
+  });
+}
 function select(i,fromArticle=false,persist=true){
   w.selected=i;render();if(persist)checkpoint();
   const n=$('sentence'+i);
@@ -306,7 +327,10 @@ function render(){
   label($('showSources'),t('参考材料 ','Sources ')+w.sources.length,'stack',sources);
   label($('edit'),t('编辑稿件','Edit draft'),'pencil',()=>editor('edit'));
   label($('undo'),t('撤销','Undo'),'undo',undo);$('undo').disabled=!w.undo.length;
-  label($('export'),t('导出','Export'),'download',share);
+  $('undo').setAttribute('aria-label',t('撤销','Undo'));
+  const hasDecisions=Object.keys(w.done).length>0;
+  label($('export'),hasDecisions&&!mobile.matches?t('修订对照与导出','Review & export'):t('导出','Export'),'download',share);
+  $('export').title=t('查看修订对照、复制或下载稿件','Compare edits, copy or download your draft');
   label($('scope'),t('本地规则可能漏检，未联网核查','Local rules can miss changes. No web verification.'),'shield',help);
   label($('github'),t('GitHub 项目','GitHub'),'git');
   $('heading').textContent=w.title;
@@ -353,20 +377,9 @@ function render(){
 }
 function evidenceBox(r,interactive=true){
   const box=el('div','','refs');
-  const groups=new Map();
-  for(const e of r.evidence){
-    if(!groups.has(e.source))groups.set(e.source,[]);
-    groups.get(e.source).push(e);
-  }
-  for(const [k,hits] of groups){
-    const s=w.sources[k],ref=el('div','','ref');
-    const first=hits[0].line,last=hits.at(-1).line;
-    let location=loc(s,first);
-    if(last>first&&last===first+1&&!s.locations&&!s.pages)location=t('第 '+first+'–'+last+' 行','Lines '+first+'–'+last);
-    if(hits.some(e=>e.line!==first)&&(s.locations||s.pages||last!==first+1)){
-      location=[...new Set(hits.map(e=>loc(s,e.line)))].join(' · ');
-    }
-    const link=interactive?btn(sourceName(k),()=>viewSource(k,hits),'file','refHead'):el('div','','refHead');
+  for(const {k,hits,ranked,location} of citationGroups(r.evidence)){
+    const ref=el('div','','ref');
+    const link=interactive?btn(sourceName(k),()=>viewSource(k,ranked),'file','refHead'):el('div','','refHead');
     if(!interactive)label(link,sourceName(k),'file');
     link.append(el('span',location,'loc'));
     if(interactive){link.append(icon('expand'));link.title=t('查看上下文','View context')}
@@ -444,9 +457,9 @@ function detail(){
   const author=btn(t('手动修改','Edit sentence'),()=>editOne(),'pencil','ghost');
   if(type==='saved'){
     if(!list.length)body.append(el('p',Object.keys(w.done).length===w.rows.length?t('每句都已处理，可导出修订稿。','All sentences handled. Ready to export.'):t('标记已处理。还有未标记的句子，可切换到「逐句核对」。','Flags handled. Select Every sentence to check the rest.'),'why'));
-    actions.append(btn(t('恢复原句','Restore'),()=>{
+    actions.append(btn(t('继续修改','Edit again'),()=>editOne(),'pencil','ghost'),btn(t('恢复原句','Restore'),()=>{
       w.undo.push([w.selected,w.done[w.selected]]);delete w.done[w.selected];render();checkpoint();
-    },'undo','ghost'),btn(t('导出','Export'),share,'download','mainBtn'));
+    },'undo'),btn(t('修订对照','Compare edits'),share,'download','mainBtn'));
   }else{
     const [a,b]=r.evidence;
     const pair=r.evidence.length===2 && a.source===b.source && b.line===a.line+1 &&
@@ -601,7 +614,7 @@ function editOne(){
   edit.oninput=()=>save.disabled=!edit.value.trim();
   const actions=el('div','','actions');
   actions.append(btn(t('取消','Cancel'),()=>modal.close()),save);
-  inside.append(edit,el('p',t('这是人工修改。要重新匹配全文，请在“编辑稿件”中再次核对。','Manual edit. To check the revised text, run another review via Edit draft.'),'hint'),actions);
+  inside.append(edit,el('p',t('保存后可在「修订对照」中复查这句。要核对全文，选「编辑稿件」。','Recheck this edit in Review & export. For the full text, use Edit draft.'),'hint'),actions);
   edit.focus();
 }
 function help(){
@@ -609,6 +622,7 @@ function help(){
   const copy=[
     [t('放入稿件和参考材料','Add a draft and sources'),t('先粘贴一篇稿件，再逐份添加参考材料。可打开 UTF-8 的 TXT 和 Markdown 文件。在完整版中，可把解析后的 PDF、Word、PPT 等材料带入离线审稿器。','Paste a draft and add each reference separately. Import UTF-8 TXT or Markdown here. The full workspace can prepare a local reviewer with extracted PDF, Word and slide text.')],
     [t('点选稿子里的句子','Select a sentence'),t('黄色是规则发现的疑点，虚线表示没有匹配到原文。点击文件名看上下文。引文不合适时，点「查找原文」搜索材料并选择一句。选「逐句核对」可从头检查所有未处理的句子。','Amber highlights show possible changes. Dashed lines mean no close match. Select the file name for context, or Find passage to choose a different sentence. Select Every sentence to go through all remaining sentences.')],
+    [t('检查自己的修改','Compare your edits'),t('点工具栏的导出按钮，看改了哪些句子、哪些保留原样、哪些尚未处理。点「复查」可用本地规则检查改后的句子。','Open Export to see edits, unchanged decisions and pending sentences. Recheck runs local rules on an edited sentence.')],
     [t('哪些地方可能会错','Limits'),t('这是实验性工具。它用中英文词语、数值和相邻句匹配，可能漏报或误报，尤其是跨语言、人物指代和复杂推论。匹配只提供线索，不证明事实。','This experimental tool uses Chinese and English words, figures and nearby sentences. Expect misses and false alarms, especially for translations, pronouns and inference. A match is a lead, not verification.')],
     [t('本页不上传稿件','Your drafts stay on this page'),t('无需模型密钥。默认刷新后清空。可在新建或编辑时选择暂存，点击稿件上的恢复标记即可清除。导出可得到修订稿或包含证据和编辑决定的明文记录，请妥善保管。','No API key. Reload clears your work by default. Opt in when editing a draft. Click Recovery on to remove the copy. Exports are plain text and can include excerpts and editorial decisions. Keep them private.')],
   ];
@@ -749,14 +763,23 @@ function saveFile(name,text){
   setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
 function ledger(){
-  const lines=[w.title,t('仅本页规则核对，未联网核查。人工决定不等于证据支持。','Local rule matching only. Editorial actions are not evidence.'),'',t('修订稿','Revised draft'),revised(),''];
+  const {changed,kept,pending,attention}=revisionGroups(w.rows,w.done);
+  const counts=t('共 '+w.rows.length+' 句 · 已修改 '+changed.length+' · 已保留 '+kept.length+' · 未处理 '+pending.length+'（其中优先核对 '+attention.length+'）',
+    w.rows.length+' sentences · Edited '+changed.length+' · Unchanged decisions '+kept.length+' · Pending '+pending.length+' ('+attention.length+' priority)');
+  const lines=[w.title,counts,t('仅本地规则。提示针对原稿，人工决定不等于证据支持。单句复查仅在页面显示。','Local rules only. Flags refer to the original draft. Decisions do not verify claims. One-off rechecks stay in the view.')];
+  if(w.sample!=null)lines.push(t('虚构示例','Fictional example'));
+  if(changed.length)lines.push('',t('修订对照','Changes'));
+  for(const i of changed){
+    lines.push('#'+(i+1)+'  '+t('原稿','Before')+'   '+w.rows[i].text,'    '+t('修订','After')+'   '+w.done[i].text);
+  }
+  lines.push('',t('修订稿','Revised draft'),revised(),'',t('逐句核对记录','Sentence log'),'');
   w.sources.forEach((doc,k)=>{if(doc.notices)lines.push(sourceName(k),...doc.notices,'')});
   w.rows.forEach((r,i)=>{
     lines.push('#'+(i+1)+'  '+r.text);
     if(!r.evidence.length)lines.push(t('没有匹配到原文','No close passage found'));
     else if(!r.issues.length)lines.push(t('仅匹配，未判定事实','Match only. No verdict.'));
     function references(row){
-      for(const hit of row.evidence){
+      for(const hit of citationGroups(row.evidence).flatMap(group=>group.hits)){
         const doc=w.sources[hit.source];
         const span=hit.start==null?'':t(' · 全文字符 ',' · Source characters ')+(hit.start+1)+'–'+hit.end+' (UTF-16)';
         lines.push(sourceName(hit.source)+' · '+loc(doc,hit.line)+span+'   '+hit.text);
@@ -778,18 +801,17 @@ function ledger(){
   return lines.join('\n');
 }
 function share(){
-  openDialog(t('导出稿件','Export draft'));
-  const text=revised();
-  inside.append(el('p',t('可以复制修订稿，或保留含原文片段、核对提示与人工选择的记录。','Copy the revised draft or keep a record with sources, review flags and decisions.'),'hint'));
-  const area=el('textarea');area.spellcheck=false;area.readOnly=true;area.value=text;area.rows=6;area.setAttribute('aria-label',t('修订稿','Revised draft'));
-  inside.append(area,choice(t('复制修订稿','Copy revised draft'),'copy',async()=>{
-    try{await navigator.clipboard.writeText(text);modal.close();notify(t('已复制稿件','Copied'))}
-    catch{area.focus();area.select();inside.querySelector('p').textContent=t('已选中文本，请手动复制。','Text selected. Copy it manually.')}
-  }),choice(t('下载修订稿 · TXT','Download revised draft · TXT'),'download',()=>saveFile('Trace-draft.txt',text)),
-  choice(t('下载核对记录 · TXT','Download review log · TXT'),'note',()=>saveFile('Trace-review.txt',ledger())));
+  showRevisions();
 }
 // A public link can select a fictional example only. It cannot supply text
 // or override a private preload or a saved review.
 const creatorDemo=!preload&&new URLSearchParams(location.search).get('example')==='creator';
+if(creatorDemo&&new URLSearchParams(location.search).get('lang')==='en')lang='en';
 openExample(creatorDemo?3:0);
 if(preload?.sources?.length)editor('preload');else restore();
+
+// The link is limited to a fictional, pre-edited example. Never write example
+// decisions into a restored or preloaded draft. Normal demo links stay untouched.
+if(creatorDemo&&w.sample===3&&new URLSearchParams(location.search).get('view')==='changes'){
+  loadRevisionExample();
+}

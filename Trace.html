@@ -239,6 +239,88 @@ footer button,footer a{font-size:.775rem}footer{justify-content:center;column-ga
   .findMeta{gap:6px}
   .findMeta .ghost{padding-inline:10px}
 }
+
+/* Before/after comparison and export share one surface. */
+dialog.revisionDialog{width:min(94%,860px)}
+.revisionDialog[open]{display:flex;flex-direction:column}
+.revisionDialog .modalHead{flex-shrink:0;border-bottom:0;padding-bottom:6px}
+.revisionDialog #inside{display:flex;flex-direction:column;min-height:0;padding:0}
+.revisionDialog :is(.revisionTabs,.revisionActions,.revisionTitle,.revisionTools){display:flex;align-items:center;gap:10px}
+.revisionTabs,.revisionActions{flex:none;flex-wrap:wrap;padding:0 25px}
+.revisionTabs{border-bottom:1px solid var(--rule)}
+.revisionTabs button{border-radius:0;gap:6px;font-weight:500;min-height:46px;padding:7px 10px;border-bottom:2px solid transparent}
+.revisionTabs button[aria-pressed=true]{border-color:var(--primary);color:var(--primary);font-weight:600}
+.tabCount{font-size:.84rem;font-variant-numeric:tabular-nums;font-weight:500;background:var(--bg);min-width:21px;padding-inline:4px;border-radius:5px}
+.revisionTabs button[aria-pressed=true] .tabCount{background:var(--tint)}
+.revisionHint{color:var(--soft);font-size:.88rem;padding:14px 25px 0}
+.revisionList{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 25px 8px}
+.revisionList textarea{margin:15px 0 10px;display:block;width:100%;line-height:1.8}
+.revisionItem{padding:14px 0 13px}
+.revisionItem+.revisionItem{border-top:1px solid var(--rule)}
+.revisionTitle{flex-wrap:wrap;color:var(--soft);font-size:.875rem;row-gap:4px}
+.revisionTitle strong{font-weight:600;color:var(--ink)}
+.revisionTitle .method{font-size:.84rem}
+.initialFlag{color:#8b541a;border-left:1px solid var(--rule);padding-left:10px}
+.revisionTitle button,.quickCheck{font-size:.86rem;gap:3px;padding:4px 0;min-height:32px}
+.revisionTitle button{flex-direction:row-reverse}
+.revisionTitle svg,.quickCheck svg{width:16px;height:16px}
+.revisionPair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin:8px 0}
+.revisionPair>div{min-width:0}
+.revisionPair>div+div{border-left:1px solid var(--rule);padding-left:24px}
+.revisionPair .before>span,.revisionPair .after>span{color:var(--soft);font-size:.86rem}
+.revisionPair .after>span{color:var(--green)}
+#inside .revisionPair p,#inside p.revisionSingle{color:var(--ink);margin:4px 0;white-space:pre-wrap;line-height:1.85;overflow-wrap:anywhere}
+.revisionPair del,.revisionPair ins{padding:2px 0;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.revisionPair del{background:#fce8e8;color:#893d43;text-decoration-color:#aa5159}
+.revisionPair ins{background:#d7f4e8;color:#0b644e;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#68b6a2}
+.revisionTools .originalRef{flex:1;min-width:0}
+.originalRef summary{color:#4e6378;font-size:.87rem;cursor:pointer;padding:6px 0}
+.originalRef[open] summary,.quickCheck{color:var(--primary)}
+.originalRef[open]+.quickCheck{align-self:flex-start}
+.quickCheck{flex-shrink:0;margin-left:auto}
+.editCheck{background:#f6f8fc;border-radius:9px;padding:13px 16px;margin:9px 0 4px}
+.editCheck strong,.originalRef>strong{font-size:.9rem;font-weight:600}
+#inside .editCheck p,#inside .originalRef p{font-size:.94rem;margin:6px 0}
+#inside .editCheck .recheckIssue{color:#8b541a}
+#inside .editCheck .reviewQuote{font-weight:600;color:var(--ink)}
+.revisionList .refs{margin:9px 0}
+.revisionList .ref{padding:10px 13px}
+.revisionList .refHead{margin-bottom:3px}
+#inside .revisionEmpty{text-align:center;margin:42px 0;color:var(--soft)}
+.revisionActions{padding-block:16px;border-top:1px solid var(--rule)}
+.revisionActions button{min-height:40px}
+.revisionActions button:first-child{padding-left:0}
+@media(max-width:620px){
+  .revisionDialog .modalHead{padding:10px 14px 2px}
+  .revisionDialog .modalHead h2{font-size:1.02rem}
+  .revisionDialog :is(.revisionTabs,.revisionActions,.revisionTitle,.revisionTools){gap:5px}
+  .revisionDialog :is(.revisionTabs,.revisionActions,.revisionList,.revisionHint){padding-inline:13px}
+  .revisionDialog .revisionTabs{justify-content:space-between}
+  .revisionTabs button{padding-inline:1px;gap:3px;font-size:.84rem;min-height:40px}
+  .tabCount{min-width:15px;padding-inline:2px;font-size:.8rem}
+  .revisionHint{font-size:.84rem;padding-top:10px}
+  .revisionPair{display:block}
+  .revisionPair>div+div{border:0;padding:4px 0 0}
+  .revisionTitle{font-size:.84rem}
+  .initialFlag{padding-left:6px}
+  .revisionItem{padding:10px 0}
+  .revisionActions{padding-block:10px}
+  .revisionActions button{padding:6px;font-size:.84rem}
+  .revisionActions .grow,.revisionActions svg{display:none}
+  .revisionActions{justify-content:space-between}
+  .revisionTools{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .revisionDialog .revisionActions{padding-inline:8px;gap:3px}
+  .revisionActions button{font-size:.8rem;padding-inline:3px;min-height:42px}
+  .revisionDialog .revisionTabs{padding-inline:9px;gap:3px}
+  .revisionTabs button{font-size:.8rem}
+}
+@media(max-height:480px){
+  .revisionDialog[open]{display:block}
+  .revisionDialog #inside{display:block}
+  .revisionList{overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -1221,19 +1303,28 @@ function compare(q,ranks,index,lang,prev) {
 }
 
 function review(draft,sources,lang='zh') {
-  if(typeof draft!=='string'||!Array.isArray(sources)||sources.some(x=>!x||typeof x.text!=='string'))throw new TypeError('Expected draft and an array of {name, text} sources');
-  const index=indexSources(sources);
-  let prev=[];
-  const out=[];
-  for(const part of passages(draft)){
-    const q=info(part);
-    const ranks=rank(q,index);
-    const record=compare(q,ranks,index,lang,prev);
-    out.push(record);
-    prev=ranks;
-  }
-  return out;
+  return Array.from(review.plan(draft,sources,lang));
 }
+
+// Consume a rewrite a few sentences at a time. The index and previous
+// matches live across pages so a page boundary never resets the context.
+review.plan = function(draft,sources,lang='zh'){
+  if(typeof draft!=='string'||!Array.isArray(sources)||sources.some(x=>!x||typeof x.text!=='string'))throw new TypeError('Expected draft and an array of {name, text} sources');
+  const parts=passages(draft);
+  return {
+    length:parts.length,
+    *[Symbol.iterator](){
+      const index=indexSources(sources);
+      let prev=[];
+      for(const part of parts){
+        const q=info(part);
+        const ranks=rank(q,index);
+        yield compare(q,ranks,index,lang,prev);
+        prev=ranks;
+      }
+    }
+  };
+};
 
 // Search is a separate, user-initiated view. Keep the automatic ranking and
 // evaluation outputs unchanged. Store only offsets, never an editable quote.
@@ -1438,6 +1529,121 @@ function createRecovery(storage) {
 
 return createRecovery;
 })();
+const diffText = (()=>{
+// Render a literal comparison. Never normalize, escape, or synthesize text here.
+const graphemes = typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
+  ? new Intl.Segmenter('en', {granularity:'grapheme'}) : null;
+const latin = /^\p{Script=Latin}/u;
+const digit = /^\p{Nd}$/u;
+const maxLength = 16384;
+const maxCells = 250000;
+
+function tokenize(text) {
+  // On older browsers only split the simple scripts we can do safely.
+  if (!graphemes && /[^\x00-\x7f\u3000-\u3029\u3400-\u9fff\uff01-\uff60]/u.test(text)) return [text];
+  const parts = graphemes ? Array.from(graphemes.segment(text), s => s.segment)
+    : text.match(/\r\n|[\s\S]/g) || [];
+  const isDigit = i => i<parts.length && digit.test(parts[i]);
+  const out = [];
+  for (let i=0; i<parts.length;) {
+    const start = i++;
+    if (latin.test(parts[start])) {
+      while (i<parts.length && latin.test(parts[i])) i++;
+    } else if (isDigit(start)) {
+      // Keep a numeric value together. Leave the sign, currency and unit
+      // separate so a changed unit alone does not highlight the value.
+      while (isDigit(i)) i++;
+      while (parts[i]===',' && isDigit(i+1) && isDigit(i+2)
+        && isDigit(i+3) && !isDigit(i+4)) i+=4;
+      if ((parts[i]==='.' || parts[i]==='．') && isDigit(i+1)) {
+        i++;
+        while (isDigit(i)) i++;
+      }
+    }
+    out.push(parts.slice(start,i).join(''));
+  }
+  return out;
+}
+
+function append(runs, text, changed) {
+  if (!text) return;
+  const last = runs.at(-1);
+  if (last?.changed === changed) last.text += text;
+  else runs.push({text,changed});
+}
+
+// Prefer matching words over incidental punctuation and repeated spaces.
+function weight(text) {
+  if (/^\s/u.test(text)) return 1;
+  if (/^[\p{L}\p{N}]/u.test(text)) return 5+Math.min(text.length,8);
+  return 2;
+}
+
+function diffText(before, after) {
+  const left = [], right = [];
+  const result = {before:left, after:right};
+  if (before===after || !before || !after || Math.max(before.length,after.length)>maxLength) {
+    append(left,before,before!==after);
+    append(right,after,before!==after);
+    return result;
+  }
+  const a = tokenize(before), b = tokenize(after);
+  let start = 0, endA = a.length, endB = b.length;
+  while (start<endA && start<endB && a[start]===b[start]) start++;
+  while (endA>start && endB>start && a[endA-1]===b[endB-1]) { endA--; endB--; }
+  const prefix = a.slice(0,start).join(''), suffix = a.slice(endA).join('');
+  append(left,prefix,false);
+  append(right,prefix,false);
+
+  // Weighted longest common subsequence of the interior. Cap the matrix
+  // below 1 MB. For large rewrites show the entire differing middle.
+  const width = endB-start+1;
+  const cells = (endA-start+1)*width;
+  let i = start, j = start;
+  if (i<endA && j<endB && cells<=maxCells) {
+    const score = new Uint32Array(cells);
+    for (let x=endA-1; x>=start; x--) {
+      const value = weight(a[x]);
+      for (let y=endB-1; y>=start; y--) {
+        const k = (x-start)*width+y-start;
+        score[k] = a[x]===b[y] ? value+score[k+width+1] : Math.max(score[k+width],score[k+1]);
+      }
+    }
+    while (i<endA && j<endB) {
+      const k = (i-start)*width+j-start;
+      if (a[i]===b[j]) {
+        append(left,a[i++],false);
+        append(right,b[j++],false);
+      } else if (score[k+width]>=score[k+1]) append(left,a[i++],true);
+      else append(right,b[j++],true);
+    }
+  }
+  append(left,a.slice(i,endA).join(''),true);
+  append(right,b.slice(j,endB).join(''),true);
+  append(left,suffix,false);
+  append(right,suffix,false);
+  return result;
+}
+
+return diffText;
+})();
+const revisionGroups = (()=>{
+// Partition by the original sentence. A multi-sentence rewrite is one edit.
+// Keep the user's decision and the actual text difference separate.
+function revisionGroups(rows, done) {
+  const changed=[],kept=[],attention=[],quiet=[];
+  rows.forEach((row,i)=>{
+    if(Object.hasOwn(done,i)){
+      (done[i].text===row.text?kept:changed).push(i);
+    }else if(row.issues.length||row.automatic||!row.evidence.length){
+      attention.push(i);
+    }else quiet.push(i);
+  });
+  return {changed,kept,attention,quiet,pending:[...attention,...quiet]};
+}
+
+return revisionGroups;
+})();
 const getPdfReader = null;
 // All fixtures are fictional. No example-specific rule labels or suggestions.
 const examples={
@@ -1465,6 +1671,224 @@ en:[
  draft:'Pineleaf Reading published its annual report. The platform added 3,000 authors this year.\n\nAll authors must enable AI-assisted editing.\n\nIn the survey, 38% of readers already paid for books.',
  sources:[{name:'Annual report.txt',text:'Pineleaf Reading published its annual report.\nAt the end of the year, the platform had 3,000 authors.\nIn the survey, 38% of readers were willing to pay for books.'},{name:'Author guide.md',text:'Authors can choose whether to enable AI-assisted editing.'}]}
 ]};
+
+// All text in this view goes through text nodes. The view never stores an
+// additional draft or upgrades a sentence's evidence status.
+function loadRevisionExample(){
+  const source=w.rows[2]?.suggestion;
+  if(w.sample!==3||preload||w.rows.length!==4||!source||!w.rows[2].evidence.some(e=>e.text===source))return;
+  w.done={
+    0:{type:'keep',text:w.rows[0].text},
+    1:{type:'edit',text:t('截至年底，该平台共签约作家三千人。','By year-end, the platform had 3,000 authors.')},
+    2:{type:'extract',text:source}
+  };
+  w.selected=3;
+  render();
+  showRevisions();
+}
+
+function revisionPair(before,after){
+  const runs=diffText(before,after);
+  const pair=el('div','','revisionPair');
+  for(const [side,caption,tag] of [['before',t('原稿','Before'),'del'],['after',t('修订','After'),'ins']]){
+    const cell=el('div','',side),text=el('p');
+    for(const run of runs[side])text.append(run.changed?el(tag,run.text):run.text);
+    cell.append(el('span',caption),text);pair.append(cell);
+  }
+  return pair;
+}
+
+// Evaluate the current edit separately. With a manual selection, use the
+// chosen passage for every new sentence, even if other matches look closer.
+function checkEdit(i){
+  const text=w.done[i].text,pin=w.pins?.[i];
+  if(text.length>12000)throw Error('Draft limit');
+  const rows=inspectDraft.plan(text,pin?[]:w.sources,lang);
+  if(!rows.length)throw Error('No complete sentence');
+  const it=rows[Symbol.iterator](),seen=[];
+  const lookup=pin?finder(w.sources):null;
+  return {
+    length:rows.length,
+    slice(start,end){
+      while(seen.length<Math.min(end,rows.length)){
+        const row=it.next().value;
+        seen.push(pin?lookup.select(row,pin,lang):row);
+      }
+      return seen.slice(start,end);
+    }
+  };
+}
+
+function revisionCheck(rows,pinnedSource){
+  const panel=el('div','','editCheck');
+  panel.append(el('strong',pinnedSource?t('复查修订 · 仅手选原文','Recheck · Selected source only'):t('复查修订 · 全部材料','Recheck · All sources')));
+  // Large pasted edits can contain hundreds of tiny sentences.
+  let start=0;
+  const more=btn('',draw);
+  function draw(){
+    let batch;
+    try{batch=rows.slice(start,start+5)}
+    catch{
+      more.remove();
+      panel.append(el('p',t('未完成复查，请回到稿件检查剩余内容。','Recheck incomplete. Inspect the remaining text manually.')));
+      return;
+    }
+    for(const row of batch){
+      if(rows.length>1)panel.append(el('p',row.text,'reviewQuote'));
+      if(!row.issues.length&&row.evidence.length)panel.append(el('p',t('规则未标出差异，请核对下方引文。','No rule fired. Check the quoted text below.')));
+      if(!row.evidence.length)panel.append(el('p',t('未找到对应原文，需人工确认。','No passage matched. Check manually.')));
+      for(const issue of row.issues)panel.append(el('p',issue.reason,'recheckIssue'));
+      if(row.evidence.length)panel.append(evidenceBox(row,false));
+    }
+    start+=batch.length;
+    if(start>=rows.length){more.remove();return}
+    label(more,t('继续复查','Check more')+' · '+start+' / '+rows.length);
+    panel.append(more);
+  }
+  draw();
+  return panel;
+}
+
+function showRevisions(){
+  const groups=revisionGroups(w.rows,w.done);
+  const output=revised();
+  const counts=[
+    ['changed',t('已修改','Edited')],['kept',t('已保留','Kept')],
+    ['pending',t('未处理','Pending')],['full',t('全文','Draft')]
+  ];
+  let active=groups.changed.length?'changed':groups.kept.length?'kept':'full',page=0;
+  const results=new Map(),pageSize=6;
+  openDialog(w.sample!=null?t('修订对照 · 虚构示例',mobile.matches?'Compare edits · Demo':'Compare edits · Fictional example'):t('修订对照与导出','Review & export'));
+  modal.classList.add('revisionDialog');
+  const tabs=el('div','','revisionTabs'),list=el('div','','revisionList');
+  tabs.setAttribute('role','group');tabs.setAttribute('aria-label',t('查看修订','Review edits'));
+  const area=el('textarea');area.spellcheck=false;area.readOnly=true;area.value=output;area.rows=9;
+  area.setAttribute('aria-label',t('修订稿','Revised draft'));
+  const links=new Map();
+  for(const [key,title] of counts){
+    const button=btn(title,()=>{active=key;page=0;paint()});
+    if(key!=='full')button.append(el('span',String(groups[key].length),'tabCount'));
+    tabs.append(button);links.set(key,button);
+  }
+  const hint=el('div','','revisionHint');
+  const actions=el('div','','revisionActions');
+  const copy=btn(t('复制修订稿','Copy draft'),async()=>{
+    try{
+      await navigator.clipboard.writeText(output);
+      label(copy,t('已复制','Copied'),'ok');
+    }catch{
+      active='full';paint();area.focus();area.select();
+      hint.textContent=t('已选中修订稿，请手动复制。','Draft selected. Copy it manually.');
+    }
+  },'copy','mainBtn');
+  const log=btn(t('下载核对记录','Save log'),()=>saveFile('Trace-review.txt',ledger()),'note');
+  log.title=t('包含稿件、引文与编辑决定 · TXT','Includes draft, quotations and decisions · TXT');
+  actions.append(log,el('div','','grow'),btn(t('下载修订稿','Save draft'),()=>saveFile('Trace-draft.txt',output),'download','ghost'),copy);
+  inside.append(tabs,hint,list,actions);
+
+  function item(i){
+    const r=w.rows[i],action=w.done[i];
+    const card=el('div','','revisionItem'),heading=el('div','','revisionTitle');
+    const position=t('第 '+(i+1)+' 句','Sentence '+(i+1));
+    const method={keep:t('保留原句','Kept original'),edit:t('人工修改','Edited by hand'),extract:t('采用原文','Used source')};
+    const flags=r.issues.map(issue=>kind(issue.kind)).join(' / ');
+    const info=flags||(!r.evidence.length?t('未匹配原文','No source match'):r.automatic?t('手选原文','Manual selection'):t('未标出差异','No flag'));
+    const go=btn(t('回到稿件','Go to text'),()=>{
+      modal.close();
+      select(i,true);
+      $('sentence'+i)?.focus({preventScroll:true});
+    },'right');
+    go.title=position;
+    heading.append(el('strong',position));
+    if(action)heading.append(el('span',method[action.type],'method'));
+    if(flags||!action||!r.evidence.length){
+      const original=action&&!r.evidence.length?t('原稿未匹配原文','No source for original'):info;
+      heading.append(el('span',original,'initialFlag'));
+    }
+    heading.append(el('div','','grow'),go);
+    card.append(heading);
+    if(active==='changed')card.append(revisionPair(r.text,action.text));
+    else card.append(el('p',r.text,'revisionSingle'));
+
+    const tools=el('div','','revisionTools');
+    if(r.evidence.length||r.issues.length||r.automatic){
+      const ref=el('details','','originalRef'),first=r.evidence[0];
+      const where=first?sourceName(first.source)+' · '+loc(w.sources[first.source],first.line):t('查看原提示','Original flags');
+      const caption=(r.automatic?t('手选 · ','Selected · '):'')+where+(r.evidence.length>1?' +'+(r.evidence.length-1):'');
+      ref.append(el('summary',caption));
+      ref.ontoggle=()=>{
+        if(!ref.open||ref.childElementCount>1)return;
+        for(const issue of r.issues)ref.append(el('p',issue.reason));
+        if(r.evidence.length)ref.append(evidenceBox(r,false));
+        if(r.automatic){
+          ref.append(el('strong',t('原自动匹配','Original match')));
+          for(const issue of r.automatic.issues)ref.append(el('p',issue.reason));
+          if(r.automatic.evidence.length)ref.append(evidenceBox(r.automatic,false));
+          else ref.append(el('p',t('未匹配到原文','No automatic match')));
+        }
+      };
+      tools.append(ref);
+    }
+    if(active==='changed'){
+      const box=el('div','','checkResult');
+      box.setAttribute('aria-live','polite');box.hidden=true;
+      const check=btn(t('复查','Recheck'),()=>{
+        if(box.hidden&&!box.childElementCount){
+          try{
+            if(!results.has(i)){
+              if(results.size>=pageSize)results.delete(results.keys().next().value);
+              results.set(i,checkEdit(i));
+            }
+            box.append(revisionCheck(results.get(i),!!w.pins?.[i]));
+          }catch{
+            box.append(el('p',t('无法单独复查，请返回稿件查看原文。','Recheck unavailable. Return to the draft and inspect the passage.')));
+          }
+        }
+        box.hidden=!box.hidden;
+        check.setAttribute('aria-expanded',String(!box.hidden));
+        label(check,box.hidden?t('复查','Recheck'):t('收起复查','Hide recheck'),'scan');
+      },'scan','quickCheck');
+      check.setAttribute('aria-expanded','false');
+      check.title=t('仅用本地规则复查这处修订','Check this edit with local rules');
+      tools.append(check);card.append(tools,box);
+    }else card.append(tools);
+    return card;
+  }
+
+  function paint(){
+    for(const [key,b] of links)b.setAttribute('aria-pressed',String(key===active));
+    list.replaceChildren();list.scrollTop=0;modal.scrollTop=0;
+    if(active==='full'){
+      hint.textContent=t('修订稿只含正文。核对记录另含引文和编辑决定，请注意保密。','The draft contains text only. The private log also includes source excerpts and decisions.');
+      list.append(area);return;
+    }
+    const ids=groups[active];
+    const notes={
+      changed:t('提示来自原稿。点「复查」用本地规则单独检查改后的句子。','Flags refer to the original draft. Recheck runs local rules on one edit.'),
+      kept:t('这些句子已处理，文字与原稿相同。原先的疑点仍可回看。','The wording stayed the same after review. Original flags remain available.'),
+      pending:!groups.quiet.length
+        ?t('点「回到稿件」核对原文，再决定是否修改。','Use Go to text to read the source before deciding what to change.')
+        :!groups.attention.length
+          ?t('这些句子没有标出差异，仍可逐句查看原文。','These sentences had no flags. Review them against their sources.')
+          :t('先看前 '+groups.attention.length+' 句。其余 '+groups.quiet.length+' 句未标出差异，也未人工处理。','Review the first '+groups.attention.length+' before the unflagged sentences.')
+    };
+    hint.textContent=ids.length?notes[active]:'';
+    if(!ids.length){
+      const empty={changed:t('还没有文字改动。','No wording changes yet.'),kept:t('还没有保留原样的句子。','No sentences kept as written.'),pending:t('每句都已处理。','All sentences handled.')};
+      list.append(el('p',empty[active],'revisionEmpty'));return;
+    }
+    for(const i of ids.slice(page*pageSize,(page+1)*pageSize))list.append(item(i));
+    if(ids.length>pageSize){
+      const turn=step=>{page+=step;paint();links.get(active).focus({preventScroll:true})};
+      const prev=btn(t('上一页','Previous'),()=>turn(-1),'left');
+      const next=btn(t('下一页','Next'),()=>turn(1),'right');
+      prev.disabled=!page;next.disabled=(page+1)*pageSize>=ids.length;
+      const nav=el('div','','findPages');
+      nav.append(prev,el('span',(page+1)+' / '+Math.ceil(ids.length/pageSize)),next);list.append(nav);
+    }
+  }
+  paint();
+}
 
 const paths={
  panel:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 0v16',
@@ -1536,6 +1960,7 @@ function notify(msg){
   clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2400);
 }
 function openDialog(title){
+  modal.classList.remove('revisionDialog');
   $('modalTitle').textContent=title;inside.replaceChildren();
   iconBtn($('close'),'x',t('关闭','Close'),()=>modal.close());
   if(!modal.open)modal.showModal();
@@ -1708,6 +2133,26 @@ function revised(){
   w.rows.forEach((r,i)=>{parts.push(w.draft.slice(end,r.start),currentText(i));end=r.end});
   return parts.join('')+w.draft.slice(end);
 }
+// Retrieval ranks evidence by relevance. Read each source in document
+// order without changing the anchor used to open it or to check a decision.
+function citationGroups(evidence){
+  const groups=new Map();
+  for(const e of evidence){
+    if(!groups.has(e.source))groups.set(e.source,[]);
+    groups.get(e.source).push(e);
+  }
+  return Array.from(groups,([k,ranked])=>{
+    const doc=w.sources[k];
+    const hits=ranked.slice().sort((a,b)=>a.line-b.line||(a.start??0)-(b.start??0));
+    const lines=[...new Set(hits.map(e=>e.line))];
+    const first=lines[0],last=lines.at(-1);
+    const contiguous=lines.length>1&&last-first+1===lines.length;
+    const location=contiguous&&!doc.locations&&!doc.pages
+      ?t('第 '+first+'–'+last+' 行','Lines '+first+'–'+last)
+      :[...new Set(lines.map(line=>loc(doc,line)))].join(' · ');
+    return {k,hits,ranked,location};
+  });
+}
 function select(i,fromArticle=false,persist=true){
   w.selected=i;render();if(persist)checkpoint();
   const n=$('sentence'+i);
@@ -1774,7 +2219,10 @@ function render(){
   label($('showSources'),t('参考材料 ','Sources ')+w.sources.length,'stack',sources);
   label($('edit'),t('编辑稿件','Edit draft'),'pencil',()=>editor('edit'));
   label($('undo'),t('撤销','Undo'),'undo',undo);$('undo').disabled=!w.undo.length;
-  label($('export'),t('导出','Export'),'download',share);
+  $('undo').setAttribute('aria-label',t('撤销','Undo'));
+  const hasDecisions=Object.keys(w.done).length>0;
+  label($('export'),hasDecisions&&!mobile.matches?t('修订对照与导出','Review & export'):t('导出','Export'),'download',share);
+  $('export').title=t('查看修订对照、复制或下载稿件','Compare edits, copy or download your draft');
   label($('scope'),t('本地规则可能漏检，未联网核查','Local rules can miss changes. No web verification.'),'shield',help);
   label($('github'),t('GitHub 项目','GitHub'),'git');
   $('heading').textContent=w.title;
@@ -1821,20 +2269,9 @@ function render(){
 }
 function evidenceBox(r,interactive=true){
   const box=el('div','','refs');
-  const groups=new Map();
-  for(const e of r.evidence){
-    if(!groups.has(e.source))groups.set(e.source,[]);
-    groups.get(e.source).push(e);
-  }
-  for(const [k,hits] of groups){
-    const s=w.sources[k],ref=el('div','','ref');
-    const first=hits[0].line,last=hits.at(-1).line;
-    let location=loc(s,first);
-    if(last>first&&last===first+1&&!s.locations&&!s.pages)location=t('第 '+first+'–'+last+' 行','Lines '+first+'–'+last);
-    if(hits.some(e=>e.line!==first)&&(s.locations||s.pages||last!==first+1)){
-      location=[...new Set(hits.map(e=>loc(s,e.line)))].join(' · ');
-    }
-    const link=interactive?btn(sourceName(k),()=>viewSource(k,hits),'file','refHead'):el('div','','refHead');
+  for(const {k,hits,ranked,location} of citationGroups(r.evidence)){
+    const ref=el('div','','ref');
+    const link=interactive?btn(sourceName(k),()=>viewSource(k,ranked),'file','refHead'):el('div','','refHead');
     if(!interactive)label(link,sourceName(k),'file');
     link.append(el('span',location,'loc'));
     if(interactive){link.append(icon('expand'));link.title=t('查看上下文','View context')}
@@ -1912,9 +2349,9 @@ function detail(){
   const author=btn(t('手动修改','Edit sentence'),()=>editOne(),'pencil','ghost');
   if(type==='saved'){
     if(!list.length)body.append(el('p',Object.keys(w.done).length===w.rows.length?t('每句都已处理，可导出修订稿。','All sentences handled. Ready to export.'):t('标记已处理。还有未标记的句子，可切换到「逐句核对」。','Flags handled. Select Every sentence to check the rest.'),'why'));
-    actions.append(btn(t('恢复原句','Restore'),()=>{
+    actions.append(btn(t('继续修改','Edit again'),()=>editOne(),'pencil','ghost'),btn(t('恢复原句','Restore'),()=>{
       w.undo.push([w.selected,w.done[w.selected]]);delete w.done[w.selected];render();checkpoint();
-    },'undo','ghost'),btn(t('导出','Export'),share,'download','mainBtn'));
+    },'undo'),btn(t('修订对照','Compare edits'),share,'download','mainBtn'));
   }else{
     const [a,b]=r.evidence;
     const pair=r.evidence.length===2 && a.source===b.source && b.line===a.line+1 &&
@@ -2069,7 +2506,7 @@ function editOne(){
   edit.oninput=()=>save.disabled=!edit.value.trim();
   const actions=el('div','','actions');
   actions.append(btn(t('取消','Cancel'),()=>modal.close()),save);
-  inside.append(edit,el('p',t('这是人工修改。要重新匹配全文，请在“编辑稿件”中再次核对。','Manual edit. To check the revised text, run another review via Edit draft.'),'hint'),actions);
+  inside.append(edit,el('p',t('保存后可在「修订对照」中复查这句。要核对全文，选「编辑稿件」。','Recheck this edit in Review & export. For the full text, use Edit draft.'),'hint'),actions);
   edit.focus();
 }
 function help(){
@@ -2077,6 +2514,7 @@ function help(){
   const copy=[
     [t('放入稿件和参考材料','Add a draft and sources'),t('先粘贴一篇稿件，再逐份添加参考材料。可打开 UTF-8 的 TXT 和 Markdown 文件。在完整版中，可把解析后的 PDF、Word、PPT 等材料带入离线审稿器。','Paste a draft and add each reference separately. Import UTF-8 TXT or Markdown here. The full workspace can prepare a local reviewer with extracted PDF, Word and slide text.')],
     [t('点选稿子里的句子','Select a sentence'),t('黄色是规则发现的疑点，虚线表示没有匹配到原文。点击文件名看上下文。引文不合适时，点「查找原文」搜索材料并选择一句。选「逐句核对」可从头检查所有未处理的句子。','Amber highlights show possible changes. Dashed lines mean no close match. Select the file name for context, or Find passage to choose a different sentence. Select Every sentence to go through all remaining sentences.')],
+    [t('检查自己的修改','Compare your edits'),t('点工具栏的导出按钮，看改了哪些句子、哪些保留原样、哪些尚未处理。点「复查」可用本地规则检查改后的句子。','Open Export to see edits, unchanged decisions and pending sentences. Recheck runs local rules on an edited sentence.')],
     [t('哪些地方可能会错','Limits'),t('这是实验性工具。它用中英文词语、数值和相邻句匹配，可能漏报或误报，尤其是跨语言、人物指代和复杂推论。匹配只提供线索，不证明事实。','This experimental tool uses Chinese and English words, figures and nearby sentences. Expect misses and false alarms, especially for translations, pronouns and inference. A match is a lead, not verification.')],
     [t('本页不上传稿件','Your drafts stay on this page'),t('无需模型密钥。默认刷新后清空。可在新建或编辑时选择暂存，点击稿件上的恢复标记即可清除。导出可得到修订稿或包含证据和编辑决定的明文记录，请妥善保管。','No API key. Reload clears your work by default. Opt in when editing a draft. Click Recovery on to remove the copy. Exports are plain text and can include excerpts and editorial decisions. Keep them private.')],
   ];
@@ -2217,14 +2655,23 @@ function saveFile(name,text){
   setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
 function ledger(){
-  const lines=[w.title,t('仅本页规则核对，未联网核查。人工决定不等于证据支持。','Local rule matching only. Editorial actions are not evidence.'),'',t('修订稿','Revised draft'),revised(),''];
+  const {changed,kept,pending,attention}=revisionGroups(w.rows,w.done);
+  const counts=t('共 '+w.rows.length+' 句 · 已修改 '+changed.length+' · 已保留 '+kept.length+' · 未处理 '+pending.length+'（其中优先核对 '+attention.length+'）',
+    w.rows.length+' sentences · Edited '+changed.length+' · Unchanged decisions '+kept.length+' · Pending '+pending.length+' ('+attention.length+' priority)');
+  const lines=[w.title,counts,t('仅本地规则。提示针对原稿，人工决定不等于证据支持。单句复查仅在页面显示。','Local rules only. Flags refer to the original draft. Decisions do not verify claims. One-off rechecks stay in the view.')];
+  if(w.sample!=null)lines.push(t('虚构示例','Fictional example'));
+  if(changed.length)lines.push('',t('修订对照','Changes'));
+  for(const i of changed){
+    lines.push('#'+(i+1)+'  '+t('原稿','Before')+'   '+w.rows[i].text,'    '+t('修订','After')+'   '+w.done[i].text);
+  }
+  lines.push('',t('修订稿','Revised draft'),revised(),'',t('逐句核对记录','Sentence log'),'');
   w.sources.forEach((doc,k)=>{if(doc.notices)lines.push(sourceName(k),...doc.notices,'')});
   w.rows.forEach((r,i)=>{
     lines.push('#'+(i+1)+'  '+r.text);
     if(!r.evidence.length)lines.push(t('没有匹配到原文','No close passage found'));
     else if(!r.issues.length)lines.push(t('仅匹配，未判定事实','Match only. No verdict.'));
     function references(row){
-      for(const hit of row.evidence){
+      for(const hit of citationGroups(row.evidence).flatMap(group=>group.hits)){
         const doc=w.sources[hit.source];
         const span=hit.start==null?'':t(' · 全文字符 ',' · Source characters ')+(hit.start+1)+'–'+hit.end+' (UTF-16)';
         lines.push(sourceName(hit.source)+' · '+loc(doc,hit.line)+span+'   '+hit.text);
@@ -2246,21 +2693,20 @@ function ledger(){
   return lines.join('\n');
 }
 function share(){
-  openDialog(t('导出稿件','Export draft'));
-  const text=revised();
-  inside.append(el('p',t('可以复制修订稿，或保留含原文片段、核对提示与人工选择的记录。','Copy the revised draft or keep a record with sources, review flags and decisions.'),'hint'));
-  const area=el('textarea');area.spellcheck=false;area.readOnly=true;area.value=text;area.rows=6;area.setAttribute('aria-label',t('修订稿','Revised draft'));
-  inside.append(area,choice(t('复制修订稿','Copy revised draft'),'copy',async()=>{
-    try{await navigator.clipboard.writeText(text);modal.close();notify(t('已复制稿件','Copied'))}
-    catch{area.focus();area.select();inside.querySelector('p').textContent=t('已选中文本，请手动复制。','Text selected. Copy it manually.')}
-  }),choice(t('下载修订稿 · TXT','Download revised draft · TXT'),'download',()=>saveFile('Trace-draft.txt',text)),
-  choice(t('下载核对记录 · TXT','Download review log · TXT'),'note',()=>saveFile('Trace-review.txt',ledger())));
+  showRevisions();
 }
 // A public link can select a fictional example only. It cannot supply text
 // or override a private preload or a saved review.
 const creatorDemo=!preload&&new URLSearchParams(location.search).get('example')==='creator';
+if(creatorDemo&&new URLSearchParams(location.search).get('lang')==='en')lang='en';
 openExample(creatorDemo?3:0);
 if(preload?.sources?.length)editor('preload');else restore();
+
+// The link is limited to a fictional, pre-edited example. Never write example
+// decisions into a restored or preloaded draft. Normal demo links stay untouched.
+if(creatorDemo&&w.sample===3&&new URLSearchParams(location.search).get('view')==='changes'){
+  loadRevisionExample();
+}
 
 </script>
 </body>
