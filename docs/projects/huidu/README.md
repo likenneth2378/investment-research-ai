@@ -2,9 +2,9 @@
 
 **第四章一个字都没动。改了第三章的一句台词，第四章的两条批注还该都留着吗？**
 
-[下载回读 0.5 单文件演示](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/huidu/Huidu.html)　·　[查看 HTML 源码](Huidu.html)　·　[全部作品](../README.md)
+[下载回读 0.5 演示包（ZIP）](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/huidu/Huidu.zip)　·　[查看 HTML 源码](Huidu.html)　·　[全部作品](../README.md)
 
-将 HTML 下载到电脑，用浏览器打开即可。内置两篇合成故事、六份预先取得的模型答卷，体验示例不需要账号或密钥。
+解压后，用浏览器打开 Huidu.html。内置两篇合成故事、六份预先取得的模型答卷，体验示例不需要账号或密钥。
 
 ## 先读这两句话
 
@@ -35,4 +35,4 @@
 ---
 
 **Huidu · Fiction manuscript review**  
-Compare a chapter with two versions of its backstory. Follow each note to its source and decide what to keep. [Download the standalone demo](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/huidu/Huidu.html) and open it in a browser. The interface and examples are in Chinese. Sample reviews are pre-recorded. New manuscripts require a separate review response.
+Compare a chapter with two versions of its backstory. Follow each note to its source and decide what to keep. [Download the standalone demo](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/huidu/Huidu.zip) and unzip it. Open Huidu.html in a browser. The interface and examples are in Chinese. Sample reviews are pre-recorded. New manuscripts require a separate review response.

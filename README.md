@@ -19,7 +19,7 @@
 
 **Check a draft against its sources.** Switch to **English**. Select a highlight to see the passage and page or line number. Use **Find passage** to compare another sentence from your sources. Choose **Every sentence** to review unmarked text too. [Compare two sample edits](https://trace-evidence-reader.likenn2378.chatgpt.site/?example=creator&view=changes&lang=en), recheck a revision and export the draft or the review log.
 
-The browser compares text locally, without model calls or web searches. In a [new stress test](docs/evaluation.md), rules flagged 7 of 34 misleading sentences and 7 of 34 faithful ones. Check important claims yourself. Refresh recovery is optional and keeps one plain-text draft and its sources in this tab. For offline text review, [download Trace.html](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/Trace.html) and open it in a browser.
+The browser compares text locally, without model calls or web searches. In a [new stress test](docs/evaluation.md), rules flagged 7 of 34 misleading sentences and 7 of 34 faithful ones. Check important claims yourself. Refresh recovery is optional and keeps one plain-text draft and its sources in this tab. For offline text review, open [Trace.html on GitHub](Trace.html), choose **Download raw file**, then open the saved HTML file in a browser.
 
 ## Choose a workspace
 

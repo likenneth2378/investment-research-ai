@@ -2,9 +2,9 @@
 
 **旧译通顺，游戏更新以后却少了一个数字。**
 
-[下载离线交互演示](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/modlocal/ModLocal.html)　·　[查看演示源码](ModLocal.html)　·　[全部作品](../README.md)
+[下载离线交互演示（ZIP）](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/modlocal/ModLocal.zip)　·　[查看演示源码](ModLocal.html)　·　[全部作品](../README.md)
 
-用浏览器打开下载的 HTML。虚构的“渡口驿站”有四条文本，更新后两条能复用，一条改了，一条是新增的。试着在「货运任务」中直接确认旧译文。
+解压后，用浏览器打开 ModLocal.html。虚构的“渡口驿站”有四条文本，更新后两条能复用，一条改了，一条是新增的。试着在「货运任务」中直接确认旧译文。
 
 | 货运任务 `ferry.cargo` | 文本 |
 | --- | --- |
@@ -30,4 +30,4 @@
 ---
 
 **ModLocal · Game mod localisation**  
-A game update added a quantity to an existing line. See why the old translation now hides part of the task. [Download the offline example](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/modlocal/ModLocal.html) and open it in a browser. This Chinese-language demo uses four synthetic strings. It runs without game files or a translation service.
+A game update added a quantity to an existing line. See why the old translation now hides part of the task. [Download the offline example](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/modlocal/ModLocal.zip) and unzip it. Open ModLocal.html in a browser. This Chinese-language demo uses four synthetic strings. It runs without game files or a translation service.
