@@ -1,201 +1,1292 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>ModLocal · 模组翻译更新演示</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#1a3432;--muted:#566b68;--line:#dce2df;--teal:#00685b;--mint:#d8efe6;--gold:#845010;--bg:#f4f6f3}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
-button,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:0;font-weight:560}
-button:hover{filter:brightness(.92)}
-button:focus-visible,textarea:focus-visible{outline:3px solid #168678;outline-offset:3px}
-button:disabled{cursor:default}
-main{width:min(1100px,93%);margin:auto}
-header,.row,.actions,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{padding:23px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:750;letter-spacing:-.5px}
-.logo{display:grid;place-items:center;background:var(--ink);width:34px;height:34px;border-radius:10px}
-small,.fine{font-size:13px;color:var(--muted);font-weight:450}
-.brand small{letter-spacing:0;border-left:1px solid #c6d1cb;padding-left:10px}
-.reset{color:var(--muted);font-size:14px;min-height:36px}
-h1{font-size:clamp(25px,3.6vw,38px);line-height:1.28;letter-spacing:-.7px;margin:32px 0 8px}
-p{margin:0}
-.lead{color:var(--muted);font-size:16px;margin-bottom:25px}
-.grid{display:grid;grid-template-columns:36fr 64fr;gap:18px;align-items:start}
-.box{background:white;border-radius:18px;border:1px solid var(--line);box-shadow:0 4px 20px #13352c04;padding:25px;min-width:0}
-aside.box{padding:21px 14px 14px}
-.inset{padding:0 9px}
-h2{font-size:18px;margin:0}
-.track{display:flex;gap:4px;margin:12px 0 10px}
-.track span{height:6px;border-radius:7px;background:#e9ebe8;flex:1}
-.track .done{background:#168978}
-#list{display:grid;gap:6px;margin-top:19px}
-.entry{padding:14px 12px;text-align:left;border:1px solid transparent;border-radius:10px;line-height:1.45}
-.entry:hover{background:var(--bg)}
-.entry[aria-pressed=true]{background:#eef8f4;border-color:#68aa98}
-.entry .row{gap:6px}
-.entry small{display:block;margin-top:5px}
-.tag{font-size:12px;border-radius:6px;padding:3px 8px;font-weight:600;white-space:nowrap;background:#fdf0d8;color:var(--gold)}
-.ok{background:#e0f3ea;color:#16604f}
-.key{justify-content:flex-start;gap:9px;margin-bottom:6px}
-code,mark{font:500 .94em/1.55 ui-monospace,Consolas,monospace}
-code{color:var(--muted);font-size:13px}
-mark{display:inline;background:var(--mint);color:#005447;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
-#info{font-size:14px;color:var(--muted);margin:6px 0 16px}
-.sources{padding:15px 18px;display:grid;gap:8px;background:#f5f7f5;border-radius:11px;font-size:16px}
-.line{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:baseline}
-.line span{min-width:0;overflow-wrap:anywhere}
-.old{color:var(--muted)}
-.divider{border-top:1px solid var(--line);padding-top:10px}
-label{font-weight:650}
-.edit{margin:18px 0 8px}
-.sample{font-size:14px;color:var(--teal)}
-textarea{background:#fff;width:100%;font-size:16px;resize:vertical;display:block;border:1px solid #a9b9b2;border-radius:10px;padding:11px 13px;min-height:76px}
-textarea[readonly]{background:#f6f8f6;color:#395a51}
-#message{overflow-wrap:anywhere;font-size:14px;margin-top:10px;color:var(--gold)}
-#message.good{color:var(--teal)}
-.actions{margin-top:19px}
-.primary{background:var(--teal);color:white;border-radius:9px;padding:11px 19px}
-.secondary{color:var(--teal);padding:8px}
-footer{padding:20px 3px 30px;max-width:85ch}
-[hidden]{display:none!important}
-@media(max-width:760px){
-.grid{grid-template-columns:1fr;gap:12px}
-main{width:92%}
-header{padding:13px 0}
-h1{margin-top:21px}
-.lead{font-size:14px;margin-bottom:16px}
-.box,aside.box{padding:16px}
-.inset{padding:0}
-#list{grid-template-columns:1fr 1fr;margin-top:12px}
-.entry{padding:9px 6px;border-color:var(--line);font-size:14px}
-.entry small{display:none}
-.entry .row{gap:4px}
-.tag{padding:2px 5px}
-.track{margin:8px 0}
-.sources{padding:12px;font-size:15px}
-.line{grid-template-columns:43px 1fr}
-.line small{font-size:12px}
-.actions{margin-top:13px}
-.brand{font-size:19px;gap:7px}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ModLocal · 模组汉化更新助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23156a56'/%3E%3Cpath fill='white' d='M8 31V9l12 10 12-10v22h-6V21l-6 5-6-5v10'/%3E%3C/svg%3E">
+  <style>:root {
+  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  font-size: 14px;
+  color: #202d2c;
+  background: #f5f7f6;
+  --ink: #202d2c;
+  --muted: #63716e;
+  --rule: #e1e7e4;
+  --paper: #fff;
+  --accent: #116650;
+  --strong: #0d5743;
+  --soft: #e7f4ee;
+  --warn: #945919;
+  --error: #ab3d2d;
+  --header: 68px;
 }
-</style>
+* { box-sizing: border-box; }
+body,h1,h2,h3,p { margin: 0; }
+button,input,select,textarea { font: inherit; color: inherit; }
+button,select { cursor: pointer; }
+button { border: none; background: none; padding: 0; transition: background .15s,border-color .15s,color .15s; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #439b80; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; opacity: .48; }
+textarea,input[type=text],input[type=password],input[type=number],.field-select {
+  width: 100%; padding: 10px 12px; border: 1px solid #cfd9d4; border-radius: 8px; background: #fff;
+}
+input:focus,textarea:focus,.field-select:focus { outline: 0; border-color: #398570; box-shadow: 0 0 0 3px #2182651c; }
+input::placeholder, textarea::placeholder { color: #78837f; }
+input[type=checkbox] { width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--accent); }
+button,.badge .icon,.icon { flex-shrink: 0; }
+.icon { vertical-align: middle; }
+code,kbd,pre { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
+button,.version,select { font-variant-numeric: tabular-nums; }
+.sr-only { width:1px; height:1px; overflow:hidden; clip-path:inset(50%); position:absolute; white-space:nowrap; }
+.mobile,.veil { display: none; }
+.btn,.icon-button,.language,.badge,.field-inline { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; }
+.btn { padding: 10px 15px; min-height: 40px; font-size: 14px; border:1px solid transparent; border-radius: 8px; font-weight: 550; line-height: 1.35; }
+.btn.primary { color: white; background: var(--accent); border-color: #145e4d; box-shadow: 0 1px 2px #183d3020; }
+.primary:hover:not(:disabled) { background: var(--strong); }
+.btn.outline,.btn.plain { background: white; color:#35443f; border-color:#d8e0dc; }
+.outline:hover:not(:disabled),.plain:hover:not(:disabled) { border-color: #8baba0; background:#f7fbf8; }
+.btn.quiet { color:#5b6b66; font-weight:500; }
+.btn.link,.btn.quiet:hover:not(:disabled),.icon-button:hover:not(:disabled) { color:var(--accent); background:#edf5f2; }
+.btn.mini { min-height: 30px; padding: 5px 7px; font-size:13px; gap:5px; }
+.icon-button { padding:8px; border-radius:6px; color:var(--muted); }
+.top {
+  height: var(--header); display:flex; align-items:center; justify-content:space-between; gap: 20px;
+  padding: 0 clamp(18px,2.45vw,40px); background:white; border-bottom:1px solid var(--rule);
+}
+.brand,.top-tools,.side-head,.task,.side-bottom,.list-tools,.demo-note,.main-head,.title,
+.panel-title,h2,.edit-title,label[for=translated],.actions,.check-line,footer,.dialog-head,.dialog-foot,.key-row {
+  display:flex; align-items:center;
+}
+.brand { gap:10px; }
+.brand strong { font-size:22px; font-weight:700; letter-spacing:-.85px; }
+.brand > span { margin-left:9px; padding-left:19px; border-left:1px solid var(--rule); font-size:13px; color:var(--muted); }
+.top-tools { gap:12px; }
+.top-tools .btn,.language { font-size:13px; padding:8px 10px; min-height:36px; }
+.language { position:relative; gap:6px; color:#465854; }
+.language select { border:0; appearance:none; background:transparent; padding:0 19px 0 0; }
+.language .icon:last-child { position:absolute; right:10px; pointer-events:none; }
+.top-tools .reset { padding-right:0; }
+.workspace { display:grid; grid-template-columns: clamp(245px,20.6vw,305px) minmax(0,1fr); min-height: calc(100dvh - var(--header)); }
+.side {
+  background:#fff; border-right:1px solid var(--rule); padding:30px 16px 18px; display:flex; flex-direction:column;
+  position:sticky; top:0; height: calc(100dvh - var(--header)); min-height: 460px;
+}
+.side-head { justify-content:space-between; padding:0 9px 17px; }
+h2 { font-size:16px; font-weight:650; gap:9px; letter-spacing:.1px; }
+h2 .icon,label[for=translated] .icon { color:var(--accent); }
+#progress { font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted); background:#f1f4f2; padding:3px 8px; border-radius:6px; }
+.list-tools { gap:8px; margin:0 5px 17px; }
+.list-tools label { display:flex; align-items:center; min-width:0; height:36px; border-radius:8px; border:1px solid #dbe2df; position:relative; color:#788680; }
+.search { flex:1; background:#fafbfaff; padding-left:10px; gap:7px; }
+.search input { appearance:none; width:100%; min-width:0; border:0; background:none; padding:0 6px 0 0; font-size:13px; color:var(--ink); }
+.search:focus-within,.filter:focus-within { outline: 2px solid #80b39f; outline-offset:1px; }
+.search input:focus { box-shadow:none; }
+.filter { justify-content:center; width:36px; flex-shrink:0; }
+.filter.selected { color: var(--accent); background:var(--soft); }
+.filter select { position:absolute; inset:0; width:100%; opacity:0; font-size:14px; }
+.btn.filter-tag { margin:0 5px 10px; color:var(--accent); background:var(--soft); font-size:12px; min-height:28px; padding:4px 10px; }
+#queue { overflow:auto; min-height:0; scrollbar-width: thin; flex:1; }
+#pager {display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--muted);font-size:12px;}
+.task {
+  display:flex; width:100%; border-radius:10px; margin-bottom:6px; padding:14px 10px;
+  border:1px solid transparent; gap:11px; text-align:left; color:#455451;
+}
+.task:focus-visible { outline-offset:-3px; }
+.task:hover { background:#f4f7f5; }
+.task.active { background:#e9f4ef; color:#105845; border-color:#cce4d9; }
+.tile { flex-shrink:0; width:34px; height:34px; border-radius:9px; display:grid; place-items:center; background:#f1f2ee; color:#616c5c; }
+.tile.fee { background:#d4e8de; color:#1d6951; }
+.tile.cost { background:#f8efdc; color:#9a6920; }
+.tile.letter { background:#f8ebe2; color:#a25f38; }
+.tile.roles { background:#e8eef8; color:#516992; }
+.tile.noon { background:#ebe7f6; color:#68518d; }
+.task-desc { min-width:0; display:flex; flex-direction:column; gap:5px; flex:1; }
+.task-desc b { font-weight:600; font-size:14px; line-height:1.45; overflow-wrap:anywhere; }
+.task-desc span,.task-state,.sub-status { font-size:12px; color:#687770; line-height:1.35; }
+.task-desc span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.task-state.review { color:#a27431; }
+.task-state.ready,.ok { color:var(--accent); }
+.task-state.blocked,.error { color:var(--error); }
+.side-bottom { flex-direction:column; align-items:stretch; padding:13px 6px 0; border-top:1px solid var(--rule); gap:7px; }
+.demo-note { padding:4px; color:var(--muted); gap:8px; align-items:flex-start; font-size:12px; line-height:1.75; }
+.demo-note .icon { margin-top:2px; }
+.btn.shortcuts { font-weight:400; padding:6px 4px; font-size:13px; justify-content:flex-start; min-height:30px; }
+.document { max-width:1220px; margin:0 auto; padding: clamp(26px,3vw,50px) clamp(24px,3.4vw,58px) 26px; }
+.crumb { display:flex; align-items:baseline; flex-wrap:wrap; overflow-wrap:anywhere; gap:10px; font-size:13px; color:var(--muted); }
+.crumb i { font-style:normal; color:#a0aaa6; }
+.version { font-size:12px; letter-spacing:.2px; }
+.main-head { justify-content:space-between; flex-wrap:wrap; gap:8px 12px; margin:10px 0 25px; }
+.title { min-width:0; gap:11px; flex-wrap:wrap; }
+h1 { font-size:clamp(23px,2.08vw,31px); font-weight:650; letter-spacing:-.5px; line-height:1.4; overflow-wrap:anywhere; min-width:0; }
+.badge { font-size:12px; line-height:1.35; padding:5px 9px; border-radius:6px; gap:5px; background:#edf1ef; color:#4d625c; font-weight:550; vertical-align:middle; }
+.badge.pending { background:#fff0d6; color:#895114; }
+.badge.ready { background:#ddf2e8; color:var(--accent); }
+.badge.blocked { background:#fbe8e2; color:var(--error); }
+#counter { font-size:14px; color:#53635e; font-variant-numeric:tabular-nums; }
+.panes { display:grid; grid-template-columns: minmax(0,1.48fr) minmax(290px,1fr); align-items:start; gap:clamp(16px,1.7vw,27px); }
+.panel,.scene { border-radius:15px; box-shadow:0 3px 9px #223b302e,0 1px 2px #2d473812; }
+.panel { background:white; border:1px solid #dce4e0; box-shadow:0 2px 5px #263e3207; }
+.editor { --pad:clamp(19px,2vw,30px); min-width:0; }
+.panel-title { justify-content:space-between; gap:10px; padding: 21px var(--pad) 13px; flex-wrap:wrap; }
+.panel-title code { font-size:12px; color:#6d7a75; }
+.compare { padding:0 var(--pad) 9px; }
+.source-line { display:grid; grid-template-columns:auto minmax(0,1fr); gap:13px; padding:11px 0; align-items:baseline; }
+.source-line > span { font-size:12px; color:#697570; padding:3px 7px; background:#f0f3f2; border-radius:5px; white-space:nowrap; font-weight:500; }
+.source-line p,.preview-text,.meaning p { white-space:pre-wrap; line-height:1.7; overflow-wrap:anywhere; }
+.source-line p { font-size:16px; }
+.source-line.previous p { color:#68746f; }
+.source-line.current > span { color:var(--accent); background:var(--soft); }
+.source-line.current p { font-weight:550; }
+.source-line.old-translation { border-top:1px dashed var(--rule); margin-top:8px; padding-top:19px; }
+mark { border-radius:4px; padding:1px 3px; font-weight:650; }
+mark.old { background:#fbe8e1; color:#ab4634; text-decoration:line-through; text-decoration-thickness:1px; }
+mark.new { background:#d6eee0; color:#0d6548; }
+.edit-wrap { padding:16px var(--pad) 14px; border-top:1px solid var(--rule); }
+.edit-title { justify-content:space-between; flex-wrap:wrap; gap:3px; margin-bottom:9px; }
+label[for=translated] { gap:8px; font-size:15px; font-weight:600; }
+#translated { display:block; resize:vertical; font-size:16px; line-height:1.7; padding:13px 14px; min-height:99px; border-color:#b7c9c1; }
+#translated:focus { border-color:#398570; }
+#translated[aria-invalid=true] { border-color:#c8674e; background:#fffdfb; }
+.issue,.preview-note { display:flex; align-items:flex-start; gap:7px; line-height:1.65; font-size:13px; overflow-wrap:anywhere; }
+.issue { margin-top:11px; }
+.issue .icon,.preview-note .icon { margin-top:3px; }
+.warn { color:#925514; }
+.neutral { color:var(--muted); }
+#suggestion:not(:empty) { margin-top:8px; }
+.actions { padding:16px var(--pad) 20px; gap:9px; flex-wrap:wrap; }
+.actions .primary { margin-left:auto; }
+.actions.choice .outline { color:var(--accent); border-color:#7ba598; }
+.actions.choice .quiet { margin-right:auto; }
+.actions .quiet { padding:10px 5px; }
+.actions .primary,.dialog-foot .primary { padding-inline:19px; }
+.player-area { min-width:0; }
+.scene { overflow:hidden; background:#192e32; color:#fff9eb; box-shadow:0 3px 9px #213c3417; }
+.scene-top { position:relative; }
+.scene-top > svg { display:block; width:100%; height:auto; }
+.player-label { position:absolute; top:14px; left:15px; background:#142f33c9; color:white; font-size:12px; border-radius:6px; padding:6px 10px; display:flex; align-items:center; gap:6px; }
+#scene-text { padding:8px 23px 25px; }
+.live,.meaning span { display:flex; align-items:center; gap:6px; color:#bfd7cd; font-size:12px; font-weight:500; }
+.live i { width:6px; height:6px; border-radius:50%; background:#8bd8ae; }
+.preview-text { font-size:clamp(16px,1.31vw,20px); line-height:1.75; font-weight:500; margin-top:8px; max-height:320px; overflow:auto; }
+.meaning { margin-bottom:14px; }
+.meaning p { margin-top:5px; font-size:14px; }
+.preview-note:not(:empty) { padding:13px 4px 0; color:#52665f; }
+.detail { margin:16px 6px 0; color:var(--muted); }
+.check-line { padding:11px 0; gap:12px; justify-content:space-between; border-bottom:1px solid #dfe6e2; font-size:13px; }
+.check-line b { text-align:right; font-weight:550; color:var(--ink); }
+.check-line b.ok { color:var(--accent); }
+.check-line b.error { color:var(--error); }
+.detail small { font-size:12px; display:block; margin-top:13px; }
+footer { flex-wrap:wrap; justify-content:space-between; padding:17px 3px; gap:5px; color:#66756f; font-size:12px; }
+#storage { display:flex; align-items:center; gap:5px; }
+
+.empty { padding:37px 12px; text-align:center; color:var(--muted); }
+.empty p { margin:10px 0; }
+#toast { position:fixed; z-index:20; bottom:25px; left:50%; transform:translateX(-50%); padding:12px 22px; color:white; background:#203734; box-shadow:0 3px 12px #0003; border-radius:10px; width:max-content; max-width:90vw; overflow-wrap:anywhere; }
+dialog { width:min(650px,94vw); max-width:100%; border:1px solid var(--rule); border-radius:15px; padding:0; color:var(--ink); max-height:92dvh; box-shadow:0 30px 110px #112c2445; }
+dialog[open] { display:flex; flex-direction:column; }
+dialog::backdrop { background:#1b302d69; backdrop-filter:blur(3px); }
+.dialog-head,.dialog-foot { gap:10px; padding:14px 24px; flex-wrap:wrap; }
+.dialog-head { justify-content:space-between; border-bottom:1px solid var(--rule); }
+.dialog-foot { justify-content:flex-end; border-top:1px solid var(--rule); }
+.dialog-body { min-height:0; padding:20px 24px; overflow:auto; overflow-wrap:anywhere; }
+.dialog-body .question { white-space:pre-wrap; line-height:1.8; }
+.key-row { justify-content:space-between; padding:10px 0; }
+kbd { color:var(--muted); background:#f3f5f4; border:1px solid var(--rule); border-radius:5px; padding:4px 9px; }
+@media (min-width:1450px) {
+  .source-line { padding:14px 0; }
+  .edit-wrap { padding-top:24px; }
+  #translated { min-height:124px; }
+  .actions { padding-bottom:25px; }
+}
+@media (max-width:1170px) {
+  .workspace { grid-template-columns:235px minmax(0,1fr); }
+  .side { padding:24px 11px 14px; }
+  .document { padding:26px 22px 18px; }
+  .panes { grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr); }
+  .actions { gap:6px; }
+  .btn,.actions .primary { padding-inline:11px; }
+  .task { padding:12px 8px; gap:8px; }
+  .task-desc b { font-size:13px; }
+  .source-line { gap:9px; }
+  .source-line p { font-size:15px; }
+  .brand > span { display:none; }
+}
+@media (max-width: 970px) {
+  .panes { grid-template-columns:minmax(0,1fr); }
+  .scene { display:flex; align-items:center; }
+  .scene-top { flex:0 0 43%; align-self:stretch; overflow:hidden; }
+  .scene-top > svg { height:100%; min-height:130px; object-fit:cover; }
+  #scene-text { padding:18px; flex:1; min-width:0; }
+  .check-line { padding:7px 0; }
+  .main-head { margin-bottom:16px; }
+  .document { padding:22px 19px; }
+  .top-tools {gap:4px;}
+}
+@media (max-width:760px) {
+  :root { --header:56px; }
+  .top { padding:0 15px; gap:8px; }
+  .brand { gap:7px; }
+  .brand strong { font-size:19px; }
+  .brand svg { width:29px; height:29px; }
+  .top-tools .reset { display:none; }
+  .workspace { display:block; }
+  .side { position:fixed; z-index:10; visibility:hidden; inset:0 auto 0 0; width:min(310px,90vw); height:100dvh; min-height:0; }
+  .drawer .side { visibility:visible; }
+  .drawer .veil { display:block; position:fixed; z-index:9; inset:0; background:#1b302d69; }
+  .side-head { justify-content:flex-start; gap:15px; }
+  .side-head .mobile { margin-left:auto; }
+  .task-desc b { font-size:14px; }
+  .task { padding:14px 11px; }
+  .mobile { display:flex; }
+  .mobile-nav { justify-content:space-between; margin:0 0 11px; }
+  .mobile-nav .btn { padding:6px 10px; min-height:32px; font-size:13px; }
+  .document { padding:12px 15px 24px; }
+  .main-head { margin:6px 0 14px; gap:6px; }
+  #counter { font-size:13px; }
+  .crumb { font-size:12px; gap:6px; }
+  .title { gap:7px; }
+  h1 { font-size:22px; }
+  .panel-title { padding-top:15px; padding-bottom:7px; }
+  .editor { --pad:16px; }
+  .source-line { padding:7px 0; }
+  .source-line.old-translation { margin-top:4px; padding-top:12px; }
+  .edit-wrap { padding-top:10px; padding-bottom:7px; }
+  #translated { padding:10px; height:83px; min-height:83px; }
+  .actions { padding:10px var(--pad) 15px; gap:8px; }
+  .actions .btn { font-size:13px; padding:8px 10px; }
+  .actions .quiet { padding-inline:2px; }
+  .panes { gap:14px; }
+  .scene-top > svg { min-height:120px; }
+  .player-label { left:7px; top:7px; padding:4px 7px; }
+  #scene-text { padding:14px; }
+  .preview-text { font-size:16px; }
+  .detail { margin-top:8px; }
+  .dialog-head,.dialog-body,.dialog-foot { padding:13px 16px; }
+  .btn { max-width:100%; }
+  .dialog-head h2 { flex:1; }
+}
+@media (max-width:400px) {
+  .editor { --pad:13px; }
+  .actions { gap:5px; }
+  .actions .btn:not(.quiet) { padding:8px; }
+  .brand strong {font-size:17px;}
+  .top,.document { padding-inline:11px; }
+  .language .icon:first-child { display:none; }
+  #scene-text { padding:13px; }
+  .scene-top { flex-basis:36%; }
+  .badge { padding-inline:7px; }
+  #edit-tools .btn { font-size:12px; }
+}
+@media (forced-colors:active) {
+  .badge,.task.active { border:2px solid Highlight; }
+  mark.new { text-decoration:underline; }
+}
+
+@media (min-width:971px) and (max-height:800px) {
+  :root { --header:60px; }
+  .document { padding-top:24px; padding-bottom:4px; }
+  .side { padding-top:24px; }
+  .main-head { margin:8px 0 18px; }
+  .panel-title { padding-top:18px; padding-bottom:10px; }
+  .source-line { padding-block:9px; }
+  .source-line.old-translation { padding-top:14px; }
+  .edit-wrap { padding-top:12px; padding-bottom:9px; }
+  #translated { min-height:88px; height:94px; }
+  .actions { padding-block:12px 18px; }
+  footer { padding-block:12px; }
+}</style>
 </head>
 <body>
-<main>
-<header>
-<div class="brand"><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linejoin="round"><path d="M2 8 12 3 22 8 12 13Z" fill="#86e2bc"/><path d="m3 12 9 4.5 9-4.5M3 16l9 4.5 9-4.5" stroke="#fff" stroke-width="1.7"/></svg></span>ModLocal <small>离线教学演示</small></div>
-<button class="reset" id="reset">↺ 重置演示</button>
-</header>
-<h1>模组更新后，哪些句子要重译？</h1>
-<p class="lead">对照两版英文原文，复用没变的中文译文。试着补回花括号里的游戏变量，让玩家看到正确的名字和数量。</p>
-<div class="grid">
-<aside class="box">
-<div class="inset">
-<div class="row"><h2>渡口驿站</h2><small>v1.0 → v1.1</small></div>
-<div class="track" id="track" aria-hidden="true"></div>
-<p class="fine" id="progress" aria-live="polite"></p>
-</div>
-<div id="list" aria-label="模组文本"></div>
-</aside>
-<section class="box" id="details" aria-label="译文对照">
-<div class="key"><span id="state" class="tag"></span><code id="key"></code></div>
-<h2 id="title"></h2>
-<p id="info"></p>
-<div class="sources" id="sources"></div>
-<div class="row edit"><label for="draft" id="label">当前译文</label><button id="sample" class="sample">填入示例译文</button></div>
-<textarea id="draft" rows="2" spellcheck="false" aria-describedby="message" placeholder="输入中文译文，或点上方填入示例"></textarea>
-<p id="message" aria-live="polite"></p>
-<div class="actions"><button id="action" class="primary">校验并确认</button><button class="secondary" id="next">下一条待处理 →</button></div>
-</section>
-</div>
-<footer class="fine">本页使用原创模拟数据。只核对变量名称和出现次数，语义与译文质量由你判断。演示不读取文件、不联网、不调用模型，也不生成游戏语言包。刷新后恢复初始状态。</footer>
-</main>
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-const before={
- 'ferry.sign':['Ferry office','渡口办事处'],
- 'ferry.cargo':['Deliver the crates to {PORT}.','把木箱送到{PORT}。'],
- 'ferry.wait':['Wait until dawn','等到黎明']
-};
-const after=[
- ['ferry.sign','站牌','Ferry office','渡口办事处'],
- ['ferry.cargo','货运任务','Deliver {COUNT} crates to {PORT}.','把 {COUNT} 箱货送到{PORT}。'],
- ['ferry.fare','船票结算','{NAME} paid {GOLD} coins.','船票共 {GOLD} 枚金币，由{NAME}支付。'],
- ['ferry.wait','等候选项','Wait until dawn','等到黎明']
+  <div id="app"></div>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请在浏览器中启用 JavaScript 后重新打开此文件。Enable JavaScript to open the workspace.</noscript>
+  <script>
+"use strict";
+const SAMPLES = [
+  {
+    "uid":"fee", "game":"bannerlord", "mod":"北境驿站", "scope":"ModuleData/Languages",
+    "key":"camp.hire_scout", "previous_version":"1.1", "source_version":"1.2",
+    "previous":"Pay 100 gold to hire a scout.", "source":"Pay 300 gold to hire a scout.",
+    "old":"花费100金币招募一名斥候。", "example":"花费300金币招募一名斥候。"
+  },
+  {
+    "uid":"cost", "game":"bannerlord", "mod":"北境驿站", "scope":"ModuleData/Languages",
+    "key":"camp.hire_scout", "previous_version":"1.2", "source_version":"1.3",
+    "previous":"Pay 300 gold to hire a scout.", "source":"Pay {COST} gold to hire a scout.",
+    "old":"花费300金币招募一名斥候。", "draft":"花费{COST}金币招募一名斥候。", "example":"花费{COST}金币招募一名斥候。"
+  },
+  {
+    "uid":"letter", "game":"stardew", "mod":"风铃农场", "scope":"i18n",
+    "key":"mail.greeting", "previous_version":"2.3", "source_version":"2.4",
+    "previous":"Hello {{name}}!", "source":"Hello {{name}}!",
+    "old":"你好，{name}！", "example":"你好，{{name}}！"
+  },
+  {
+    "uid":"roles", "game":"minecraft", "mod":"云岩群岛", "scope":"skyisles",
+    "key":"chat.skyisles.duel", "previous_version":"1.0", "source_version":"1.1",
+    "previous":"%1$s defeated %2$s", "source":"%1$s was defeated by %2$s",
+    "old":"%1$s 击败了 %2$s", "example":"%2$s 击败了 %1$s"
+  },
+  {
+    "uid":"noon", "game":"stardew", "mod":"风铃农场", "scope":"i18n",
+    "key":"meeting.time", "previous_version":"2.3", "source_version":"2.4",
+    "previous":"Meet at noon.", "source":"Meet at midday.", "old":"中午见。"
+  }
 ];
-let rows,current;
-function reset(){
- rows=after.map(([id,title,source,sample])=>{
-  const [old,zh]=before[id]||[];
-  const reuse=source===old;
-  return {id,title,source,sample,old,zh,reuse,done:reuse,draft:zh||''};
- });
- current=rows.findIndex(r=>!r.done);render();
-}
-const tokens=s=>s.match(/\{[A-Za-z_][A-Za-z_0-9]*\}/g)||[];
-function check(source,draft){
- if(!draft.trim())return '请填写译文。游戏运行时会用实际内容替换花括号里的变量。';
- const rest=tokens(source),extra=[];
- for(const v of tokens(draft)){
-  const i=rest.indexOf(v);if(i<0)extra.push(v);else rest.splice(i,1);
- }
- if(/[{}｛｝]/.test(draft.replace(/\{[A-Za-z_][A-Za-z_0-9]*\}/g,'')))return '变量格式有误。请保留英文花括号，并与原文逐字核对。';
- return [rest.length?'缺少 '+rest.join('、'):'',extra.length?'多出 '+extra.join('、'):''].filter(Boolean).join('，');
-}
-function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
-function status(r){return r.reuse?'已复用':r.done?'已确认':r.old?'待重译':'待翻译'}
-function line(name,txt,cls){
- const l=el('div','','line '+cls);l.append(el('small',name));
- const content=el('span','');
- txt.split(/(\{[A-Z_]+\})/g).forEach((p,i)=>content.append(i%2?el('mark',p):p));
- l.append(content);$('sources').append(l);
-}
-function drawList(){
- const done=rows.filter(r=>r.done).length, reused=rows.filter(r=>r.reuse).length;
- $('progress').textContent='复用 '+reused+' 条 · 已确认 '+(done-reused)+' 条 · '+(done===rows.length?'全部处理完毕':'待处理 '+(rows.length-done)+' 条');
- $('track').replaceChildren();$('list').replaceChildren();
- rows.forEach((r,i)=>{
-  $('track').append(el('span','',r.done?'done':''));
-  const b=el('button','','entry'),head=el('span','','row');
-  b.setAttribute('aria-pressed',String(i===current));head.append(r.title,el('span',status(r),'tag'+(r.done?' ok':'')));
-  b.append(head,el('small',r.id));b.onclick=()=>{current=i;render();$('list').children[i].focus({preventScroll:true});if(innerWidth<=760)$('details').scrollIntoView({block:'nearest'})};
-  $('list').append(b);
- });
-}
-function feedback(){
- const r=rows[current],error=check(r.source,r.draft);
- $('message').className=error?'':'good';
- $('message').textContent=error?error+(error.includes('缺少')||error.includes('多出')?'。请保留原变量的拼写和数量。':''):r.reuse?'文本编号和原文都没变，沿用已校验的旧译文。':r.done?'已确认。变量校验通过，可随时回到这条修改。':'变量校验通过。请再检查译文的意思，确认后继续。';
-}
-function render(){
- const r=rows[current];drawList();
- $('state').className='tag'+(r.done?' ok':'');$('state').textContent=status(r);$('key').textContent=r.id;$('title').textContent=r.title;
- $('info').textContent=r.reuse?'更新时跳过这条，避免重复翻译。':r.old?'编号相同，但新版增加了箱数。旧译文会漏掉这个数字。':'新版本增加了这条文本。译文可以调整变量顺序。';
- $('sources').replaceChildren();
- if(r.old)line('原版本',r.old,'old');
- line('新版本',r.source,'');
- if(r.old&&!r.reuse)line('旧译文',r.zh,'divider old');
- $('label').textContent=r.reuse?'复用译文':r.done?'确认译文':'译文草稿';
- $('draft').value=r.draft;$('draft').readOnly=r.done;
- $('sample').hidden=r.done;$('action').hidden=r.reuse;$('action').textContent=r.done?'重新编辑':'校验并确认';
- $('next').hidden=!rows.some((a,i)=>!a.done&&i!==current);feedback();
-}
-$('draft').oninput=()=>{if(rows[current].done)return;rows[current].draft=$('draft').value;feedback()};
-$('sample').onclick=()=>{const r=rows[current];$('draft').value=r.sample;$('draft').oninput();$('draft').focus()};
-$('action').onclick=()=>{
- const r=rows[current];if(r.reuse)return;
- if(!r.done&&check(r.source,r.draft)){feedback();$('draft').focus();return}
- r.done=!r.done;render();if(!r.done)$('draft').focus();
+// Offline mirror of modlocal.checks. The same frozen test vectors exercise both engines.
+const Checks = (() => {
+  const banner = /\{\{[^{}\r\n]+\}\}|\{[^{}\r\n]+\}|%(?:\d+\$)?[sdif]|%%/g;
+  const farm = /\{\{\s*[^{}\r\n]+?\s*\}\}|\{[0-9]+\}|#\$[be]#|%item\b[^%\n]*%%|\[[^\[\]\n]+\]|\$(?:[A-Za-z]|[0-9]+)|[@^#]|\r\n?|\n/g;
+  const mine = /%(?:%|(?:[1-9][0-9]{0,8}\$)?s)/g;
+  const patterns = {bannerlord: banner, stardew: farm, minecraft: mine};
+  const units = [
+    ["gold", "金币", "金幣", "金钱", "第纳尔", "第納爾"],
+    ["days?", "天", "日"], ["hours?", "小时", "小時", "时辰"],
+    ["minutes?", "分钟", "分鐘"], ["seconds?", "秒"]
+  ];
+  function parse(game, text) {
+    const regex = patterns[game];
+    const parts = text.match(regex) || [], rest = text.replace(regex, " ");
+    const args = new Map(), control = [], stack = [], errors = [];
+    const add = key => args.set(key, (args.get(key) || 0) + 1);
+    if (/[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]/u.test(text)) errors.push("characters");
+    if (game === "minecraft" && rest.includes("%")) errors.push("percent");
+    if (game !== "minecraft" && /[{}]/.test(rest)) errors.push("braces");
+    if (game === "stardew" && /\$(?:q|r|d|c|y)\b|(?:^|\/)speak\s|%item\b/.test(text))
+      errors.push("unsupported");
+    let index = 0;
+    for (const token of parts) {
+      if (game === "minecraft") {
+        add(token === "%s" ? "%" + (++index) + "$s" : token);
+      } else if (game === "stardew") {
+        if (token.startsWith("{{")) {
+          const name = token.slice(2, -2).trim().toLowerCase();
+          if (!name) errors.push("braces");
+          add("{{" + name + "}}");
+        } else if (token.startsWith("{")) add(token);
+        else control.push(["\r", "\r\n"].includes(token) ? "\n" : token);
+      } else if (token.startsWith("{?") || token === "{\\?}") {
+        control.push(token);
+        if (token === "{?}") {
+          if (!stack.length || stack.at(-1)) errors.push("control");
+          else stack[stack.length - 1] = true;
+        } else if (token === "{\\?}") {
+          if (!stack.length) errors.push("control");
+          else stack.pop();
+        } else stack.push(false);
+      } else add(token + (control.length ? " @ " + control.length : ""));
+    }
+    if (stack.length) errors.push("control");
+    return {parts, rest, args, control, errors};
+  }
+
+  function numbers(text) {
+    return (text.match(/[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?/g) || []).map(n => n.replaceAll(",", ""));
+  }
+  function check(game, source, target, glossary = {}, language = "简体中文") {
+    const a = parse(game, source), b = parse(game, target), warnings = [];
+    if (!target.trim()) return {errors: [...new Set([...a.errors, "empty"])], warnings, tokens: a.parts};
+    const errors = [...a.errors, ...b.errors];
+    for (const [prefix, x, y] of [["missing", a, b], ["extra", b, a]]) {
+      for (const [token, count] of x.args) {
+        const diff = count - (y.args.get(token) || 0);
+        if (diff > 0) errors.push(prefix + ":" + token + (diff > 1 ? " ×" + diff : ""));
+      }
+    }
+    if (JSON.stringify(a.control) !== JSON.stringify(b.control)) errors.push("control");
+    if (source.trim() === target.trim() && /[A-Za-z]{2}/.test(b.rest))
+      warnings.push("same_language");
+    else if (["简体中文","繁體中文"].includes(language) && /[A-Za-z]{2}/.test(b.rest)
+        && !/[\u3400-\u9fff]/.test(b.rest)) warnings.push("check_language");
+    if (numbers(a.rest).sort().join("|") !== numbers(b.rest).sort().join("|")) warnings.push("number");
+    if (["简体中文", "繁體中文"].includes(language)) {
+      for (const [unit, ...aliases] of units)
+        if (new RegExp("\\b" + unit + "\\b", "i").test(a.rest) && !aliases.some(s => b.rest.includes(s)))
+          warnings.push("unit:" + aliases[0]);
+    }
+    for (const [term, aliases] of Object.entries(glossary))
+      if (source.toLowerCase().includes(term.toLowerCase()) &&
+          !aliases.some(alias => target.toLowerCase().includes(alias.toLowerCase()))) warnings.push("term:" + term);
+    return {errors: [...new Set(errors)], warnings, tokens: a.parts};
+  }
+  function compare(previous, current) {
+    if (current === null) return "removed";
+    if (previous === null) return "unknown";
+    if (previous === false) return "added";
+    return previous === current ? "unchanged" : "changed";
+  }
+  function preview(game, text) {
+    if (game === "minecraft") {
+      let index = 0;
+      return text.replace(mine, token => {
+        if (token === "%%") return "%";
+        const n = token === "%s" ? ++index : Number(token.slice(1, -2));
+        return ["", "小岚", "阿川", "银剑"][n] || "〈" + n + "〉";
+      });
+    }
+    if (game === "stardew") return text.replace(farm, token =>
+      ({"{{name}}":"小禾", "{{playername}}":"小禾", "@":"小禾", "#$b#":"\n"})[
+        token.replaceAll(" ", "").toLowerCase()] ?? token);
+    return text.replaceAll("{COST}", "300").replaceAll("{PLAYER_NAME}", "小岚");
+  }
+  return {check, compare, preview, numbers};
+})();
+if (typeof module !== "undefined") module.exports = Checks;
+const LANGS = ["简体中文", "English", "Русский", "Türkçe", "Español", "Français"];
+const HTML_LANG = ["zh-Hans","en","ru","tr","es","fr"];
+let lang = 0;
+const translations = {
+  pageBack:"上一页|Previous page|Предыдущая страница|Önceki sayfa|Página anterior|Page précédente",
+  pageNext:"下一页|Next page|Следующая страница|Sonraki sayfa|Página siguiente|Page suivante",
+  roleReview:"姓名为示例值。参数齐全也可能写反角色，请核对双方关系。|Example names. Check who did what, even if the arguments pass.|Условные имена. Проверьте роли.|Örnek adlar. Rolleri kontrol edin.|Nombres de ejemplo. Verifica los roles.|Noms fictifs. Vérifiez les rôles.",
+  same_language:"译文与原文相同，请确认是否保留原名。|Same as source. Keep the original wording?|Совпадает с оригиналом.|Kaynak metinle aynı.|Coincide con el original.|Identique à la source.",
+  check_language:"未见中文字符，请核对专有名词或缺译。|No Chinese characters. Check for proper names or missing text.|Проверьте язык перевода.|Çeviri dilini kontrol edin.|Comprueba el idioma.|Vérifiez la langue.",
+  changeLabel:"版本对照|Version check|Сравнение|Sürüm|Versión|Version",
+  human:"人工审核|Human review|Проверка|İnsan denetimi|Revisión|Révision",
+  saving:"正在保存…|Saving…|Сохранение…|Kaydediliyor…|Guardando…|Enregistrement…",
+  product: "模组汉化更新助手|Mod translation updates|Обновление переводов|Mod çevirisi güncelleme|Actualización de traducciones|Mise à jour des traductions",
+  demo: "离线演示|Offline demo|Офлайн-демо|Çevrimdışı demo|Demo sin conexión|Démo hors ligne",
+  local: "本机工作台|Local workspace|Локальный проект|Yerel çalışma alanı|Proyecto local|Espace local",
+  reset:"重置演示|Reset demo|Сбросить демо|Demoyu sıfırla|Reiniciar demo|Réinitialiser",
+  resetAsk:"清除这组任务的进度？|Clear progress on these tasks?|Сбросить эти задания?|Görevler sıfırlansın mı?|¿Reiniciar las tareas?|Réinitialiser les tâches ?",
+  saved:"已保存在本机|Saved locally|Сохранено локально|Yerel kayıt|Guardado local|Enregistré localement",
+  memory:"仅本次打开有效|Saved for this visit only|Только на этот сеанс|Yalnız bu oturum|Solo esta sesión|Cette session uniquement",
+  tasks:"演示任务|Examples|Примеры|Örnekler|Ejemplos|Exemples",
+  todo:"审核清单|Review queue|Проверка|İnceleme|Revisión|Révision",
+  search:"搜索文本或键名|Find text or key|Текст или ключ|Metin veya anahtar|Texto o clave|Texte ou clé",
+  all:"全部|All|Все|Tümü|Todo|Tout",
+  pending:"待复核|To review|Проверить|İncele|Revisar|À revoir",
+  ready:"已确认|Approved|Принято|Onaylı|Aprobado|Validé",
+  blocked:"需修正|Blocked|Ошибка|Engelli|Bloqueado|Bloqué",
+  omitted:"未包含|Omitted|Пропущено|Atlandı|Omitido|Exclu",
+  missing:"缺译|Missing|Нет перевода|Eksik|Falta|Manquant",
+  changed:"原文变更|Source changed|Оригинал изменён|Kaynak değişti|Original cambiado|Source modifiée",
+  added:"新增|New|Новая|Yeni|Nuevo|Nouveau",
+  unchanged:"原文未变|Unchanged|Без изменений|Değişmedi|Sin cambios|Inchangé",
+  removed:"已移除|Removed|Удалено|Kaldırıldı|Eliminado|Supprimé",
+  orphan:"仅有旧译|Translation only|Только перевод|Yalnız çeviri|Solo traducción|Traduction seule",
+  unknown:"无历史，版本未知|No source history|Нет истории|Geçmiş yok|Sin historial|Historique absent",
+  conflict:"冲突|Conflict|Конфликт|Çakışma|Conflicto|Conflit",
+  deferred:"已暂缓|Deferred|Отложено|Ertelendi|Aplazado|Reporté",
+  fee:"斥候招募费改了|The scout’s fee changed|Новая цена найма|İzci ücreti değişti|Cambió el coste del explorador|Le prix de l’éclaireur a changé",
+  cost:"价格改为动态变量|A variable price|Переменная цена|Değişken fiyat|Precio variable|Prix variable",
+  letter:"信件里的称呼|A name in a letter|Имя в письме|Mektuptaki isim|Nombre en una carta|Nom du destinataire",
+  roles:"谁击败了谁？|Who defeated whom?|Кто кого победил?|Kim kimi yendi?|¿Quién ganó?|Qui a vaincu qui ?",
+  noon:"约在几点见？|When do we meet?|Когда встречаемся?|Ne zaman buluşalım?|¿A qué hora quedamos?|À quelle heure se voir ?",
+  meetingAsk:"见面时间变了吗？请决定保留还是修改旧译。|Did the meeting time change? Keep or edit the translation.|Время изменилось? Оставьте или измените перевод.|Saat değişti mi? Çeviriyi koruyun veya düzenleyin.|¿Cambió la hora? Conserva o edita la traducción.|L’heure a-t-elle changé ? Conservez ou modifiez la traduction.",
+  revise:"修改译文|Edit translation|Изменить|Düzenle|Modificar|Modifier",
+  meetingNote:"noon 和 midday 都指中午，旧译「中午见。」依然准确。|Here, noon and midday both mean 12 pm. The original Chinese still works.|Здесь noon и midday значат «полдень». Прежний перевод подходит.|Burada noon ve midday öğle demek. Eski çeviri geçerli.|Noon y midday significan mediodía. La traducción anterior sigue siendo válida.|Ici, noon et midday signifient midi. La traduction initiale reste valable.",
+  keptLine:"已保留旧译，可以导出。|Existing translation kept. Ready to export.|Прежний перевод сохранён. Можно экспортировать.|Eski çeviri korundu. Dışa aktarılabilir.|Traducción conservada. Lista para exportar.|Traduction conservée. Export possible.",
+  rolesAsk:"对照两个人名。谁赢了，谁输了？|Compare the two names. Who won and who lost?|Сравните имена. Кто выиграл?|İsimleri karşılaştırın. Kim kazandı?|Compara los dos nombres. ¿Quién ganó?|Comparez les noms. Qui a gagné ?",
+  bannerlord:"骑马与砍杀 2|Bannerlord|Bannerlord|Bannerlord|Bannerlord|Bannerlord",
+  stardew:"星露谷物语|Stardew Valley|Stardew Valley|Stardew Valley|Stardew Valley|Stardew Valley",
+  minecraft:"Minecraft Java",
+  shortcut:"快捷键|Shortcuts|Клавиши|Kısayollar|Atajos|Raccourcis",
+  searchKey:"搜索|Search|Поиск|Ara|Buscar|Rechercher",
+  move:"上一条 / 下一条|Previous / next|Назад / вперёд|Önceki / sonraki|Anterior / siguiente|Précédent / suivant",
+  undo:"撤销|Undo|Отменить|Geri al|Deshacer|Annuler",
+  restore:"恢复示例|Restore example|Вернуть пример|Örneği geri al|Restaurar ejemplo|Restaurer l’exemple",
+  filter:"筛选|Filter|Фильтр|Filtre|Filtrar|Filtrer",
+  none:"没有匹配的条目|No matching entries|Нет совпадений|Eşleşme yok|Sin resultados|Aucun résultat",
+  clear:"查看全部|Show all|Показать все|Tümünü göster|Mostrar todo|Tout afficher",
+  count:"已有中文 %1/%2，仍需复核 %3 条|Chinese %1/%2 · %3 to review|Китайский %1/%2 · проверить %3|Çince %1/%2 · incele %3|Chino %1/%2 · %3 por revisar|Chinois %1/%2 · %3 à revoir",
+  counted:"已有译文 %1/%2，仍需复核 %3 条|Translated %1/%2 · %3 to review|Перевод %1/%2 · проверить %3|Çeviri %1/%2 · incele %3|Traducción %1/%2 · %3 por revisar|Traduits %1/%2 · %3 à revoir",
+  compare:"原文对照|Source comparison|Сравнение|Kaynak karşılaştırması|Comparar original|Comparer les sources",
+  before:"旧版|Before|Было|Önce|Antes|Avant",
+  after:"新版|Now|Сейчас|Şimdi|Ahora|Après",
+  old:"旧译|Old translation|Перевод|Önceki çeviri|Anterior|Ancien texte",
+  edit:"编辑译文|Edit translation|Редактировать|Çeviriyi düzenle|Editar traducción|Modifier la traduction",
+  placeholder:"输入你的译文…|Type your translation…|Введите перевод…|Çevirinizi yazın…|Escribe tu traducción…|Votre traduction…",
+  ignore:"暂缓|Later|Позже|Sonra|Después|Plus tard",
+  keep:"保留旧译|Keep existing|Оставить|Koru|Mantener|Conserver",
+  confirm:"确认译文|Approve|Принять|Onayla|Aprobar|Valider",
+  warningAsk:"仍有提示，请核对后决定是否保留。|A warning remains. Keep this wording?|Осталось предупреждение. Оставить?|Uyarı var. Korunsun mu?|Queda un aviso. ¿Continuar?|Un avertissement subsiste. Continuer ?",
+  applyFee:"改为 %1 金币|Change to %1 gold|Цена %1|%1 altın yap|Cambiar a %1|Passer à %1",
+  deleteToken:"试着删除 {COST}|Try removing {COST}|Удалить {COST}|{COST} sil|Quitar {COST}|Retirer {COST}",
+  fixToken:"恢复变量|Restore token|Вернуть переменную|Değişkeni düzelt|Restaurar variable|Rétablir la variable",
+  fixRoles:"交换双方位置|Swap the players|Поменять местами|Oyuncuları değiştir|Intercambiar jugadores|Inverser les rôles",
+  example:"使用示例译文|Use sample text|Использовать пример|Örneği kullan|Usar ejemplo|Utiliser l’exemple",
+  download:"下载 %1|Download %1|Скачать %1|%1 indir|Descargar %1|Télécharger %1",
+  downloaded:"已生成并回读 %1|Created and re-read %1|Файл проверен %1|%1 doğrulandı|Archivo comprobado %1|Fichier vérifié %1",
+  next:"下一条|Next|Далее|Sonraki|Siguiente|Suivant",
+  check:"格式检查|Format|Формат|Biçim|Formato|Format",
+  valid:"通过|Passed|Верно|Geçti|Correcto|Valide",
+  readyLine:"已确认，可以导出。|Approved and ready for export.|Готово к экспорту.|Dışa aktarmaya hazır.|Listo para exportar.|Prêt à exporter.",
+  reviewLine:"格式通过，请核对含义。|Format passed. Check the meaning.|Формат верен. Проверьте смысл.|Biçim uygun. Anlamı kontrol edin.|Formato válido. Revisa el sentido.|Format valide. Vérifiez le sens.",
+  preview:"玩家视角|Player preview|Предпросмотр|Oyuncu görünümü|Vista del jugador|Aperçu en jeu",
+  live:"实时预览|Live|В реальном времени|Canlı|En vivo|En direct",
+  artwork:"原创示意图，并非游戏截图|Original illustration, not game footage|Иллюстрация|Özgün çizim|Ilustración original|Illustration originale",
+  sampleNote:"原创示例 · 预置译文，未调用 AI|Original examples with preset translations. No live AI.|Примеры без вызовов ИИ.|Örnekler, yapay zekâ çağrısı yok.|Ejemplos sin IA en vivo.|Exemples sans appel à une IA.",
+  playerTip:"玩家会看到|Players see|Игрок видит|Oyuncu görür|El jugador verá|Le joueur verra",
+  prior:"原文含义|Source with names|Исходный текст|Kaynak|Original|Source",
+  feeTip:"新版要求 %1 金币，译文仍写 %2。|The new price is %1, but the translation says %2.|Цена %1, в переводе %2.|Yeni fiyat %1, çeviri %2.|El precio es %1 y la traducción dice %2.|Le prix passe à %1, la traduction indique %2.",
+  noPrice:"变量缺失，玩家将看不到实时价格。|Without the variable, players cannot see the price.|Без переменной цена не видна.|Fiyat değişkeni eksik.|Falta el precio dinámico.|Le prix dynamique manque.",
+  costTip:"示例用 300 代入 {COST}，文件中仍保留变量。|The preview uses 300. The file keeps {COST}.|Подстановка 300, в файле остаётся {COST}.|Örnek 300, dosyada {COST}.|La vista usa 300. El archivo conserva {COST}.|L’aperçu utilise 300, le fichier garde {COST}.",
+  letterTip:"名字由游戏填入，必须保留双层花括号。|The game fills the name. Keep both braces.|Сохраните двойные скобки.|Çift süslü parantezi koruyun.|Conserva las llaves dobles.|Conservez les doubles accolades.",
+  rolesTip:"原文里阿川赢了。参数齐全也可能把胜负写反，请对照两个人名。|阿川 won in the original. Check both names, even if all arguments pass.|Победил 阿川. Проверьте имена.|Kazanan 阿川. İsimleri kontrol edin.|Ganó 阿川. Comprueba los nombres.|阿川 a gagné. Vérifiez les deux noms.",
+  numbers:"数字不同，请核对本地化写法。|Check the numbers.|Проверьте числа.|Sayıları kontrol edin.|Revisa los números.|Vérifiez les nombres.",
+  lost:"缺少变量 %1|Missing %1|Отсутствует %1|Eksik %1|Falta %1|Il manque %1",
+  extra:"多出变量 %1|Extra token %1|Лишний %1|Ek değişken %1|Sobra %1|Variable en trop %1",
+  empty:"请填写译文。|Enter a translation.|Введите перевод.|Çeviri girin.|Escribe una traducción.|Saisissez une traduction.",
+  braces:"花括号格式不符|Incorrect brace format|Проверьте скобки.|Parantezleri kontrol edin.|Llaves sin cerrar.|Accolades incorrectes.",
+  characters:"包含不可写入的字符。|Invalid character.|Недопустимый символ.|Geçersiz karakter.|Carácter no válido.|Caractère non valide.",
+  percent:"参数格式错误，请检查 %s、%1$s 或 %% 。|Check %s, %1$s and %%.|Проверьте %s, %1$s, %%.|%s, %1$s, %% kontrol edin.|Revisa %s, %1$s, %%.|Vérifiez %s, %1$s, %%.",
+  control:"换行或控制符的数量、顺序有误。|Check line breaks and controls.|Проверьте переносы и команды.|Satırları ve kodları kontrol edin.|Revisa saltos y códigos.|Vérifiez les sauts de ligne et codes.",
+  unsupported:"暂不支持此脚本，已排除。|Unsupported script, excluded.|Скрипт не поддержан.|Betik desteklenmiyor.|Script no compatible.|Script non pris en charge.",
+  term:"核对锁定术语 %1|Check term %1|Термин %1|Terim %1|Término %1|Terme %1",
+  unit:"核对单位 %1|Check unit %1|Единица %1|Birim %1|Unidad %1|Unité %1",
+  modalCancel:"取消|Cancel|Отмена|İptal|Cancelar|Annuler",
+  close:"关闭|Close|Закрыть|Kapat|Cerrar|Fermer",
+  yes:"确认|Confirm|Подтвердить|Onayla|Confirmar|Confirmer",
+  renderError:"回读失败，未生成文件。|Readback failed, nothing downloaded.|Ошибка проверки.|Okuma hatası.|Falló la lectura.|Échec de relecture.",
+  exportHint:"演示仅下载单条译文文件，不能直接安装。|One language file for inspection, not an installable package.|Файл для просмотра.|Örnek dil dosyası.|Archivo de idioma de prueba.|Fichier de démonstration.",
+  reviewNote:"提示仅供复核，确认前请对照实际含义。|Review the meaning before approving.|Проверьте смысл.|Anlamı doğrulayın.|Revisa el sentido.|Vérifiez le sens.",
 };
-$('next').onclick=()=>{for(let n=1;n<rows.length;n++){const j=(current+n)%rows.length;if(!rows[j].done){current=j;render();break}}};
-$('reset').onclick=reset;
-reset();
-</script>
+function t(key, ...args) {
+  const values = (translations[key] || key).split("|");
+  return (values[lang] || values[1] || values[0]).replace(/%([1-9])(?!\$)/g,
+      (s, n) => args[Number(n)-1] ?? s);
+}
+// Original vector scenes. None of these are game screenshots or external assets.
+const Art = (() => {
+  const shape = (color, d) => `<path fill="${color}" d="${d}"/>`;
+  const circle = (cx, cy, r, fill) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/>`;
+  const group = (x, y, scale, body) => `<g transform="translate(${x} ${y}) scale(${scale})">${body}</g>`;
+  const gradient = (id, colors) => `<linearGradient id="${id}" x2="0" y2="1">${colors.map((c,i) =>
+    `<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join("")}</linearGradient>`;
+  function pine(x,y,s,fill) {
+    return group(x,y,s,shape(fill,"M-2 0v-11l-18 3 11-16-8 2 11-16-7 2 9-14-5 1 9-24 9 24-5-1 10 14-7-2 11 16-8-1 11 16-18-4V0Z"));
+  }
+  function forest(color, points) { return points.map(([x,y,s]) => pine(x,y,s,color)).join(""); }
+  function hill(sky, sun, cloud, trees, far) {
+    return `<defs>${gradient("sky",sky)}${gradient("shade",["#335858","#192e32"])}</defs>
+      <path fill="url(#sky)" d="M0 0H480V248H0z"/>
+      <g opacity=".19">${circle(141,76,61,sun)}</g>
+      <g opacity=".28">${circle(141,76,45,sun)}</g>${circle(141,76,33,sun)}
+      <g fill="${cloud}" opacity=".65">
+      <path d="M-10 52h16q10-10 21-6 19-19 41 1l20 1 10 5H-10zM246 49l19-6q12-17 35-9 16-20 38-6l40 2 19 10 34 2 12 7zM73 86l29-5 35 1 2 3 32 3H73zM0 72l28-3 14 3zm215-10 64-3-17 4h-50z"/>
+      </g>
+      <g stroke="#5a6660" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M179 45q5-1 8 4 3-7 9-7m7-11q4-1 6 3 3-5 7-4m-2 25q3-1 5 2 3-5 6-4"/></g>
+      ${shape(far,"M0 116l48-39 46 37 28-16 45 13 68-62 19 21 12-2 37 34 51-28 22 10 41-29 63 41v98H0z")}
+      ${shape("#fff7df","M187 93l48-44 19 21 12-2 25 24-26-14-7 6-17-19-2 10-6-3-16 19 3-13zm198-15 32-23 24 16-23-8-12 12 3-7z")}
+      ${shape(trees,"M0 87l29 17 32-5 26 16 22-5 17 17 48 11 19-14 44-17 33 6 30-9 52 15 51-27 25 3 52-27v121H0z")}`;
+  }
+  function camp() {
+    const deep = "#192e32";
+    return hill(["#81bcbb","#ffe5ad","#f9af67"],"#fff7d3","#ffefc9","#859c88","#b5b8a0") +
+      shape("#517d74","M0 91Q37 92 84 125T204 150L364 93 480 126V218H0Z") +
+      shape("#355f5a","M0 125L94 149 156 173 239 166 310 132 417 107 480 114V203H0Z") +
+      forest("#365e58",[[57,154,.55],[70,151,.88],[79,150,.62],[92,153,.6],[101,154,.39],[360,126,.58],[383,128,.84],[399,130,.58],[409,129,1.06]]) +
+      shape("#efcb86","M88 146h111l-38 6 68 4-61 16 10 23H67l57-26 49-11-48-5z") +
+      shape("#b4b882","M0 156l90 17 65 21 87 32H0z") +
+      shape("#254849","M0 141l68 21 56 31 43 11 72-15 80-45 161-45v149H0Z") +
+      forest("#254849",[[5,152,1.8],[28,156,1.12],[54,168,1.41],[73,171,.66],[96,185,.69],[107,183,.58],[450,151,1.42],[421,163,1.9],[395,164,1.1],[374,165,.78]]) +
+      shape("#6e7954","M44 221l71-14 71-9 58-17 39-4 36-7 123 12 38 41z") +
+      shape("#c48e4e","M127 218l76-16 41-11 54-3-44 11-24 18 57 16-135 8z") +
+      `<path stroke="#273839" stroke-width="3" d="M313 62v112M361 89v90"/>
+      <path fill="#a9472c" d="M314 64q12-8 25-2t30 1l-13 11 10 8c-24 7-33-10-52 0Z"/>
+      <path fill="#f3ad54" d="m329 69 6-6 6 9-6 5Z"/>
+      <g stroke="#393d33" stroke-width="1.3"><path d="M255 189l59-81 80 73M360 109l64 87" fill="none"/></g>` +
+      shape("#e39a48","M313 100l47 5 46 75-46 5z") +
+      shape("#b56532","M314 102q20 13 46 4 12 40 48 75l-51 7z") +
+      shape("#f1bb6c","M263 183q30-37 50-83 13 50 53 87Z") +
+      shape("#fbda89","M263 183q31-37 50-83l-14 85z") +
+      shape("#563e31","M297 185l15-58 22 59z") +
+      shape("#322e2c","M300 185l12-58 8 59z") +
+      shape("#55392b","M331 187l63-8 17 4-47 8z") +
+      `<path d="M260 184l-5 7m109-6 3 7m40-13 2 8" stroke="#1c3636" stroke-width="3"/>
+      <path d="M218 203l22-3m-19-1 23 5" stroke="#3e3930" stroke-linecap="round" stroke-width="4"/>
+      <g opacity=".22">${circle(232,194,15,"#ffd75b")}</g>
+      ${shape("#ef7734","M230 202q-8-4-4-15l4 5 2-13q5 4 4 11l4-4q3 14-10 16z")}
+      ${shape("#ffed85","M229 201l-1-7 3 2 2-6 3 6-3 6z")}
+      ${group(177,205,.89,
+        shape(deep,"M-6 0l5-29-5-16 3-8h10l9 9-1 12-5 5 4 27H8L4-20 0 0zM-4-51l2-9 8-5 7 12h-3l-1 5H3Z")+
+        shape("#aa512e","M-5-51l13 4-10 21-14 4 5-11-9 2z")+
+        shape("#f6ba63","M-5-51l13 2 2 3-15-2z")+
+        shape(deep,"M14-64h2V0h-2zM11-63l4-10 4 10z")+
+        circle(-3,-35,9,"#362f27")+circle(-3,-35,7,"#725036")+circle(-3,-35,2,"#ebad5a"))}` +
+      forest(deep,[[8,238,2.55],[38,234,2.25],[68,242,.82],[91,235,.51],[475,209,2.62],[449,210,1.55],[420,225,1.12]]) +
+      shape(deep,"M0 195l78 17 72 2 44 13 91-9 65-19 73 6 57-30v73H0Z") +
+      shape("#365447","M322 205l23-10 14 3 15-4 13 8-29 2zm-249 3 10-8 6 2 8-5 28 15z");
+  }
+  function farm(meeting) {
+    const tree = (x,y,s) => group(x,y,s,
+      shape("#735839","M-6 0l2-46-13-15 16 9 17-19-13 34 4 37z")+
+      circle(-21,-61,19,"#507556")+circle(16,-64,22,"#446952")+circle(-4,-83,26,"#8eac5e")+
+      circle(-17,-72,18,"#91ac57")+circle(11,-69,18,"#789d50")+
+      circle(-10,-84,4,"#ee9454")+circle(9,-70,4,"#e97f45")+circle(-22,-65,4,"#cf5c3b"));
+    return hill(["#6aafbc","#ffefbf","#ffde79"],"#ffffe4","#ffefd6","#90b388","#b3c8ac")+
+      shape("#75964b","M0 155Q130 112 288 148T480 111v140H0z")+
+      shape("#dab55d","M0 152q187 14 321-11l159-26v124H0z")+
+      shape("#b2bc56","M0 116q75 22 151 54t329-18v96H0z")+
+      group(223,134,.72,shape("#b95637","M-50-40L-9-78h51l29 42v40H-49Z")+
+        shape("#7c432d","M-56-40l44-46h55l36 47H21l-33-34-30 33z")+
+        shape("#f0b764","M-45-42l33-32 33 32v46h-66Z")+
+        shape("#63432d","M-25 4v-29H2V4zm5-53h16v13h-16z"))+
+      tree(306,147,.76)+tree(349,152,1.23)+tree(407,169,1.4)+tree(461,160,1.91)+
+      shape("#66854d","M0 161l130 22 126-17 156-9 68-13v86H0z")+
+      shape("#c99b52","M254 227q51-79-55-83 132 6 148 78z")+
+      `<g stroke="#91603a" stroke-width="9"><path d="M-15 148l300 35m-300-8 301 29m44-30 186-46m-189 71 174-36"/></g>`+
+      [22,87,156,211,268,351,419,465].map(x=>group(x, x<300? 196+x*.10:219-(x-300)*.2,1,
+        shape("#815535","M-8 0v-65l8-7 8 7V0z")+shape("#d49551","M-8 0v-65l8-7V0z"))).join("")+
+      (meeting ? bench() : group(125,216,1.02, shape("#78472e","M-6 0v-96h18V0z")+shape("#efad59","M-5 0v-96h7V0z")+
+        shape("#a94230","M-51-94v-33q0-21 24-21h51q22 0 22 19v35z")+
+        shape("#da6442","M-46-141q4-7 19-7h51q13 0 18 11h-64l-2 42h-28z")+
+        shape("#582f2a","M-50-94v-32q0-17 17-17 18 0 18 18v31Z")+
+        shape("#fff1c7","M-60-116l36 7-6 22-37-6z")+
+        shape("#d8b787","M-60-116l15 15 21-8-21 12z")+
+        `<path stroke="#51342b" stroke-width="4" d="M13-112v-55"/>`+
+        shape("#dc4630","M11-169h26v13H11z")+circle(13,-112,5,"#ffce6c")))+
+      shape("#294b3e","M0 185l59 12 46 13 42-6 82 18 61 16 67-38 58-24 65-3v75H0Z")+
+      [[32,211],[46,209],[78,219],[189,222],[206,214],[367,220],[413,195],[445,186]].map(([x,y])=>
+        group(x,y,1,shape("#95b95a","M-6 0l-6-12 8 6 5-13v12l11-3-8 11Z")+circle(0,-16,5,"#fff3b5")+
+          circle(0,-16,2,"#e18e32"))).join("");
+  }
+  function bench() {
+    return group(109,181,1.03,
+      shape("#50372d","M-71-59h9l6 91h-10zM58-59h9l7 91h-9zM-62 9h10l-5 32h-10zM72 8h10l-3 34h-9z")+
+      shape("#965139","M-91-54H83v36H-87zm4 45H82L96 6v9H-84Z")+
+      shape("#db8d48","M-91-55H82v14H-90zm2 19H83v13H-88z")+
+      shape("#ffcb70","M-91-55H82v3H-91zm2 19H83v3H-89zM-87-9H82L96 6H-84Z")+
+      [-64,61].map(x=>circle(x,-47,2,"#724335")+circle(x,-30,2,"#724335")).join("")+
+      shape("#b77a3e","M7-6h64l-5 9H10Z")+
+      shape("#f7cd7b","M11-5q7-6 9-7l3-12q2-7 9-5l15 1q6 0 8 6l4 10 12 6Z")+
+      shape("#a95538","M20-17q18 4 37 0l2 5q-18 4-40 0Z")+
+      shape("#fff0a8","M8-7h64v3H8z"));
+  }
+  function duel() {
+    const block = (x,y,s,c) => group(x,y,s,
+      shape(c,"M-24 0 0-12 24 0 0 12z") + shape("#40545b","M-24 0l24 12v24l-24-12z")+
+      shape("#253745","M0 12L24 0v24L0 36Z"));
+    const island = (x,y,s) => group(x,y,s,
+      block(0,22,1,"#5a8778")+block(-24,10,1,"#69a187")+block(24,10,1,"#63986f")+
+      block(-48,0,1,"#8db074")+block(48,0,1,"#98bf78")+block(0,-3,1,"#94b17c")+
+      block(0,22,.75,"#7ea96b"));
+    const marker = (x,y,color) => group(x,y,1,
+      shape(color,"M-12-34v-20h24v20h-6v10H-6v-10Z")+
+      shape("#ffdba3","M-6-47H6v9H-6z")+shape("#233643","M-4-44h3v3h-3zm6 0h3v3H2z")+
+      shape("#203343","M-8-23h16V1H2v-12h-4V1h-6Z")+
+      shape(color,"M-15-32h30v14h-30Z"));
+    return `<defs>${gradient("sky",["#5865a0","#d59590","#ffcc83"])}</defs>
+      <rect width="480" height="248" fill="url(#sky)"/>
+      <path fill="#ffe497" d="M209 57h62v62h-62z"/>
+      <path fill="#ffdec8" opacity=".6" d="M9 77h51V65h56v12h36v8H9zm291-34h31V29h61v9h36v9H300zm-129 52h49v7h-49z"/>
+      <path fill="#716583" d="M0 120h32v-17h38v17h63v23h48v19h96v-20h50v-26h32V90h17v-13h33v36h40v-9h31v144H0Z"/>
+      <path fill="#434d73" d="M0 100h22v48h69v25h93v22h135v-23h56v-22h43v-21h62v119H0z"/>
+      ${island(71,95,.56)}${island(423,67,.5)}${island(153,156,1.57)}${island(329,154,1.57)}
+      ${marker(151,145,"#3494af")}${marker(327,143,"#d37948")}
+      <path fill="#243b4b" d="M0 182h32v15h47v10h41v12h47v18h144v-16h59v-19h52v-29h58v75H0z"/>`;
+  }
+  function scene(game, meeting=false) {
+    const content = game === "bannerlord" ? camp() : game === "stardew" ? farm(meeting) : duel();
+    return `<svg viewBox="0 0 480 247" aria-hidden="true" focusable="false" width="480" height="247">${content}</svg>`;
+  }
+  function logo() {
+    return `<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+      <rect x="1" y="1" width="34" height="34" rx="10" fill="#126652"/>
+      <path fill="#f7fff8" d="M7 26V9l11 8 11-8v17h-5V18l-6 5-6-5v8z"/>
+      <path fill="#e8c077" d="m14 9 4-3 4 3-4 3Z"/></svg>`;
+  }
+  return {scene, logo};
+})();
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+})[char]);
+const paths = {
+  back:"M15 18l-6-6 6-6", next:"M9 6l6 6-6 6", right:"M4 12h16m-6-6 6 6-6 6",
+  drop:"M6 9l6 6 6-6", menu:"M4 6h16M4 12h16M4 18h16", close:"m6 6 12 12M18 6 6 18",
+  check:"m5 12 4 4L19 6", ok:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0m-14 0 3 3 6-6",
+  restore:"M3 11a9 9 0 1 1 2.6 7M3 4v7h7", undo:"M9 5 3 11l6 6M4 11h10q7 0 7 8",
+  globe:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2a17 17 0 0 1 0 20M12 2a17 17 0 0 0 0 20",
+  search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6", filter:"M4 5h16M7 12h10m-7 7h4",
+  alert:"M10.4 4a1.9 1.9 0 0 1 3.2 0l8 14a1.9 1.9 0 0 1-1.6 3H4a1.9 1.9 0 0 1-1.6-3zM12 9v4m0 3v.5",
+  info:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5",
+  key:"M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M6 9h.3m3.7 0h.3m3.7 0h.3m3.7 0h.3M6 12h.3m3.7 0h.3m3.7 0h.3m3.7 0h.3M8 15h8",
+  eye:"M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  edit:"M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4", shield:"M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5",
+  download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5", compare:"M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4",
+  clock:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2",
+  folder:"M3 6q0-2 2-2h5l3 3h6q2 0 2 2v10H3zM3 11h18",
+  book:"M12 20V5a14 14 0 0 0-10 0v15a14 14 0 0 1 10 0 14 14 0 0 1 10 0V5a14 14 0 0 0-10 0",
+  spark:"m10 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 2v6m-3-3h6",
+  tent:"M3 20h18L10 3m4 0L3 20m5 0 4-7 4 7", coin:"M21 8c0 5-18 5-18 0s18-5 18 0M3 8v8c0 5 18 5 18 0V8M3 12c0 5 18 5 18 0",
+  letter:"M3 5h18v14H3zM3 6l9 7 9-7", swords:"M3 3l5 1 12 13-3 3L4 8zM21 3l-5 1-4 4M8 12l-5 5 4 4 5-6m4-3 4-4 1-5M14 19l5-5M5 14l5 5",
+  lines:"M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5",
+  save:"M3 4h14l4 4v12H3zM8 4v6h8V4M7 20v-6h10v6",
+  help:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1",
+};
+const icon = (name, size = 17) => `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24"
+  stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+  focusable="false" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+const button = (act, label, symbol="", style="plain", disabled=false) =>
+  `<button type="button" data-act="${act}" class="btn ${style}" ${disabled ? "disabled" : ""}>
+    ${symbol ? icon(symbol) : ""}${esc(label)}</button>`;
+const iconButton = (act, name, label, disabled=false) =>
+  `<button type="button" data-act="${act}" class="icon-button" title="${esc(label)}" aria-label="${esc(label)}" ${disabled ? "disabled" : ""}>${icon(name)}</button>`;
+const storageKey = "modlocal.samples.3";
+const app = $("#app"), sheet = $("#sheet");
+let localAPI = null, showcase = null, project = null, samples = [], selected = "", query = "", filter = "all";
+let persistent = true, drawer = false, busy = false, timer, modalAction;
+const pageSize = 100;
+let queuePage = 0;
+const rows = () => project ? project.entries : samples;
+const current = () => rows().find(r => r.uid === selected);
+const gameOf = row => project ? project.game : row.game;
+const titleOf = row => project ? row.key : row.caption || t(row.uid);
+const statusOf = row => row.decision === "deferred" ? "deferred" : row.bucket === "review" ? "pending" : row.bucket;
+const versions = row => [row.previous_version, row.source_version].map(s => s && (/^\d/.test(s) ? "v"+s : s)).filter(Boolean).join(" → ");
+const available = row => row.source !== null && !row.conflicts.length;
+const isReady = row => row.bucket === "ready";
+const todos = row => ["blocked","review"].includes(row.bucket);
+
+function compute(row) {
+  const game = gameOf(row);
+  if (row.source === null) return row;
+  const result = Checks.check(game, row.source, row.text, project?.glossary, project?.binding[3]);
+  Object.assign(row, result);
+  const broken = row.conflicts.length || row.errors.some(e => e !== "empty");
+  row.bucket = broken ? "blocked" : row.decision === "deferred" ? "omitted" :
+    row.decision === "approved" && !row.errors.length ? "ready" : "review";
+  row.preview = Checks.preview(game, row.text);
+  row.source_preview = Checks.preview(game, row.source);
+  return row;
+}
+function restoreDemo(reset=false) {
+  let cache = {};
+  try {
+    if (!reset && persistent) cache = JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+  } catch { persistent = false; }
+  samples = SAMPLES.map(item => {
+    const data = cache?.rows?.[item.uid], signature = JSON.stringify(item);
+    const safe = data && data.signature === signature && typeof data.text === "string" && data.text.length <= 100000;
+    const text = safe ? data.text : item.draft || item.old;
+    const decision = safe && data.approved === text && data.source === item.source ? "approved" :
+      safe && data.deferred ? "deferred" : "pending";
+    const row = {...item, signature, text, decision, conflicts: [], undo: [], change: Checks.compare(item.previous, item.source)};
+    compute(row);
+    if (row.errors.length && row.decision === "approved") row.decision = "pending";
+    return row;
+  });
+  selected = samples.some(r => r.uid === cache.selected) ? cache.selected : samples[0].uid;
+  if (!project) saveDemo();
+}
+function saveDemo() {
+  if (project || !persistent) return;
+  try {
+    const entries = samples.map(r => [r.uid, {signature: r.signature, source: r.source, text: r.text,
+      approved: isReady(r) ? r.text : null, deferred: r.decision === "deferred"}]);
+    localStorage.setItem(storageKey, JSON.stringify({selected, rows: Object.fromEntries(entries)}));
+  } catch { persistent = false; }
+}
+function toast(message) {
+  const el = $("#toast");
+  el.textContent = message;
+  el.hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => { el.hidden = true; }, 3600);
+}
+function modal(title, html, footer = "", fn=null) {
+  modalAction = fn;
+  sheet.innerHTML = `<div class="dialog-head"><h2 id="sheet-title">${esc(title)}</h2>
+    ${iconButton("close","close",t("close"))}</div><div class="dialog-body">${html}
+    <p class="issue error" id="dialog-error" role="alert" hidden></p></div>
+    ${footer ? `<div class="dialog-foot">${footer}</div>` : ""}`;
+  if (!sheet.open) sheet.showModal();
+  $(".dialog-body").scrollTop = 0;
+}
+function ask(title, note, fn, yes=t("yes")) {
+  modal(title, `<p class="question">${esc(note)}</p>`,
+    button("close",t("modalCancel")) + button("yes",yes,"check","primary"), async action => {
+      if (action === "yes") { sheet.close(); await fn(); }
+    });
+}
+function diff(a, b, mode) {
+  if (typeof a !== "string" || typeof b !== "string" || a === b) return esc(mode === "old" ? a : b);
+  const tokens = str => str.match(/\{\{[^{}]+\}\}|\{[^{}]+\}|%(?:\d+\$)?s|[A-Za-zÀ-ž]+|\d+(?:\.\d+)?|\s+|./gu) || [];
+  const left = tokens(a), right = tokens(b);
+  let start = 0, end = 0;
+  while (start < Math.min(left.length, right.length) && left[start] === right[start]) start++;
+  while (end < Math.min(left.length, right.length)-start && left.at(-1-end) === right.at(-1-end)) end++;
+  const parts = mode === "old" ? left : right;
+  const mid = parts.slice(start,parts.length-end).join("");
+  return esc(parts.slice(0,start).join("")) + (mid ? `<mark class="${mode}">${esc(mid)}</mark>` : "")
+    + esc(parts.slice(parts.length-end).join(""));
+}
+function badge(row) {
+  const status = statusOf(row);
+  const name = status === "ready" ? "ok" : row.bucket === "blocked" ? "alert" : "clock";
+  return `<span class="badge ${status}">${icon(name,14)}${esc(t(status))}</span>`;
+}
+function matches(row) {
+  if (filter !== "all" && !(filter === "pending" ? todos(row) : filter === "missing" ?
+      row.source !== null && !row.text.trim() : filter === "conflict" ? row.conflicts.length :
+      row.bucket === filter || row.change === filter)) return false;
+  const q = query.trim().toLowerCase();
+  return !q || [row.key, row.source, row.previous, row.old, row.text, row.scope, titleOf(row), t(gameOf(row))]
+    .some(s => typeof s === "string" && s.toLowerCase().includes(q));
+}
+function renderList(follow=false) {
+  const list = $("#queue");
+  const visible = rows().filter(matches);
+  const pages = Math.ceil(visible.length/pageSize);
+  if (follow) queuePage = Math.floor(visible.findIndex(r=>r.uid===selected)/pageSize);
+  queuePage = Math.max(0, Math.min(queuePage,pages-1));
+  const oldScroll = list.scrollTop;
+  const pager = $("#pager");
+  pager.hidden=pages<=1;
+  pager.innerHTML = pages<=1 ? "" :
+    iconButton("queue-back","back",t("pageBack"),queuePage===0)+
+    `<span>${queuePage+1} / ${pages} · ${visible.length}</span>`+
+    iconButton("queue-next","next",t("pageNext"),queuePage===pages-1);
+  list.innerHTML = visible.slice(queuePage*pageSize,(queuePage+1)*pageSize).map(row => {
+    const id = row.uid;
+    const symbol = ({fee:"tent", cost:"coin", letter:"letter", roles:"swords", noon:"clock"})[id] || "lines";
+    const active = selected === id;
+    return `<button class="task ${active ? "active" : ""}" data-go="${id}" aria-current="${active}">
+        ${project ? "" : `<span class="tile ${id}">${icon(symbol,20)}</span>`}
+        <span class="task-desc"><b>${esc(titleOf(row))}</b><span>${esc(project ? t(row.change) + " · " + row.scope : t(gameOf(row)))}</span></span>
+        <span class="task-state ${row.bucket}" title="${esc(t(statusOf(row)))}" aria-label="${esc(t(statusOf(row)))}">
+        ${icon(isReady(row) ? "ok" : row.bucket === "blocked" ? "alert" : "clock",15)}</span>
+      </button>`;
+  }).join("") || `<div class="empty">${icon("search",25)}<p>${t("none")}</p>${button("clear", t("clear"),"","outline")}</div>`;
+  list.scrollTop = oldScroll;
+  $("#progress").textContent = rows().filter(isReady).length + " / " + rows().filter(r=>r.source !== null).length;
+  $("#filter").value = filter;
+}
+
+function shell() {
+  showcase?.followSelection();
+  // Notices describe the previous view and must not be attributed to another entry.
+  clearTimeout(timer);
+  $("#toast").hidden = true;
+  const row = current();
+  const kinds = project ? ["all","pending","ready","changed","missing","added","blocked","conflict","omitted","removed","orphan","unchanged","unknown"] :
+    ["all","pending","ready","blocked"];
+  app.innerHTML = `<header class="top">
+    <div class="brand">${Art.logo()}<strong>ModLocal</strong><span>${t("product")}</span></div>
+    <div class="top-tools">${localAPI?.toolbar() || showcase?.menu("wide") || ""}
+      <label class="language">${icon("globe",16)}<select id="lang" aria-label="Language / 界面语言">
+      ${LANGS.map((s,i)=> `<option value="${i}" ${i===lang?"selected":""}>${s}</option>`).join("")}</select>${icon("drop",13)}</label>
+      ${project ? "" : button("reset",t("reset"),"restore","quiet reset")}
+    </div></header>
+    <div class="workspace">
+      <div class="veil" data-act="drawer"></div>
+      <aside class="side" aria-label="${t(project?"todo":"tasks")}">
+        <div class="side-head"><h2>${t(project?"todo":"tasks")}</h2><span id="progress"></span>
+          <div class="mobile">${iconButton("drawer","close",t("close"))}</div></div>
+        <div class="list-tools">
+          <label class="search">${icon("search",16)}<input id="query" type="search" autocomplete="off" value="${esc(query)}" placeholder="${t("search")}" aria-label="${t("search")}"></label>
+          <label class="filter" title="${esc(t("filter"))}">${icon("filter",17)}<select id="filter" aria-label="${t("filter")}">
+          ${kinds.map(type=>`<option value="${type}">${t(type)}</option>`).join("")}</select></label>
+        </div>
+        <div id="active-filter"></div>
+        <nav id="queue"></nav>
+        <div id="pager" hidden></div>
+        <div class="side-bottom">${project ? localAPI.side() :
+          `<p class="demo-note">${icon("shield",16)}<span>${t("sampleNote")}</span></p>`}
+          ${button("shortcuts", t("shortcut"),"key","quiet shortcuts")}
+        </div>
+      </aside>
+      <main class="main" id="main">
+        <div class="document">
+          <div class="mobile mobile-nav">${button("drawer",t(project?"todo":"tasks"),"menu","outline")}
+          ${showcase?.menu("narrow") || ""}
+          ${project ? "" : iconButton("reset","restore",t("reset"))}</div>
+          ${row ? `<div class="crumb">
+           <span>${esc(t(gameOf(row)))}</span> <i>/</i> <span>${esc(project?.mod || row.mod)}</span>
+           <span class="version">${esc(versions(row))}</span>
+          </div>
+          <div class="main-head"><div class="title"><h1>${esc(titleOf(row))}</h1><span id="badge"></span></div>
+            <div id="counter"></div></div>
+          <div class="panes">
+            <section class="editor panel">
+              <div class="panel-title"><h2>${icon("compare",19)}${t("compare")}</h2>
+                ${project ? `<span class="sub-status">${t(row.change)}</span>` : `<code>${esc(row.key)}</code>`}</div>
+              <div class="compare">
+                <div class="source-line previous"><span>${t("before")}</span><p>${typeof row.previous === "string" ?
+                  diff(row.previous,row.source,"old") : t(row.change==="added"?"added":"unknown")}</p></div>
+                <div class="source-line current"><span>${t("after")}</span><p>${row.source === null ?
+                  t(row.change) : diff(row.previous,row.source,"new")}</p></div>
+                <div class="source-line old-translation"><span>${t("old")}</span><p>${esc(row.old || "—")}</p></div>
+              </div>
+              ${project ? localAPI.provenance(row) : ""}
+              <div class="edit-wrap">
+                <div class="edit-title"><label for="translated">${icon("edit",17)}${t("edit")}</label>
+                  <span id="edit-tools"></span></div>
+                <textarea id="translated" rows="3" spellcheck="false" autocomplete="off" maxlength="100000"
+                  placeholder="${esc(t("placeholder"))}" aria-describedby="issue" ${available(row)?"":"disabled"}></textarea>
+                <div id="issue" role="status"></div>
+                <div id="suggestion"></div>
+              </div>
+              <div class="actions" id="actions"></div>
+            </section>
+            <aside class="player-area">
+              <div class="scene">
+                <div class="scene-top">${Art.scene(gameOf(row), !project && row.uid === "noon")}<span class="player-label">${icon("eye",15)}${t("preview")}</span></div>
+                <div id="scene-text"></div>
+              </div>
+              <div class="preview-note" id="preview-note"></div>
+              <div class="detail" id="detail"></div>
+            </aside>
+          </div>
+          <footer><span id="storage"></span><span>${project ? t("artwork") : t("exportHint")}</span></footer>` :
+          `<div class="empty">${t("none")}</div>`}
+        </div>
+      </main>
+    </div>`;
+  if (row) {
+    $("#translated").value = row.text;
+    refresh();
+  }
+  renderList(true);
+  applyFilter();
+  setDrawer(drawer);
+}
+function applyFilter() {
+  $("#active-filter").innerHTML = filter === "all" ? "" :
+    button("clear",t(filter),"close","quiet filter-tag");
+  $(".filter").classList.toggle("selected", filter !== "all");
+}
+function message(code) {
+  const [name, ...details] = code.split(":");
+  const key = name === "missing" ? "lost" : name === "number" ? "numbers" : name;
+  if (key === "term") return t(key, details.join(":") + " → " + (project?.glossary[details.join(":")] || []).join(" / "));
+  return t(key, details.join(":"));
+}
+function info(row) {
+  const ready = isReady(row);
+  const errors = row.errors.length ? row.errors : [];
+  const warnings = row.warnings;
+  const numbers = Checks.numbers(row.source || "");
+  const written = Checks.numbers(row.text);
+  let mood = ready ? "ok" : errors.length ? "error" : warnings.length ? "warn" : "ok";
+  let content = [...errors, ...warnings].map(message).join(" · ");
+  if (row.conflicts.length) { content = t("conflictsHelp"); mood = "error"; }
+  else if (row.source === null) { content = t("excluded"); mood = "neutral"; }
+  else if (ready) {
+    if (warnings.length) { mood="warn"; content=t("ready")+" · "+content; }
+    else content = t(!project && row.old && row.old === row.text ? "keptLine" : "readyLine");
+  }
+  else if (row.decision === "deferred") { content = t("deferred"); mood = "neutral"; }
+  else if (!project && row.uid === "noon" && row.text === row.old && !content) {
+    content = t("meetingAsk"); mood = "neutral";
+  }
+  else if (row.uid === "fee" && !errors.length && warnings.includes("number") && written.length === 1)
+    content = t("feeTip",numbers[0],written[0]);
+  else if (!row.text.trim()) { content = t("empty"); mood = "neutral"; }
+  $("#issue").className = "issue " + mood;
+  $("#issue").innerHTML = icon(({ok:"ok",neutral:"info"})[mood] || "alert",16) +
+    `<span>${esc(content || t("reviewLine"))}</span>`;
+  $("#translated").setAttribute("aria-invalid", errors.length && row.text ? "true" : "false");
+}
+function preview(row) {
+  const game = gameOf(row), isDemo = !project;
+  const names = game === "minecraft" && /%(?:\d+\$)?s/.test(row.source || "");
+  const lines = names ? `<div class="meaning"><span>${t("prior")}</span><p>${esc(row.source_preview)}</p></div>` : "";
+  $("#scene-text").innerHTML = `${lines}<span class="live"><i></i>${t("live")}</span>
+    <p class="preview-text" id="preview" dir="auto">${esc(row.preview || "—")}</p>`;
+  const note = (isDemo && ({
+    cost: row.text.includes("{COST}") ? "costTip" : "noPrice", letter:"letterTip",
+    roles: isReady(row) ? "rolesTip" : "rolesAsk",
+    noon: isReady(row) ? "meetingNote" : ""
+  })[row.uid]) || (names?"roleReview":"");
+  $("#preview-note").innerHTML = note ? `${icon("info",16)}<span>${esc(t(note))}</span>` : "";
+  const line = (label, text, ok) => `<div class="check-line"><span>${esc(label)}</span>
+     <b class="${ok === true?"ok":ok===false?"error":""}">${esc(text)}</b></div>`;
+  const nums = Checks.numbers(String(row.previous)), currentNums = Checks.numbers(row.source || "");
+  const change = row.change === "changed" && nums.length===1 && currentNums.length===1 && nums[0] !== currentNums[0]
+    ? nums[0] + " → " + currentNums[0] : t(row.change);
+  const reason = row.source === null ? "—" : row.conflicts.length ? t("conflict") :
+    !row.text.trim() ? t("missing") : row.errors.length ? t("blocked") : t("valid");
+  $("#detail").innerHTML = line(t("changeLabel"),change) +
+    line(t("check"),reason,row.source === null ? undefined : !row.errors.length && !row.conflicts.length) +
+    line(t("human"), t(isReady(row) ? "ready" : row.decision === "deferred" ? "deferred" :
+      row.source === null ? "omitted" : "pending"), isReady(row) || undefined) +
+    (isDemo ? `<small>${esc(t("artwork"))}</small>` : "");
+}
+function nextAction(row) {
+  if (project && isReady(row) && rows().some(todos)) return ["next",t("nextReview"),"right"];
+  if (isReady(row)) return project ? ["export",t("export"),"download"] :
+    ["download",t("download", row.game==="bannerlord"?"XML":"JSON"),"download"];
+  if (!project && row.uid === "fee" && row.text === row.old)
+    return ["example",t("applyFee",Checks.numbers(row.source)[0]),"edit"];
+  if (!project && row.uid === "roles" && row.text === row.old)
+    return ["example",t("fixRoles"),"compare"];
+  if (!project && row.uid === "noon" && row.text === row.old)
+    return ["revise",t("revise"),"edit"];
+  if (!project && row.example && row.errors.length && row.text !== row.example)
+    return ["example",t(["cost","letter"].includes(row.uid) ? "fixToken":"example"),"restore"];
+  return ["approve",t("confirm"),"check",!!row.errors.length || !available(row)];
+}
+function refresh() {
+  const row = current(), ready = isReady(row);
+  $("#badge").innerHTML = badge(row);
+  const total = project ? rows().filter(r => r.source !== null) : [row];
+  const translated = total.filter(r => r.text.trim()).length;
+  const remaining = total.filter(todos).length;
+  const likelyChinese = (!project || project.binding[3]==="简体中文") &&
+    total.every(r=>!r.text.trim() || /[\u3400-\u9fff]/.test(r.text));
+  $("#counter").textContent = t(likelyChinese ? "count" : "counted",
+    translated, total.length, remaining);
+  const canUndo = project ? row.can_undo || row.dirty : row.undo.length;
+  $("#edit-tools").innerHTML = button("undo",t("undo"),"undo","quiet mini",!canUndo) +
+    (!project && !row.errors.length && row.text !== (row.draft || row.old) ? button("restore",t("restore"),"restore","quiet mini"):"");
+  info(row);
+  preview(row);
+  $("#suggestion").innerHTML = project ? localAPI.suggestion(row) :
+    row.uid === "cost" && !ready && row.text.includes("{COST}") ? button("break",t("deleteToken"),"","quiet mini link") : "";
+  const [id,label,symbol,disabled] = nextAction(row);
+  const choice = !project && !ready && row.text === row.old && ["roles","noon"].includes(row.uid);
+  let secondary = "";
+  if (ready || !available(row)) {
+    if (!project && rows().every(isReady)) {
+      if (showcase) secondary = button("materials",t("results"),"book","plain");
+    } else if (id !== "next") secondary = button("next", t("next"), "next", "plain",rows().length<2);
+  }
+  else {
+    if (row.decision !== "deferred") secondary += button("defer",t("ignore"),"","quiet");
+    if (row.old && !Checks.check(gameOf(row),row.source,row.old).errors.length)
+      secondary += button("keep",t("keep"),"","outline");
+  }
+  $("#actions").classList.toggle("choice",choice);
+  $("#actions").innerHTML = secondary + (available(row) ?
+    button(id,label,choice ? "" : symbol,choice ? "outline" : "primary",disabled) : "");
+  $("#storage").innerHTML = icon("shield",15) + esc(project ?
+    (row.dirty ? t("saving") : t("saved")) : (persistent ? t("saved") : t("memory")));
+  localAPI?.progress();
+}
+
+function download(row) {
+  if (project || !isReady(row) || Checks.check(row.game,row.source,row.text).errors.length)
+    throw new Error(t("renderError"));
+  let text, file, type;
+  if (row.game === "bannerlord") {
+    file = row.caption ? row.uid+".xml" : "std_module_strings_xml.xml";
+    type = "application/xml";
+    const xml = new DOMParser().parseFromString(
+      '<base type="string"><tags><tag language="简体中文"/></tags><strings><string/></strings></base>',type);
+    const entry = xml.querySelector("string");
+    entry.setAttribute("id",row.key);
+    entry.setAttribute("text",row.text);
+    text = '<?xml version="1.0" encoding="utf-8"?>\n' + new XMLSerializer().serializeToString(xml) + "\n";
+    const parsed = new DOMParser().parseFromString(text,type).querySelector("base > strings > string");
+    if (!parsed || parsed.getAttribute("id") !== row.key || parsed.getAttribute("text") !== row.text)
+      throw new Error(t("renderError"));
+  } else {
+    type = "application/json";
+    file = row.game === "stardew" ? "zh.json" : "zh_cn.json";
+    text = JSON.stringify({[row.key]: row.text}, null, 2) + "\n";
+    if (JSON.parse(text)[row.key] !== row.text) throw new Error(t("renderError"));
+  }
+  const url = URL.createObjectURL(new Blob([text],{type:type+";charset=utf-8"}));
+  const a = document.createElement("a");
+  a.download = file;
+  a.href = url;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  toast(t("downloaded",file));
+}
+function setDrawer(open) {
+  drawer = open;
+  app.classList.toggle("drawer", open);
+  if (matchMedia("(max-width: 760px)").matches && $(".side"))
+    $(".side").inert = !open;
+  else if ($(".side")) $(".side").inert = false;
+}
+function focusSearch() {
+  if (matchMedia("(max-width: 760px)").matches) setDrawer(true);
+  $("#query").focus();
+}
+function selectRow(uid) {
+  if (!rows().some(r=>r.uid===uid)) return;
+  const scroll = $("#queue")?.scrollTop || 0;
+  selected = uid;
+  drawer = false;
+  saveDemo();
+  shell();
+  $("#queue").scrollTop = scroll;
+  const active = $(".task.active");
+  if (active) {
+    const box = active.getBoundingClientRect(), parent = $("#queue").getBoundingClientRect();
+    if (box.top < parent.top || box.bottom > parent.bottom) active.scrollIntoView({block:"nearest"});
+  }
+  window.scrollTo(0,0);
+  $("#announcer").textContent = titleOf(current());
+}
+function move(amount, reviewOnly=false) {
+  const list = rows().filter(matches);
+  const currentIndex = list.findIndex(r => r.uid === selected);
+  const ordered = [...list.slice(currentIndex+1), ...list.slice(0,currentIndex+1)];
+  const next = reviewOnly && ordered.find(r => todos(r) && r.decision !== "deferred" && r.uid !== selected);
+  if (next) selectRow(next.uid);
+  else if (reviewOnly && project && rows().some(r => todos(r) && r.uid !== selected)) {
+    filter="all"; query=""; selectRow(rows().find(r=>todos(r) && r.uid!==selected).uid);
+  }
+  else if (list.length) selectRow(list[(currentIndex+amount+list.length)%list.length].uid);
+}
+function changeDemo(kind,text) {
+  const row = current();
+  if (kind === "undo") {
+    const previous = row.undo.pop();
+    if (!previous) return;
+    Object.assign(row,previous);
+  } else {
+    if (!row.typing || kind !== "typing") {
+      row.undo.push({text:row.text,decision:row.decision});
+      if (row.undo.length>30) row.undo.shift();
+    }
+    row.text = text ?? row.text;
+    row.decision = ["approve","keep"].includes(kind) ? "approved" : kind === "defer" ? "deferred" : "pending";
+  }
+  row.typing = kind === "typing";
+  compute(row);
+  if (kind !== "typing") $("#translated").value = row.text;
+  saveDemo();
+  refresh();
+  renderList();
+}
+async function act(kind) {
+  const row = current();
+  if (kind === "close") { sheet.close(); return; }
+  if (sheet.open) return modalAction?.(kind);
+  if (kind === "drawer") return setDrawer(!drawer);
+  if (kind === "materials") return showcase?.open();
+  if (kind === "revise" && !project) {
+    $("#translated").focus();
+    $("#translated").select();
+    return;
+  }
+  if (kind==="queue-back" || kind==="queue-next") {
+    queuePage+=kind==="queue-back"?-1:1;
+    renderList(); $("#queue").scrollTop=0;
+    $(".task")?.focus();
+    return;
+  }
+  if (kind === "clear") {
+    query = ""; filter = "all"; $("#query").value = ""; applyFilter(); renderList(true); return;
+  }
+  if (kind === "shortcuts") {
+    const shortcuts = [["/", "searchKey"], ["Alt + ↑ / ↓","move"],["Ctrl + ↵","confirm"],["Ctrl + Z","undo"],["Esc","close"]];
+    modal(t("shortcut"),shortcuts.map(([keys,label])=>`<div class="key-row"><span>${t(label)}</span><kbd>${keys}</kbd></div>`).join(""));
+    return;
+  }
+  if (kind === "reset" && !project) return ask(t("reset"),t("resetAsk"),()=>{
+    query=""; filter="all"; restoreDemo(true); shell(); window.scrollTo(0,0);
+  });
+  if (kind === "download") return download(row);
+  if (kind === "next") return move(1,true);
+  if (kind === "down") return move(1);
+  if (kind === "previous") return move(-1);
+  if (kind === "example" && !project) return changeDemo("edit",row.example);
+  if (kind === "break" && !project) return changeDemo("edit",row.text.replace("{COST}",""));
+  if (kind === "restore" && !project) return changeDemo("edit",row.draft || row.old);
+  if (kind === "approve" || kind === "keep") {
+    const text = kind === "keep" ? row.old : row.text;
+    const result = Checks.check(gameOf(row), row.source, text, project?.glossary, project?.binding[3]);
+    if (!available(row) || result.errors.length) return;
+    const apply = async () => {
+      if (project) await localAPI.decide(kind, text);
+      else changeDemo(kind, text);
+      $("#announcer").textContent = t("readyLine");
+    };
+    if (result.warnings.length)
+      return ask(t("confirm"),result.warnings.map(message).join(" · ")+"\n"+t("warningAsk"),apply);
+    return apply();
+  }
+  if (kind === "undo" || kind === "defer") {
+    if (project) await localAPI.decide(kind);
+    else changeDemo(kind);
+    if (kind === "defer") move(1,true);
+    return;
+  }
+  return localAPI?.action(kind);
+}
+async function perform(fn) {
+  if (busy) return;
+  try {
+    busy = true;
+    if (sheet.open && $("#dialog-error")) $("#dialog-error").hidden=true;
+    await fn();
+  } catch(error) {
+    const el = sheet.open && $("#dialog-error");
+    if (el) {el.hidden = false; el.textContent = error.message; el.scrollIntoView({block:"nearest"});}
+    else toast(error.message);
+  } finally { busy = false; }
+}
+function start() {
+  try {
+    const index = Number(localStorage.getItem("modlocal.lang"));
+    if (persistent && LANGS[index]) lang=index;
+  } catch { persistent=false; }
+  document.documentElement.lang = HTML_LANG[lang];
+  restoreDemo();
+  showcase?.openTask();
+  shell();
+  document.addEventListener("click", event => {
+    const target = event.target.closest("[data-act],[data-go]");
+    if (!target || target.disabled) return;
+    perform(async () => {
+      const {go, act:kind} = target.dataset;
+      if (project && !sheet.open && kind !== "undo") await localAPI.flush();
+      if (go) selectRow(go);
+      else await act(kind);
+    });
+  });
+  document.addEventListener("input", event=>{
+    const target = event.target;
+    if (target.id === "query") { query=target.value; queuePage=0; renderList(); $("#queue").scrollTop=0; }
+    else if (target.id === "translated") {
+      if (project) localAPI.edit(target.value);
+      else changeDemo("typing",target.value);
+    } else localAPI?.input(target);
+  });
+  document.addEventListener("focusout", event=>{
+    if (event.target.id === "translated" && !project && current()) current().typing = false;
+  });
+  document.addEventListener("change",event=>{
+    const target=event.target;
+    if (target.id === "lang") {
+      lang=Number(target.value);
+      document.documentElement.lang=HTML_LANG[lang];
+      try {if (persistent) localStorage.setItem("modlocal.lang",String(lang));} catch {persistent=false;}
+      shell();
+    } else if (target.id === "filter") {
+      filter=target.value; queuePage=0; renderList(); applyFilter(); $("#queue").scrollTop=0;
+    } else localAPI?.change(target);
+  });
+  document.addEventListener("keydown",event=>{
+    if (event.isComposing || sheet.open) return;
+    const writing = ["INPUT","TEXTAREA","SELECT"].includes(event.target.tagName);
+    if (event.key === "Escape" && drawer) return setDrawer(false);
+    if (event.key==="/" && !writing) {event.preventDefault(); focusSearch(); return;}
+    let command;
+    if (event.altKey && ["ArrowUp","ArrowDown"].includes(event.key)) command = event.key === "ArrowUp"?"previous":"down";
+    if (event.ctrlKey || event.metaKey) {
+      if (event.key==="Enter" && current() && !isReady(current())) command="approve";
+      if (event.key.toLowerCase()==="z" && !writing) command="undo";
+    }
+    if (command) {
+      event.preventDefault();
+      perform(async()=>{ if (project && command!=="undo") await localAPI.flush(); await act(command); });
+    }
+  });
+  matchMedia("(max-width: 760px)").addEventListener("change",()=>setDrawer(false));
+  if (localAPI) perform(()=>localAPI.resume());
+}
+
+start();
+  </script>
 </body>
 </html>
