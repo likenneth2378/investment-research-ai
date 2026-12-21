@@ -1,33 +1,33 @@
-# 游戏模组本地化工具 · ModLocal
+# ModLocal · 模组汉化更新助手
 
-**旧译通顺，游戏更新以后却少了一个数字。**
+**汉化覆盖 100%，招募费却写错了。** 模组更新后，招募一名斥候要花 300 金币，旧译仍显示 100。维护者手里的中文一句没少，玩家却会看到错误的价格。
 
-[下载离线交互演示（ZIP）](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/modlocal/ModLocal.zip)　·　[查看演示源码](ModLocal.html)　·　[全部作品](../README.md)
+**[在线体验，无需登录](https://modlocal.likenn2378.chatgpt.site/)**　·　[一页产品案例](ModLocal-case.pdf)　·　[查看评测样本](https://modlocal.likenn2378.chatgpt.site/Evaluation.html)　·　[下载离线包](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/modlocal/ModLocal.zip)　·　[全部作品](../README.md)
 
-解压后，用浏览器打开 ModLocal.html。虚构的“渡口驿站”有四条文本，更新后两条能复用，一条改了，一条是新增的。试着在「货运任务」中直接确认旧译文。
+[![ModLocal 实际演示界面。招募费从 100 调为 300，待复核的中文仍是旧价格。](ModLocal.png)](https://modlocal.likenn2378.chatgpt.site/)
 
-| 货运任务 `ferry.cargo` | 文本 |
+## 三次判断
+
+| 直接进入任务 | 试试看 |
 | --- | --- |
-| 旧版原文 | Deliver the crates to {PORT}. |
-| 新版原文 | Deliver **{COUNT}** crates to {PORT}. |
-| 旧译文 | 把木箱送到{PORT}。 |
-| 一种可用的改法 | 把 **{COUNT}** 箱货送到{PORT}。 |
+| [斥候招募费改了](https://modlocal.likenn2378.chatgpt.site/#fee) | 把 100 改成 300，看看玩家会读到什么。确认后下载 XML，检查文件里的价格。 |
+| [约在几点见？](https://modlocal.likenn2378.chatgpt.site/#noon) | “Meet at noon.” 改成 “Meet at midday.”，你会怎样处理「中午见。」？ |
+| [谁击败了谁？](https://modlocal.likenn2378.chatgpt.site/#roles) | 两个变量都在，格式检查也通过了。把小岚和阿川的名字代进去，谁才是赢家？ |
 
-游戏运行时会把 `{COUNT}` 换成箱数。同一个文本编号，原文发生了变化，继续沿用旧译就会漏掉任务数量。
+另有两道变量题。删掉动态价格里的 `{COST}`，或修复农场来信里的 `{{name}}`，就能看到哪些错误会阻止下载。
 
-在「船票结算」里可以交换两个变量的顺序再校验。中英文语序不同，只要每个变量的名字和出现次数一致，就能通过这项检查。把“支付”改成“收到”也能通过，译文的意思仍要由人判断。
+## 哪些决定留给译者
 
-## 从案例到实际工具
+在 46 道预先标注的原创题里，有 15 处原文变化。**4 条旧译仍然准确。** 其余 11 条需要修改，规则提示了其中 8 条，漏掉两次人物关系颠倒和一次语气变化。[逐条查看原文、旧译和提示](https://modlocal.likenn2378.chatgpt.site/Evaluation.html)
 
-面向《骑马与砍杀 2》模组的本地原型采用以下流程。
+因此，工作台把原文变化列入复核，允许保留、修改或暂缓。只有用户选中的缺译或变更项才可以请求 AI 建议，采用前需人工确认。个人负责场景定义、功能取舍与验收标准，Codex 协助开发与测试。
 
-1. 按本地化编号对照语言资源，找出缺译项。原文未变时复用同一目标语言下已校验的译文。
-2. 用户选好条目并确认后，再交给翻译模型。把模型调用留给需要翻译的文本。
-3. 检查占位符和 XML 结构，允许重试或人工处理。可试导出独立语言包，保留原模组文件。跨模组、跨版本兼容性仍需实测。
+网页使用五道原创题、预置译文和自制插图，不调用翻译模型，不读取游戏目录。每次下载一条 XML 或 JSON 供核对，无法直接安装。已完成三种游戏的文件级验证，尚未验证游戏内加载、真实模型质量或真人效率。
 
-本页公开的是一份独立制作的交互小样，使用原创模拟数据。它只演示版本差异、译文复用和变量校验。它不访问本机游戏文件、不请求模型，也不导出语言包。
+若网络受限，可[下载离线包](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/modlocal/ModLocal.zip)，解压后用浏览器打开 `ModLocal.html`。包内附有一页案例和可筛选的评测报告。
 
 ---
 
-**ModLocal · Game mod localisation**  
-A game update added a quantity to an existing line. See why the old translation now hides part of the task. [Download the offline example](https://github.com/likenneth2378/investment-research-ai/raw/refs/heads/main/docs/projects/modlocal/ModLocal.zip) and unzip it. Open ModLocal.html in a browser. This Chinese-language demo uses four synthetic strings. It runs without game files or a translation service.
+**ModLocal · Game localisation review**
+
+A scout now costs 300 gold, but the translation still says 100. [Open the interactive demo](https://modlocal.likenn2378.chatgpt.site/) and select English at the top right. Compare revisions, decide which Chinese lines to keep, preview them and download an XML or JSON file. All five examples use fictional text and preset translations. No game, login or API key required.

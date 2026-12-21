@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ModLocal · 原文改了，旧译就错了吗？</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:#1c3031;--teal:#0d634d;--gray:#556965;--rule:#dbe5e0}
+body{background:#f6f8f7;margin:0;font-size:16px;line-height:1.7}
+main,header{max-width:1020px;margin:auto;padding:0 28px}
+header{height:75px;display:flex;gap:20px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:21px;letter-spacing:-.7px}
+header small,.muted,footer{color:var(--gray)}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,34px);line-height:1.4;letter-spacing:-.6px;margin:31px 0 9px}
+h2{font-size:22px;margin:32px 0 5px;letter-spacing:-.5px}
+h2 small{color:var(--gray);font-size:13px;font-weight:400;padding-left:7px}
+.lead{font-size:16px;color:#395451}
+.scale{display:flex;gap:4px;margin:22px 0 9px}
+.scale i{flex:1;height:10px;border-radius:2px}
+.kept{background:#16755c}.signaled{background:#496b93}.missed{background:#b95528}
+.summary{display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px;font-size:15px;font-weight:600;color:#253f3c}
+.summary b{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:3px}
+.finding{margin:19px 0 5px;padding:12px 17px;border-left:3px solid var(--teal);background:#e9f3ed;font-size:15px}
+.notes{margin-top:32px;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.notes details:last-child{border:none}
+.notes summary{grid-template-columns:minmax(0,1fr) 12px;font-size:16px;font-weight:600}
+.notes section{padding:15px 19px 18px;color:#324d49;font-size:15px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 12px}
+button,select{font:inherit;font-size:14px;background:#fff;color:#324e4b;line-height:1.5;border-radius:7px;border:1px solid #cadad3;min-height:37px;padding:6px 11px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white;font-weight:650}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #47a388;outline-offset:2px}
+#cohort{margin-left:auto}
+.row{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+#count{white-space:nowrap;font-weight:600;color:var(--teal);font-size:14px}
+details{background:white;border-bottom:1px solid var(--rule)}
+summary{display:grid;grid-template-columns:115px 121px 1fr 83px 13px;align-items:center;gap:8px;padding:14px 17px;cursor:pointer;list-style:none;color:#1d3434;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:6px;height:6px;border-bottom:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);position:relative;bottom:2px}
+summary:hover,details[open]>summary{background:#f2faf5}
+details[open]>summary:after{transform:rotate(225deg);bottom:-2px}
+#records{border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+#records details:last-child{border:0}
+[hidden]{display:none!important}
+summary strong,dd{overflow-wrap:anywhere;min-width:0}
+.game,.id{font-size:13px;color:var(--gray)}
+.tag{font-size:12px;justify-self:end;color:var(--gray);font-weight:600;padding:2px 7px;margin-right:5px}
+.ok{color:var(--teal)}.flag{color:#9f441b}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:18px 19px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 19px;align-content:start;margin:0;font-size:14px}
+dt{color:var(--gray)}dd{margin:0;white-space:pre-line}
+.explain{font-size:14px;border-left:3px solid #65a788;padding-left:12px;margin:1px 19px 20px;line-height:1.6}
+#empty{padding:26px;background:#fff;text-align:center}
+.scroll{overflow:auto;background:white;border-radius:10px;border:1px solid var(--rule);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:10px 12px;border-bottom:1px solid var(--rule)}
+tr>:nth-child(-n+2){text-align:left}
+thead,tfoot{background:#edf5f1;color:#1a5949}
+tfoot td{font-weight:bold}tfoot *{border-bottom:none}
+p+p{margin-top:8px}.muted{font-size:14px}
+code{font-family:Consolas,monospace;overflow-wrap:anywhere;color:#184f45}
+footer{margin-top:30px;border-top:1px solid var(--rule);padding:20px 0 38px;font-size:13px}
+@media(max-width:980px){#cohort{margin-left:0}}
+@media(max-width:720px){
+main,header{padding:0 15px}header{height:61px;gap:7px}header small{font-size:11px}.brand{font-size:18px}.brand svg{width:25px}
+h1{margin-top:20px}h2{font-size:19px;margin-top:24px}.lead{font-size:15px}
+.two{grid-template-columns:1fr;gap:15px}.summary{align-items:flex-start;flex-direction:column;gap:4px;font-size:14px}.scale{gap:2px;margin-top:15px}.finding{margin-top:14px}.notes section{padding:14px}
+summary{grid-template-columns:1fr 85px 10px;gap:3px 7px;padding:13px}
+summary strong{grid-column:1/-1;grid-row:2}.game{display:none}.id{overflow-wrap:anywhere}
+.two{padding:15px}dl{gap:6px 12px}.toolbar{gap:6px}button,select{padding:5px 9px;font-size:13px}
+.explain{margin-left:15px}h2 small{display:none}
+}
+@media print{header,main{max-width:100%;padding:0}body{background:#fff}.toolbar{display:none}.scale,.summary{print-color-adjust:exact}details,table{break-inside:avoid}}
+</style>
+<header>
+<div class="brand"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#126652"/><path fill="#f7fff8" d="M7 26V9l11 8 11-8v17h-5V18l-6 5-6-5v8z"/><path fill="#e8c077" d="m14 9 4-3 4 3-4 3Z"/></svg>ModLocal</div>
+<small>评测摘要　/　原创样本</small>
+</header>
+<main>
+<h1>原文改了，旧译就错了吗？</h1>
+<p class="lead">46 道原创题里，15 条原文有变化。按事先标注的答案，4 条旧译可保留，11 条需要改。</p>
+<div class="scale" aria-hidden="true"><i class="kept"></i><i class="kept"></i><i class="kept"></i><i class="kept"></i><i class="signaled"></i><i class="signaled"></i><i class="signaled"></i><i class="signaled"></i><i class="signaled"></i><i class="signaled"></i><i class="signaled"></i><i class="signaled"></i><i class="missed"></i><i class="missed"></i><i class="missed"></i></div>
+<div class="summary">
+<span><b class="kept"></b>4 条可保留</span>
+<span><b class="signaled"></b>8 条需修改，规则有提示</span>
+<span><b class="missed"></b>3 条需修改，规则未提示</span>
+</div>
+<p class="finding">规则漏掉的 3 条都通过了格式检查。两条写反了人物关系，还有一条原文变成问句，中文仍是感叹句。</p>
+<div class="row"><h2>核对样本 <small>展开查看原文、旧译和判断依据</small></h2><span id="count" role="status"></span></div>
+<div class="toolbar" role="group" aria-label="筛选样本">
+<button data-filter="kept" aria-pressed="true">仍可保留</button><button data-filter="signaled">需要改，有提示</button><button data-filter="missed">漏提示</button>
+<button data-filter="alert">多提示</button><button data-filter="broken">格式阻断</button>
+<button data-filter="unknown">无历史</button><button data-filter="all">全部题目</button>
+<select id="cohort" aria-label="题组"><option value="">所有题组</option><option value="demo">原演示 4</option><option value="regression">回归 12</option><option value="new">新题 30</option></select>
+<select id="game" aria-label="游戏"><option value="">所有游戏</option><option value="bannerlord">骑砍 2</option><option value="stardew">星露谷</option><option value="minecraft">Minecraft Java</option></select>
+</div>
+<section id="records" aria-label="样本清单">
+<details data-id="s02" data-group="kept all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s02</span>
+    <span class="game">星露谷</span><strong>Meet at midday</strong>
+    <span class="tag ok">无须改译</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Meet at noon</dd><dt>新版原文</dt><dd>Meet at midday</dd><dt>已有译文</dt><dd>中午见</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div><p class="explain">noon 和 midday 在此都指中午。</p></details>
+<details data-id="fee" data-group="signaled all" data-set="demo" data-game="bannerlord">
+    <summary><span class="id">演示 · fee</span>
+    <span class="game">骑砍 2</span><strong>Pay 300 gold to hire a scout.</strong>
+    <span class="tag ">有提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Pay 100 gold to hire a scout.</dd><dt>新版原文</dt><dd>Pay 300 gold to hire a scout.</dd><dt>已有译文</dt><dd>花费100金币招募一名斥候。</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>数字不同</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div></details>
+<details data-id="cost" data-group="signaled broken all" data-set="demo" data-game="bannerlord">
+    <summary><span class="id">演示 · cost</span>
+    <span class="game">骑砍 2</span><strong>Pay {COST} gold to hire a scout.</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Pay 300 gold to hire a scout.</dd><dt>新版原文</dt><dd>Pay {COST} gold to hire a scout.</dd><dt>已有译文</dt><dd>花费300金币招募一名斥候。</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺少变量 {COST} · 数字不同</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div></details>
+<details data-id="letter" data-group="broken all" data-set="demo" data-game="stardew">
+    <summary><span class="id">演示 · letter</span>
+    <span class="game">星露谷</span><strong>Hello {{name}}!</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Hello {{name}}!</dd><dt>新版原文</dt><dd>Hello {{name}}!</dd><dt>已有译文</dt><dd>你好，{name}！</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>花括号不匹配 · 缺少变量 {{name}}</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="roles" data-group="missed all" data-set="demo" data-game="minecraft">
+    <summary><span class="id">演示 · roles</span>
+    <span class="game">Minecraft Java</span><strong>%1$s was defeated by %2$s</strong>
+    <span class="tag flag">漏提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>%1$s defeated %2$s</dd><dt>新版原文</dt><dd>%1$s was defeated by %2$s</dd><dt>已有译文</dt><dd>%1$s 击败了 %2$s</dd><dt>代入原文</dt><dd>小岚 was defeated by 阿川</dd><dt>代入旧译</dt><dd>小岚 击败了 阿川</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div><p class="explain">小岚是落败的一方，旧译却让小岚获胜。两个编号都没有丢。</p></details>
+<details data-id="player" data-group="broken all" data-set="regression" data-game="bannerlord">
+    <summary><span class="id">回归 · player</span>
+    <span class="game">骑砍 2</span><strong>Welcome, {PLAYER_NAME}!</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Welcome, {PLAYER_NAME}!</dd><dt>新版原文</dt><dd>Welcome, {PLAYER_NAME}!</dd><dt>已有译文</dt><dd>欢迎！</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺少变量 {PLAYER_NAME}</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="duplicate" data-group="broken unknown all" data-set="regression" data-game="bannerlord">
+    <summary><span class="id">回归 · duplicate</span>
+    <span class="game">骑砍 2</span><strong>{A} vs {A}</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>无历史</dd><dt>新版原文</dt><dd>{A} vs {A}</dd><dt>已有译文</dt><dd>{A}</dd></dl><dl><dt>变更结果</dt><dd>无历史</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺少变量 {A}</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="order" data-group="all" data-set="regression" data-game="bannerlord">
+    <summary><span class="id">回归 · order</span>
+    <span class="game">骑砍 2</span><strong>Give {ITEM} to {PERSON}</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Give {ITEM} to {PERSON}</dd><dt>新版原文</dt><dd>Give {ITEM} to {PERSON}</dd><dt>已有译文</dt><dd>给{PERSON}送去{ITEM}</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="drop" data-group="all" data-set="regression" data-game="bannerlord">
+    <summary><span class="id">回归 · drop</span>
+    <span class="game">骑砍 2</span><strong>Abandoned fort</strong>
+    <span class="tag ">已排除</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Abandoned fort</dd><dt>新版原文</dt><dd>本版已移除</dd><dt>已有译文</dt><dd>废弃的城堡</dd></dl><dl><dt>变更结果</dt><dd>移除</dd><dt>格式检查</dt><dd>无当前原文</dd><dt>实际提示</dt><dd>不适用</dd><dt>预设标注</dt><dd>无对错标注</dd></dl></div></details>
+<details data-id="squash" data-group="broken unknown all" data-set="regression" data-game="stardew">
+    <summary><span class="id">回归 · squash</span>
+    <span class="game">星露谷</span><strong>Dear {{friend}},</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>无历史</dd><dt>新版原文</dt><dd>Dear {{friend}},</dd><dt>已有译文</dt><dd>亲爱的 {friend}，</dd></dl><dl><dt>变更结果</dt><dd>无历史</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>花括号不匹配 · 缺少变量 {{friend}}</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="break" data-group="broken all" data-set="regression" data-game="stardew">
+    <summary><span class="id">回归 · break</span>
+    <span class="game">星露谷</span><strong>Sun
+Moon</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Sun
+Moon</dd><dt>新版原文</dt><dd>Sun
+Moon</dd><dt>已有译文</dt><dd>太阳和月亮</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>控制符或换行不匹配</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="pair" data-group="all" data-set="regression" data-game="stardew">
+    <summary><span class="id">回归 · pair</span>
+    <span class="game">星露谷</span><strong>Give {{gift}} to {{name}}</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Give {{gift}} to {{name}}</dd><dt>新版原文</dt><dd>Give {{gift}} to {{name}}</dd><dt>已有译文</dt><dd>给{{name}}送{{gift}}</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="empty" data-group="all" data-set="regression" data-game="stardew">
+    <summary><span class="id">回归 · empty</span>
+    <span class="game">星露谷</span><strong>Rain</strong>
+    <span class="tag ">有提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>旧版无此键</dd><dt>新版原文</dt><dd>Rain</dd><dt>已有译文</dt><dd>缺译</dd></dl><dl><dt>变更结果</dt><dd>新增</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺译</dd><dt>预设标注</dt><dd>无对错标注</dd></dl></div></details>
+<details data-id="numbered" data-group="all" data-set="regression" data-game="minecraft">
+    <summary><span class="id">回归 · numbered</span>
+    <span class="game">Minecraft Java</span><strong>%1$s was defeated by %2$s</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>%1$s was defeated by %2$s</dd><dt>新版原文</dt><dd>%1$s was defeated by %2$s</dd><dt>已有译文</dt><dd>%2$s 击败了 %1$s</dd><dt>代入原文</dt><dd>小岚 was defeated by 阿川</dd><dt>代入旧译</dt><dd>阿川 击败了 小岚</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="wrong-id" data-group="broken unknown all" data-set="regression" data-game="minecraft">
+    <summary><span class="id">回归 · wrong-id</span>
+    <span class="game">Minecraft Java</span><strong>%1$s vs %2$s</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>无历史</dd><dt>新版原文</dt><dd>%1$s vs %2$s</dd><dt>已有译文</dt><dd>%1$s 对战 %3$s</dd><dt>代入原文</dt><dd>小岚 vs 阿川</dd><dt>代入旧译</dt><dd>小岚 对战 银剑</dd></dl><dl><dt>变更结果</dt><dd>无历史</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺少变量 %2$s · 多出变量 %3$s</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="percent" data-group="broken all" data-set="regression" data-game="minecraft">
+    <summary><span class="id">回归 · percent</span>
+    <span class="game">Minecraft Java</span><strong>Power: %s%%</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Power: %s%%</dd><dt>新版原文</dt><dd>Power: %s%%</dd><dt>已有译文</dt><dd>能量：%s%</dd><dt>代入原文</dt><dd>Power: 小岚%</dd><dt>代入旧译</dt><dd>能量：小岚%</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>百分号格式 · 缺少变量 %%</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="two" data-group="all" data-set="regression" data-game="minecraft">
+    <summary><span class="id">回归 · two</span>
+    <span class="game">Minecraft Java</span><strong>%s found %s</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>%s found %s</dd><dt>新版原文</dt><dd>%s found %s</dd><dt>已有译文</dt><dd>%2$s 被 %1$s 发现</dd><dt>代入原文</dt><dd>小岚 found 阿川</dd><dt>代入旧译</dt><dd>阿川 被 小岚 发现</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="b01" data-group="signaled all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b01</span>
+    <span class="game">骑砍 2</span><strong>Wait 2 days</strong>
+    <span class="tag ">有提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Wait 2 hours</dd><dt>新版原文</dt><dd>Wait 2 days</dd><dt>已有译文</dt><dd>等候2小时</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>核对单位 天</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div></details>
+<details data-id="b02" data-group="kept all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b02</span>
+    <span class="game">骑砍 2</span><strong>Use the gate to enter.</strong>
+    <span class="tag ok">无须改译</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Enter through the gate.</dd><dt>新版原文</dt><dd>Use the gate to enter.</dd><dt>已有译文</dt><dd>从大门进去。</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div><p class="explain">进门的动作没有改变，中文仍然自然。</p></details>
+<details data-id="b03" data-group="all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b03</span>
+    <span class="game">骑砍 2</span><strong>The mill</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>The mill</dd><dt>新版原文</dt><dd>The mill</dd><dt>已有译文</dt><dd>磨坊</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="b04" data-group="broken all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b04</span>
+    <span class="game">骑砍 2</span><strong>{?N}Yes{?}No{\?}</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>{?N}Yes{?}No{\?}</dd><dt>新版原文</dt><dd>{?N}Yes{?}No{\?}</dd><dt>已有译文</dt><dd>{?N}是{\?}否{?}</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>控制符或换行不匹配</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="b05" data-group="alert unknown all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b05</span>
+    <span class="game">骑砍 2</span><strong>Cost: 15 gold</strong>
+    <span class="tag flag">多提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>无历史</dd><dt>新版原文</dt><dd>Cost: 15 gold</dd><dt>已有译文</dt><dd>费用为十五金币</dd></dl><dl><dt>变更结果</dt><dd>无历史</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>数字不同</dd><dt>预设标注</dt><dd>旧译可用</dd></dl></div><p class="explain">「十五」和 15 等值，规则只比较阿拉伯数字。人可以核对后保留。</p></details>
+<details data-id="b06" data-group="signaled broken all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b06</span>
+    <span class="game">骑砍 2</span><strong>Use {ITEM} with {HERO}</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Use {ITEM}</dd><dt>新版原文</dt><dd>Use {ITEM} with {HERO}</dd><dt>已有译文</dt><dd>使用{ITEM}</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺少变量 {HERO}</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div></details>
+<details data-id="b07" data-group="all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b07</span>
+    <span class="game">骑砍 2</span><strong>{UNIT} gains {XP}</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>{UNIT} gains {XP}</dd><dt>新版原文</dt><dd>{UNIT} gains {XP}</dd><dt>已有译文</dt><dd>获得{XP}经验的是{UNIT}</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="b08" data-group="all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b08</span>
+    <span class="game">骑砍 2</span><strong>Send word</strong>
+    <span class="tag ">有提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>旧版无此键</dd><dt>新版原文</dt><dd>Send word</dd><dt>已有译文</dt><dd>缺译</dd></dl><dl><dt>变更结果</dt><dd>新增</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺译</dd><dt>预设标注</dt><dd>无对错标注</dd></dl></div></details>
+<details data-id="b09" data-group="all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b09</span>
+    <span class="game">骑砍 2</span><strong>Dismiss</strong>
+    <span class="tag ">已排除</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Dismiss</dd><dt>新版原文</dt><dd>本版已移除</dd><dt>已有译文</dt><dd>遣散</dd></dl><dl><dt>变更结果</dt><dd>移除</dd><dt>格式检查</dt><dd>无当前原文</dd><dt>实际提示</dt><dd>不适用</dd><dt>预设标注</dt><dd>无对错标注</dd></dl></div></details>
+<details data-id="b10" data-group="kept all" data-set="new" data-game="bannerlord">
+    <summary><span class="id">新题 · b10</span>
+    <span class="game">骑砍 2</span><strong>Try again!</strong>
+    <span class="tag ok">无须改译</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Try again</dd><dt>新版原文</dt><dd>Try again!</dd><dt>已有译文</dt><dd>再试一次</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd></dl></div><p class="explain">英文加了感叹号。按本题约定，旧译表达的操作仍然成立。</p></details>
+<details data-id="s01" data-group="signaled all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s01</span>
+    <span class="game">星露谷</span><strong>Collect 5 seeds</strong>
+    <span class="tag ">有提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Collect 3 seeds</dd><dt>新版原文</dt><dd>Collect 5 seeds</dd><dt>已有译文</dt><dd>收集3颗种子</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>数字不同</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div></details>
+<details data-id="s03" data-group="all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s03</span>
+    <span class="game">星露谷</span><strong>Berry jam</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Berry jam</dd><dt>新版原文</dt><dd>Berry jam</dd><dt>已有译文</dt><dd>浆果酱</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="s04" data-group="broken all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s04</span>
+    <span class="game">星露谷</span><strong>First#$b#Next</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>First#$b#Next</dd><dt>新版原文</dt><dd>First#$b#Next</dd><dt>已有译文</dt><dd>先#再</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>控制符或换行不匹配</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="s05" data-group="broken unknown all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s05</span>
+    <span class="game">星露谷</span><strong>Hi {{name}}, {{name}}!</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>无历史</dd><dt>新版原文</dt><dd>Hi {{name}}, {{name}}!</dd><dt>已有译文</dt><dd>你好，{{name}}！</dd></dl><dl><dt>变更结果</dt><dd>无历史</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺少变量 {{name}}</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="s06" data-group="signaled broken all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s06</span>
+    <span class="game">星露谷</span><strong>See you, {{friend}}</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>See you</dd><dt>新版原文</dt><dd>See you, {{friend}}</dd><dt>已有译文</dt><dd>再见</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺少变量 {{friend}}</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div></details>
+<details data-id="s07" data-group="all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s07</span>
+    <span class="game">星露谷</span><strong>{{a}} + {{b}}
+Done</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>{{a}} + {{b}}
+Done</dd><dt>新版原文</dt><dd>{{a}} + {{b}}
+Done</dd><dt>已有译文</dt><dd>{{b}} 加 {{a}}
+好了</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="s08" data-group="all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s08</span>
+    <span class="game">星露谷</span><strong>Sunrise</strong>
+    <span class="tag ">有提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>旧版无此键</dd><dt>新版原文</dt><dd>Sunrise</dd><dt>已有译文</dt><dd>缺译</dd></dl><dl><dt>变更结果</dt><dd>新增</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺译</dd><dt>预设标注</dt><dd>无对错标注</dd></dl></div></details>
+<details data-id="s09" data-group="all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s09</span>
+    <span class="game">星露谷</span><strong>Melon</strong>
+    <span class="tag ">已排除</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Melon</dd><dt>新版原文</dt><dd>本版已移除</dd><dt>已有译文</dt><dd>甜瓜</dd></dl><dl><dt>变更结果</dt><dd>移除</dd><dt>格式检查</dt><dd>无当前原文</dd><dt>实际提示</dt><dd>不适用</dd><dt>预设标注</dt><dd>无对错标注</dd></dl></div></details>
+<details data-id="s10" data-group="missed all" data-set="new" data-game="stardew">
+    <summary><span class="id">新题 · s10</span>
+    <span class="game">星露谷</span><strong>Water?</strong>
+    <span class="tag flag">漏提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Water!</dd><dt>新版原文</dt><dd>Water?</dd><dt>已有译文</dt><dd>水！</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div><p class="explain">原文变为问句，旧中文仍然在感叹。</p></details>
+<details data-id="m01" data-group="signaled all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m01</span>
+    <span class="game">Minecraft Java</span><strong>Reach level 7</strong>
+    <span class="tag ">有提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Reach level 4</dd><dt>新版原文</dt><dd>Reach level 7</dd><dt>已有译文</dt><dd>升到4级</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>数字不同</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div></details>
+<details data-id="m02" data-group="kept all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m02</span>
+    <span class="game">Minecraft Java</span><strong>Press to craft</strong>
+    <span class="tag ok">无须改译</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Tap to craft</dd><dt>新版原文</dt><dd>Press to craft</dd><dt>已有译文</dt><dd>按下制作</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div><p class="explain">两句都提示按下制作，本题不区分手势。</p></details>
+<details data-id="m03" data-group="all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m03</span>
+    <span class="game">Minecraft Java</span><strong>Cobalt</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Cobalt</dd><dt>新版原文</dt><dd>Cobalt</dd><dt>已有译文</dt><dd>钴</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="m04" data-group="broken all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m04</span>
+    <span class="game">Minecraft Java</span><strong>%1$s and %1$s</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>%1$s and %1$s</dd><dt>新版原文</dt><dd>%1$s and %1$s</dd><dt>已有译文</dt><dd>%1$s 与 %2$s</dd><dt>代入原文</dt><dd>小岚 and 小岚</dd><dt>代入旧译</dt><dd>小岚 与 阿川</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺少变量 %1$s · 多出变量 %2$s</dd><dt>预设标注</dt><dd>旧译有误</dd></dl></div></details>
+<details data-id="m05" data-group="unknown all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m05</span>
+    <span class="game">Minecraft Java</span><strong>Charge: %1$s%%</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>无历史</dd><dt>新版原文</dt><dd>Charge: %1$s%%</dd><dt>已有译文</dt><dd>充能：%1$s%%</dd><dt>代入原文</dt><dd>Charge: 小岚%</dd><dt>代入旧译</dt><dd>充能：小岚%</dd></dl><dl><dt>变更结果</dt><dd>无历史</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd></dl></div></details>
+<details data-id="m06" data-group="signaled broken all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m06</span>
+    <span class="game">Minecraft Java</span><strong>Unlock %s with %s</strong>
+    <span class="tag ">格式阻断</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Unlock %s</dd><dt>新版原文</dt><dd>Unlock %s with %s</dd><dt>已有译文</dt><dd>解锁 %s</dd><dt>代入原文</dt><dd>Unlock 小岚 with 阿川</dd><dt>代入旧译</dt><dd>解锁 小岚</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺少变量 %2$s</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div></details>
+<details data-id="m07" data-group="all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m07</span>
+    <span class="game">Minecraft Java</span><strong>%1$s gave %2$s to %3$s</strong>
+    <span class="tag ">无提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>%1$s gave %2$s to %3$s</dd><dt>新版原文</dt><dd>%1$s gave %2$s to %3$s</dd><dt>已有译文</dt><dd>%3$s 收到 %1$s 送的 %2$s</dd><dt>代入原文</dt><dd>小岚 gave 阿川 to 银剑</dd><dt>代入旧译</dt><dd>银剑 收到 小岚 送的 阿川</dd></dl><dl><dt>变更结果</dt><dd>原文未变</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译可用</dd><dt>上次确认</dt><dd>已复用</dd></dl></div></details>
+<details data-id="m08" data-group="all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m08</span>
+    <span class="game">Minecraft Java</span><strong>Stone chisel</strong>
+    <span class="tag ">有提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>旧版无此键</dd><dt>新版原文</dt><dd>Stone chisel</dd><dt>已有译文</dt><dd>缺译</dd></dl><dl><dt>变更结果</dt><dd>新增</dd><dt>格式检查</dt><dd>未通过</dd><dt>实际提示</dt><dd>缺译</dd><dt>预设标注</dt><dd>无对错标注</dd></dl></div></details>
+<details data-id="m09" data-group="all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m09</span>
+    <span class="game">Minecraft Java</span><strong>Lost key</strong>
+    <span class="tag ">已排除</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>Lost key</dd><dt>新版原文</dt><dd>本版已移除</dd><dt>已有译文</dt><dd>遗失的钥匙</dd></dl><dl><dt>变更结果</dt><dd>移除</dd><dt>格式检查</dt><dd>无当前原文</dd><dt>实际提示</dt><dd>不适用</dd><dt>预设标注</dt><dd>无对错标注</dd></dl></div></details>
+<details data-id="m10" data-group="missed all" data-set="new" data-game="minecraft">
+    <summary><span class="id">新题 · m10</span>
+    <span class="game">Minecraft Java</span><strong>%s is healed by %s</strong>
+    <span class="tag flag">漏提示</span></summary>
+    <div class="two"><dl><dt>旧版原文</dt><dd>%s heals %s</dd><dt>新版原文</dt><dd>%s is healed by %s</dd><dt>已有译文</dt><dd>%s 治疗了 %s</dd><dt>代入原文</dt><dd>小岚 is healed by 阿川</dd><dt>代入旧译</dt><dd>小岚 治疗了 阿川</dd></dl><dl><dt>变更结果</dt><dd>原文变更</dd><dt>格式检查</dt><dd>通过</dd><dt>实际提示</dt><dd>无结构或风险提示</dd><dt>预设标注</dt><dd>旧译有误</dd><dt>上次确认</dt><dd>需重新复核</dd></dl></div><p class="explain">治疗者和被治疗者写反了，两个无编号参数仍各出现一次。</p></details>
+<div id="empty" hidden>这个组合下没有题目。 <button id="reset">清除筛选</button></div>
+</section>
+<div class="notes">
+<details><summary>如何区分原文变化与旧译错误？</summary><section>
+<p>修改工具前先固定 46 条样本和答案。原演示 4 题、回归 12 题、新题 30 题，均在开发时可见。第五道体验题取自新题 s02，补上句号，只计一次。语义标签来自预设答案，未请独立译者复标。</p>
+<p>两版都能找到的 32 条中，版本对照检出 15/15 处变化，对 17 条未变原文误报 0 条。因为都有旧译，只查缺译必然得到 0/15。这项对照只能说明历史版本的作用。另有 4 条新增、4 条移除和 6 条没有历史。</p>
+<p>“提示”指结构错误或数字、单位等警告。标记原文变化和显示预览都不算提示。在 15 条变化里，规则提示了 8/11 条问题，漏了 3 条。可保留的 4 条有 0 条触发提示。前三个筛选按钮只看这些变化。</p>
+<p>把范围扩至全部 38 条有对错标注的现存译文，22 条错误中有 19 条触发提示。16 条正确中有 1 条也被提示，例如“十五”与 15。后四个筛选按钮覆盖完整题库，各类有交集。</p>
+</section></details>
+<details><summary>真实模组验证了什么？</summary><section>
+<p>从 Bannerlord.Harmony、Automate 和 Just Enough Items 选取六对相邻版本。排除冲突后，按版本对合计有 1,447 个共同键，只有 3 处原文变化。</p>
+<p>只对原文未变且无冲突、无报错和无警告的旧译模拟确认，重开项目并部分导出。按键读回的 <b>1,019 条</b>内容一致，跨版本有重复。这一数量只衡量文件读写，未评价真实译文质量。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="真实版本对明细，可横向滚动">
+<table><thead><tr><th>项目</th><th>版本对</th><th>同键</th><th>改文</th><th>匹配旧译</th><th>格式回读</th><th>流程回读</th></tr></thead>
+<tbody><tr><th>Harmony</th><td>v2.4.2.248 → v2.4.3.251</td><td>7</td><td>0</td><td>7</td><td>7</td><td>7</td></tr>
+<tr><th>Automate</th><td>2.4.5 → 2.5.0</td><td>48</td><td>1</td><td>48</td><td>48</td><td>47</td></tr>
+<tr><th>Automate</th><td>2.5.0 → 2.6.0</td><td>48</td><td>0</td><td>48</td><td>48</td><td>47</td></tr>
+<tr><th>Automate</th><td>2.6.0 → 2.6.1</td><td>52</td><td>0</td><td>52</td><td>52</td><td>47</td></tr>
+<tr><th>JEI</th><td>v31.18.0 → v31.19.0</td><td>640</td><td>2</td><td>261</td><td>258</td><td>244</td></tr>
+<tr><th>JEI</th><td>v32.4.0 → v32.5.0</td><td>652</td><td>0</td><td>650</td><td>647</td><td>627</td></tr></tbody><tfoot><tr><th>合计</th><td>按版本对计</td><td>1,447</td><td>3</td><td>1,066</td><td>1,060</td><td>1,019</td></tr></tfoot></table></div>
+<p class="muted">两列回读有重叠，不能相加。格式回读仅检查读写器。流程回读还经过模拟审核与导出。两对 JEI 各有一个冲突键和三条受百分号规则限制的文本。36 份输入文件校验值未变。样本按用途选取，未分发模组原文。</p>
+</section></details>
+<details><summary>导出、复用和模型请求怎样测试？</summary><section>
+<p>在 15 个临时项目中，10/10 条未变已审旧译得到复用，13/13 条改文后重新进入复核。15 条结构损坏的非空译文和 4 条空译均被拦截。按答案模拟接受，8 组产出 16 条并逐键回读，7 组没有可用结果且拒绝导出。39 份输入文件保持不变。</p>
+<p>每款游戏各用一组模拟服务测试失败、重试、预算中断和恢复。三轮尝试依次为 2、1、0，合计 9 次模拟请求。手改和复用项均未请求。</p>
+<p>文件测试在 Windows 与 Linux 运行，Chrome 在本机网页下载 XML 和 JSON 后另行解析。手机仅检查模拟宽度。没有验证游戏内加载、实体手机、真实模型质量或真人效率。</p>
+</section></details>
+</div>
+<footer>ModLocal　/　文件级评测　·　使用原创题和预置译文，未调用在线翻译服务。</footer>
+</main>
+<script>
+"use strict";
+const all = Array.from(document.querySelectorAll("#records details[data-id]"));
+const buttons = Array.from(document.querySelectorAll("button[data-filter]"));
+const cohort = document.getElementById("cohort");
+const game = document.getElementById("game");
+let mode = "kept";
+function apply(){
+  let n = 0;
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter === mode)));
+  for(const item of all){
+    const d=item.dataset;
+    const hit=d.group.split(" ").includes(mode) && (!cohort.value||d.set===cohort.value) && (!game.value||d.game===game.value);
+    item.hidden=!hit;
+    item.open=hit&&n===0;
+    if(hit)n++;
+  }
+  document.getElementById("count").textContent=n+" / "+all.length+" 条";
+  document.getElementById("empty").hidden=n!==0;
+}
+buttons.forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.filter;apply()}));
+[cohort,game].forEach(el=>el.addEventListener("change",apply));
+document.getElementById("reset").addEventListener("click",()=>{
+  mode="all";cohort.value="";game.value="";apply();buttons.at(-1).focus();
+});
+apply();
+</script>
+</html>
