@@ -17,6 +17,17 @@
 
 [看修订前后](https://trace-evidence-reader.likenn2378.chatgpt.site/?example=creator&view=changes) · [查看截图](docs/trace-changes.jpg)　两句已改，一句保留。剩下那句，材料能证明读者已经付费吗？
 
+<details>
+<summary>已找到原文，为什么还要逐句核对？</summary>
+
+同一个人可以取消后重新收藏。原文记录了 2,800 次收藏，稿件却写成 2,800 名不同的读者。规则找到了正确的那一句，却没提醒编辑计数对象变了。
+
+在 34 条误导改写里，规则发现 7 条，漏掉 27 条。其中 24 条漏报的首条引文已经命中目标行。遇到重要数据，可以切换到「逐句核对」，手动查看没有标黄的句子。
+
+[看这个例子和分组数据](docs/evaluation.md#missed-errors-with-the-right-quote) · [查看两种原始改写](reviewer/trial/content.json#L146-L161)
+
+</details>
+
 **Check a draft against its sources.** Switch to **English**. Select a highlight to see the passage and page or line number. Use **Find passage** to compare another sentence from your sources. Choose **Every sentence** to review unmarked text too. [Compare two sample edits](https://trace-evidence-reader.likenn2378.chatgpt.site/?example=creator&view=changes&lang=en), recheck a revision and export the draft or the review log.
 
 The browser compares text locally, without model calls or web searches. In a [new stress test](docs/evaluation.md), rules flagged 7 of 34 misleading sentences and 7 of 34 faithful ones. Check important claims yourself. Refresh recovery is optional and keeps one plain-text draft and its sources in this tab. For offline text review, open [Trace.html on GitHub](Trace.html), choose **Download raw file**, then open the saved HTML file in a browser.

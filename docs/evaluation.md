@@ -4,6 +4,48 @@
 
 [Try the three examples](https://trace-evidence-reader.likenn2378.chatgpt.site/?example=creator) · [Inspect the test cases](../reviewer/trial/) · [Earlier evaluation](https://github.com/likenneth2378/investment-research-ai/blob/5b344aba207648de99b237e20745105ab343afde/docs/evaluation.md)
 
+## Missed errors with the right quote
+
+**在 27 条漏报里，24 条的第一条引文已经命中了指定原句。** 这些句子没有被标黄，编辑仍有必要核对其中的关键数据。
+
+例如[漫画收藏案例 C10](../reviewer/trial/content.json#L146-L161)，同一位读者取消收藏再收藏也会多算一次。两种写法都找到了这句原文，都没有触发提醒。
+
+| 编辑看到的写法 | 需要复核吗？ |
+| --- | --- |
+| 三月共收到 2,800 次收藏，重复操作也计算在内。 | 与材料相符。 |
+| 三月共有 2,800 名不同的读者收藏了这部作品。 | 需要。统计的是操作次数，无法由此得到去重人数。 |
+
+| 改写来源 | 误导改写 | 被规则提示 | 漏报 | 漏报中首条引文命中目标行 |
+| --- | ---: | ---: | ---: | ---: |
+| 虚构内容平台 | 24 | 5 | 19 | 16 |
+| 公开报告 | 10 | 2 | 8 | 8 |
+| 合计 | 34 | 7 | 27 | 24 |
+
+另有 34 条忠实改写，其中 7 条被误报。上表只看误导改写。24/27 描述的是漏报里的引文位置，无法衡量审稿准确率。对应的产品选择是允许编辑切换到「逐句核对」，即使没被提醒，也能查看原文。引文选错时还可以手动更换。
+
+**24 of 27 missed errors had the target line ranked first.** In C10, repeat bookmarks count as additional actions. The rules flagged neither the action count nor an unsupported claim about unique readers. The result measures where the evidence appeared in missed cases, not the quality of a user's final decision.
+
+<details>
+<summary>复算 24/27 并列出题号 · Reproduce the breakdown</summary>
+
+在仓库根目录使用 Node.js 运行下列命令。只读取固定样本并运行浏览器规则，无需 API 密钥。
+
+```bash
+node reviewer/trial/run.mjs | node -e '
+const rows = JSON.parse(require("node:fs").readFileSync(0, "utf8"))
+for (const split of ["creator", "report", "all"]) {
+  const subset = rows.filter(r => split === "all" || r.split === split)
+  const missed = subset.filter(r => r.expected === "review" && !r.issues.length)
+  const matched = missed.filter(r => r.first === r.target)
+  console.log(split, matched.length + "/" + missed.length, matched.map(r => r.id).join(" "))
+}
+'
+```
+
+输出的三组计数依次为 `creator 16/19`、`report 8/8`、`all 24/27`。运行脚本和核对样本见 [run.mjs](../reviewer/trial/run.mjs)、[content.json](../reviewer/trial/content.json) 和 [cases.json](../reviewer/trial/cases.json)。
+
+</details>
+
 ## Passage retrieval
 
 **新一轮只测能否找到目标原文。** 在 20 条新编的双文件题中，首条引文命中 11 条，合计原有自动引文命中 12 条。「查找原文」显示的前五条候选包含 17 条目标原句。用户能否选对、改写是否忠实，仍要单独评估。
