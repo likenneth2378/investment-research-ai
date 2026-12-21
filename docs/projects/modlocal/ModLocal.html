@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>ModLocal · 模组翻译更新演示</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1a3432;--muted:#566b68;--line:#dce2df;--teal:#00685b;--mint:#d8efe6;--gold:#845010;--bg:#f4f6f3}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;font-weight:560}
+button:hover{filter:brightness(.92)}
+button:focus-visible,textarea:focus-visible{outline:3px solid #168678;outline-offset:3px}
+button:disabled{cursor:default}
+main{width:min(1100px,93%);margin:auto}
+header,.row,.actions,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:750;letter-spacing:-.5px}
+.logo{display:grid;place-items:center;background:var(--ink);width:34px;height:34px;border-radius:10px}
+small,.fine{font-size:13px;color:var(--muted);font-weight:450}
+.brand small{letter-spacing:0;border-left:1px solid #c6d1cb;padding-left:10px}
+.reset{color:var(--muted);font-size:14px;min-height:36px}
+h1{font-size:clamp(25px,3.6vw,38px);line-height:1.28;letter-spacing:-.7px;margin:32px 0 8px}
+p{margin:0}
+.lead{color:var(--muted);font-size:16px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:36fr 64fr;gap:18px;align-items:start}
+.box{background:white;border-radius:18px;border:1px solid var(--line);box-shadow:0 4px 20px #13352c04;padding:25px;min-width:0}
+aside.box{padding:21px 14px 14px}
+.inset{padding:0 9px}
+h2{font-size:18px;margin:0}
+.track{display:flex;gap:4px;margin:12px 0 10px}
+.track span{height:6px;border-radius:7px;background:#e9ebe8;flex:1}
+.track .done{background:#168978}
+#list{display:grid;gap:6px;margin-top:19px}
+.entry{padding:14px 12px;text-align:left;border:1px solid transparent;border-radius:10px;line-height:1.45}
+.entry:hover{background:var(--bg)}
+.entry[aria-pressed=true]{background:#eef8f4;border-color:#68aa98}
+.entry .row{gap:6px}
+.entry small{display:block;margin-top:5px}
+.tag{font-size:12px;border-radius:6px;padding:3px 8px;font-weight:600;white-space:nowrap;background:#fdf0d8;color:var(--gold)}
+.ok{background:#e0f3ea;color:#16604f}
+.key{justify-content:flex-start;gap:9px;margin-bottom:6px}
+code,mark{font:500 .94em/1.55 ui-monospace,Consolas,monospace}
+code{color:var(--muted);font-size:13px}
+mark{display:inline;background:var(--mint);color:#005447;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+#info{font-size:14px;color:var(--muted);margin:6px 0 16px}
+.sources{padding:15px 18px;display:grid;gap:8px;background:#f5f7f5;border-radius:11px;font-size:16px}
+.line{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:baseline}
+.line span{min-width:0;overflow-wrap:anywhere}
+.old{color:var(--muted)}
+.divider{border-top:1px solid var(--line);padding-top:10px}
+label{font-weight:650}
+.edit{margin:18px 0 8px}
+.sample{font-size:14px;color:var(--teal)}
+textarea{background:#fff;width:100%;font-size:16px;resize:vertical;display:block;border:1px solid #a9b9b2;border-radius:10px;padding:11px 13px;min-height:76px}
+textarea[readonly]{background:#f6f8f6;color:#395a51}
+#message{overflow-wrap:anywhere;font-size:14px;margin-top:10px;color:var(--gold)}
+#message.good{color:var(--teal)}
+.actions{margin-top:19px}
+.primary{background:var(--teal);color:white;border-radius:9px;padding:11px 19px}
+.secondary{color:var(--teal);padding:8px}
+footer{padding:20px 3px 30px;max-width:85ch}
+[hidden]{display:none!important}
+@media(max-width:760px){
+.grid{grid-template-columns:1fr;gap:12px}
+main{width:92%}
+header{padding:13px 0}
+h1{margin-top:21px}
+.lead{font-size:14px;margin-bottom:16px}
+.box,aside.box{padding:16px}
+.inset{padding:0}
+#list{grid-template-columns:1fr 1fr;margin-top:12px}
+.entry{padding:9px 6px;border-color:var(--line);font-size:14px}
+.entry small{display:none}
+.entry .row{gap:4px}
+.tag{padding:2px 5px}
+.track{margin:8px 0}
+.sources{padding:12px;font-size:15px}
+.line{grid-template-columns:43px 1fr}
+.line small{font-size:12px}
+.actions{margin-top:13px}
+.brand{font-size:19px;gap:7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linejoin="round"><path d="M2 8 12 3 22 8 12 13Z" fill="#86e2bc"/><path d="m3 12 9 4.5 9-4.5M3 16l9 4.5 9-4.5" stroke="#fff" stroke-width="1.7"/></svg></span>ModLocal <small>离线教学演示</small></div>
+<button class="reset" id="reset">↺ 重置演示</button>
+</header>
+<h1>模组更新后，哪些句子要重译？</h1>
+<p class="lead">对照两版英文原文，复用没变的中文译文。试着补回花括号里的游戏变量，让玩家看到正确的名字和数量。</p>
+<div class="grid">
+<aside class="box">
+<div class="inset">
+<div class="row"><h2>渡口驿站</h2><small>v1.0 → v1.1</small></div>
+<div class="track" id="track" aria-hidden="true"></div>
+<p class="fine" id="progress" aria-live="polite"></p>
+</div>
+<div id="list" aria-label="模组文本"></div>
+</aside>
+<section class="box" id="details" aria-label="译文对照">
+<div class="key"><span id="state" class="tag"></span><code id="key"></code></div>
+<h2 id="title"></h2>
+<p id="info"></p>
+<div class="sources" id="sources"></div>
+<div class="row edit"><label for="draft" id="label">当前译文</label><button id="sample" class="sample">填入示例译文</button></div>
+<textarea id="draft" rows="2" spellcheck="false" aria-describedby="message" placeholder="输入中文译文，或点上方填入示例"></textarea>
+<p id="message" aria-live="polite"></p>
+<div class="actions"><button id="action" class="primary">校验并确认</button><button class="secondary" id="next">下一条待处理 →</button></div>
+</section>
+</div>
+<footer class="fine">本页使用原创模拟数据。只核对变量名称和出现次数，语义与译文质量由你判断。演示不读取文件、不联网、不调用模型，也不生成游戏语言包。刷新后恢复初始状态。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const before={
+ 'ferry.sign':['Ferry office','渡口办事处'],
+ 'ferry.cargo':['Deliver the crates to {PORT}.','把木箱送到{PORT}。'],
+ 'ferry.wait':['Wait until dawn','等到黎明']
+};
+const after=[
+ ['ferry.sign','站牌','Ferry office','渡口办事处'],
+ ['ferry.cargo','货运任务','Deliver {COUNT} crates to {PORT}.','把 {COUNT} 箱货送到{PORT}。'],
+ ['ferry.fare','船票结算','{NAME} paid {GOLD} coins.','船票共 {GOLD} 枚金币，由{NAME}支付。'],
+ ['ferry.wait','等候选项','Wait until dawn','等到黎明']
+];
+let rows,current;
+function reset(){
+ rows=after.map(([id,title,source,sample])=>{
+  const [old,zh]=before[id]||[];
+  const reuse=source===old;
+  return {id,title,source,sample,old,zh,reuse,done:reuse,draft:zh||''};
+ });
+ current=rows.findIndex(r=>!r.done);render();
+}
+const tokens=s=>s.match(/\{[A-Za-z_][A-Za-z_0-9]*\}/g)||[];
+function check(source,draft){
+ if(!draft.trim())return '请填写译文。游戏运行时会用实际内容替换花括号里的变量。';
+ const rest=tokens(source),extra=[];
+ for(const v of tokens(draft)){
+  const i=rest.indexOf(v);if(i<0)extra.push(v);else rest.splice(i,1);
+ }
+ if(/[{}｛｝]/.test(draft.replace(/\{[A-Za-z_][A-Za-z_0-9]*\}/g,'')))return '变量格式有误。请保留英文花括号，并与原文逐字核对。';
+ return [rest.length?'缺少 '+rest.join('、'):'',extra.length?'多出 '+extra.join('、'):''].filter(Boolean).join('，');
+}
+function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
+function status(r){return r.reuse?'已复用':r.done?'已确认':r.old?'待重译':'待翻译'}
+function line(name,txt,cls){
+ const l=el('div','','line '+cls);l.append(el('small',name));
+ const content=el('span','');
+ txt.split(/(\{[A-Z_]+\})/g).forEach((p,i)=>content.append(i%2?el('mark',p):p));
+ l.append(content);$('sources').append(l);
+}
+function drawList(){
+ const done=rows.filter(r=>r.done).length, reused=rows.filter(r=>r.reuse).length;
+ $('progress').textContent='复用 '+reused+' 条 · 已确认 '+(done-reused)+' 条 · '+(done===rows.length?'全部处理完毕':'待处理 '+(rows.length-done)+' 条');
+ $('track').replaceChildren();$('list').replaceChildren();
+ rows.forEach((r,i)=>{
+  $('track').append(el('span','',r.done?'done':''));
+  const b=el('button','','entry'),head=el('span','','row');
+  b.setAttribute('aria-pressed',String(i===current));head.append(r.title,el('span',status(r),'tag'+(r.done?' ok':'')));
+  b.append(head,el('small',r.id));b.onclick=()=>{current=i;render();$('list').children[i].focus({preventScroll:true});if(innerWidth<=760)$('details').scrollIntoView({block:'nearest'})};
+  $('list').append(b);
+ });
+}
+function feedback(){
+ const r=rows[current],error=check(r.source,r.draft);
+ $('message').className=error?'':'good';
+ $('message').textContent=error?error+(error.includes('缺少')||error.includes('多出')?'。请保留原变量的拼写和数量。':''):r.reuse?'文本编号和原文都没变，沿用已校验的旧译文。':r.done?'已确认。变量校验通过，可随时回到这条修改。':'变量校验通过。请再检查译文的意思，确认后继续。';
+}
+function render(){
+ const r=rows[current];drawList();
+ $('state').className='tag'+(r.done?' ok':'');$('state').textContent=status(r);$('key').textContent=r.id;$('title').textContent=r.title;
+ $('info').textContent=r.reuse?'更新时跳过这条，避免重复翻译。':r.old?'编号相同，但新版增加了箱数。旧译文会漏掉这个数字。':'新版本增加了这条文本。译文可以调整变量顺序。';
+ $('sources').replaceChildren();
+ if(r.old)line('原版本',r.old,'old');
+ line('新版本',r.source,'');
+ if(r.old&&!r.reuse)line('旧译文',r.zh,'divider old');
+ $('label').textContent=r.reuse?'复用译文':r.done?'确认译文':'译文草稿';
+ $('draft').value=r.draft;$('draft').readOnly=r.done;
+ $('sample').hidden=r.done;$('action').hidden=r.reuse;$('action').textContent=r.done?'重新编辑':'校验并确认';
+ $('next').hidden=!rows.some((a,i)=>!a.done&&i!==current);feedback();
+}
+$('draft').oninput=()=>{if(rows[current].done)return;rows[current].draft=$('draft').value;feedback()};
+$('sample').onclick=()=>{const r=rows[current];$('draft').value=r.sample;$('draft').oninput();$('draft').focus()};
+$('action').onclick=()=>{
+ const r=rows[current];if(r.reuse)return;
+ if(!r.done&&check(r.source,r.draft)){feedback();$('draft').focus();return}
+ r.done=!r.done;render();if(!r.done)$('draft').focus();
+};
+$('next').onclick=()=>{for(let n=1;n<rows.length;n++){const j=(current+n)%rows.length;if(!rows[j].done){current=j;render();break}}};
+$('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>

@@ -1,10 +1,15 @@
-# Trace · 溯证
+# Trace · 溯证｜稿件与参考资料核对工具
+
+编辑和作者可以逐句对照稿件与原文，检查摘要有没有漏掉条件、改动数字，或把推测写成事实。  
+**Trace** lets writers and editors compare a draft with its sources and decide which changes to keep.
 
 **[在线核对一篇稿件 · Try Trace](https://trace-evidence-reader.likenn2378.chatgpt.site)**　[PDF 核对示例](docs/trace-pdf-review.jpg) · [English screenshot](docs/trace-review-en.jpg) · [中文指南](docs/guide-zh.md) · [评测结果](docs/evaluation.md)
 
+[其他作品 · 长篇小说辅助审稿与游戏模组本地化](docs/projects/README.md)
+
 原文只调查了**城市居民**，摘要却写成了**全国**。数字没变，结论变了。
 
-点「全国」看漏掉的调查范围。引文不合适？[查找原文](docs/trace-find.jpg)，自己选一句重新核对。用「核对新稿」粘贴稿件，打开 PDF 或文本材料。无需安装或 API Key。
+点「全国」看漏掉的调查范围。引文不合适？[查找原文](docs/trace-find.jpg)，自己选一句重新核对。用「核对新稿」粘贴稿件，打开 PDF 或文本材料。在线体验使用浏览器本地规则，无需安装或 API Key。未标记的句子也可以逐句核对。[本地完整版](#full-local-workspace)另支持按需调用模型和检索公开资料。
 
 [![Trace 审稿界面。点击稿件中的“全国”，右侧显示调查仅限城市居民的原文、文件名和行号。](docs/trace-review.jpg)](https://trace-evidence-reader.likenn2378.chatgpt.site)
 
